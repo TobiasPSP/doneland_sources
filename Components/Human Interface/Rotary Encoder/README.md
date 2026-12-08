@@ -30,7 +30,7 @@ Fortunately, there are a lot of libraries available that take care of these thin
 * **Many GPIO Pins**: You need one wire per switch plus **GND**, so depending on whether the encoder has an additional *press* switch, between *3* and *4* wires and between *2* and *3* GPIO pins.
 * **CPU Load**: Whenever the **Rotary Encoder** moves, your CPU has work to do, on top of the monitoring load.
 
-That's why there are also *smart* **Rotary Encoders**: all of the hassle described above is shiftet over to a dedicated microprocessor. Here is a picture of such a *smart* **Rotary Encoders**:
+That's why there are also *smart* **Rotary Encoders**: all of the hassle described above is shifted over to a dedicated microprocessor. Here is a picture of such a *smart* **Rotary Encoders**:
 
 <img src="images/RotaryEncoder_Smart.png" width="30%" height="30%" />
 
