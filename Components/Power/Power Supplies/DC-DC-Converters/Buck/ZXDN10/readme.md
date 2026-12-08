@@ -94,16 +94,16 @@ This board is perfect whenever you need **strong 5V** from 12V sources (8.3-14V)
 
 ### Caveats
 
-Repurposed modules are often piggybacked onto a generic motherboard, and vendors use aluminum substrate pcbs that are supposed to act as heat sinks - which they don't really do.Since the *ZXDN10* module is added in a vertical position to the motherboard, its hot components (MOSFETs, inductor) are far away from the aluminum pcb and cannot dissipate heat through it.
+Repurposed modules are often piggybacked onto a generic motherboard, and vendors use aluminum substrate pcbs that are supposed to act as heat sinks - which they don't really do. Since the *ZXDN10* module is added in a vertical position to the motherboard, its hot components (MOSFETs, inductor) are far away from the aluminum pcb and cannot dissipate **much** heat through it.
 
-If you add a fan, make sure it points to the *ZXDN10*. Do not try and cool the aluminum pcb. Likewise, adding a passive heat sink to the backside of the aluminum pcb isn't doing much good.
+If you add a fan, make sure it points to the *ZXDN10*. If you have a heat sink to spare then adding it to the aluminum substrate pcb certainly wouldn't hurt but the heat that you can dissipate there has already travelled a long way and won't cool the parts much that are the heat source.
 
-Choosing an aluminum substrate pcb wasn't a wise idea after all: it won't help with heat dissipation, yet it makes soldering wires extremely painful: the heat from your soldering iron is immediately dissipated. Use hot plate and/or hot air with a small nozzle instead.
+The aluminum substrate pcb may not be the most effective heat sink in this setup for the hot components on the vertical board, but unfortunately it *is* an effective heat sink for your soldering iron when you try and solder wires to it, which can be a bit painful.
 
 <img src="images/zxdn10_3.webp" width="30%" height="30%" />
 
 
-Pre-heat the PCB on a hot plate to 100C, and/or use a hot air station with a small nozzle instead of a classic soldering iron.
+You may want to pre-heat the PCB on a hot plate to 100C, and/or use a hot air station with a small nozzle instead of a classic soldering iron.
 
 
 <img src="images/zxdn10_5.webp" width="20%" height="20%" />
