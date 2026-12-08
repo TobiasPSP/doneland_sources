@@ -11,6 +11,8 @@ This compact board comes in two flavors:
 
 <img src="images/ip2366_daughter.webp" width="70%" height="70%" />
 
+> [Full firmware source code](https://github.com/TobiasPSP/ip2366_displayboard) is available both for the 0.96 inch and the 1.47 inch boards so you can review the boards' functionality and even derive your very own firmware. 
+
 ## Overview
 
 This board is currently sold in two variants and two screen sizes:
@@ -71,6 +73,13 @@ Version 1.00 and version 1.1 are almost identical, whereas version 1.3 marks a s
   **No DIP switch**, resistors `R17`-`R20` are populated (`273`, 27 kΩ), resistor bank for DIP switch is not populated.
 
   <img src="images/ip2366_disp_diff1.jpg" width="60%" height="50%" />
+
+* **JTYJ-2366-C-V2.8:**    
+  Larger inductor: I just came across this version on *AliExpress* but haven't received it yet. From the images, it appears to have a much larger inductor and seems to be a substantial update electrically:  
+
+  <img src="images/ip2366_display_2_8.webp" width="60%" height="50%" />
+
+
 
 
 ### Default Configuration
@@ -527,30 +536,37 @@ An even easier test: with the pull-ups in place, check the voltage on both I²C 
 
 The display version of this board comes with its own dedicated microcontroller. 
 
-<img src="images/puya_ip2366.png" width="10%" height="10%" />  
+<img src="images/puya_ip2366.png" width="20%" height="20%" />  
 
 The programming interface for this Arm Cortex MCU can be found on the back side of the PCB.
 
 <img src="images/puya_2366_mcu.webp" width="40%" height="40%" />  
 
-The producer promises full open source code and access to the toolchain as well as future firmware updates. 
+The producer promises full open source code and access to the toolchain as well as future firmware updates. This places this board in the premier league: it comes with an **I²C-enabled IP2366** that is already hooked up to a microcontroller and screen, opening up an entire universe of useful applications.
 
-This would place this board in the premier league: it would come with an I²C-enabled IP2366 that is already hooked up to a microcontroller and screen, potentially opening up an entire universe of useful applications.
-
-When you scan the QR code on the board, it leads you to a Chinese QQ group:
+When you scan the QR code on the board, it leads you to a Chinese QQ group where the original source code is maintained:
 
 <img src="images/ip2366_qr_qq.webp" width="20%" height="20%" />  
 
 ### Firmware Source Code
-All resources are maintained in **QQ group 170681020**. Access to this group is limited to Chinese nationals. Thankfully, a Chinese vendor has provided me with the open-source materials for the 1.47" display version. 
+While source code is maintained in **QQ group 170681020**, access to this group is limited to Chinese nationals. You cannot sign up for QQ groups unless you have a national Chinese phone number.
 
-I decided to publish all related material in a [separate github repository](https://github.com/TobiasPSP/ip2366_displayboard).
+I am thrilled that a number of visitors of this site that do have access to QQ groups have chimed in and provided me with the source code. So I decided to create a [mirror github repository](https://github.com/TobiasPSP/ip2366_displayboard).
 
-* Please share your own findings there, too.    
-* If you have direct access to the QQ group 170681020, please help updating the information in the [repository](https://github.com/TobiasPSP/ip2366_displayboard), or contact me (i.e. post a comment or submit an issue).
+That's where you can find the firmware source code both for the 0.96" and 1.47" versions of this board.
+
+#### Share Materials
+If you come across newer resources for this board, please [share materials directly in this github thread](https://github.com/TobiasPSP/doneland_sources/issues/44). You can attach ZIP files directly to your post. I pick it up from there and add it to the repo. Of course, you can also just [start a pull request directly in the mirror repo](https://github.com/TobiasPSP/ip2366_displayboard/pulls).
+
+
+
 
 ## Materials
 
-[Puya PY32F030 Datasheet](materials/py32f030_datasheet_v2.5.pdf)
+* [Puya PY32F030 Datasheet](materials/py32f030_datasheet_v2.5.pdf)  
+
+* [Firmware Source Code](https://github.com/TobiasPSP/ip2366_displayboard)    
+
+* [Original QQ Group with Source Code]()
 
 [Visit Page on Website](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/ip2366/boards/displayboard?444791101706263214) - created 2026-10-05 - last edited 2026-11-05

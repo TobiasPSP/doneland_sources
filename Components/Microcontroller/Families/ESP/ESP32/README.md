@@ -4,27 +4,37 @@
 
 > High-Powered Single- And Dual-Core Microcontrollers With WiFi, Bluetooth, And Now Also Zigbee And Thread Support
 
-ESP microcontrollers are renowned for their affordability, performance, and well-balanced feature set, including support for wireless communications.
+ESP32 microcontrollers are very popular because they are cheap, provide an excellent feature set, have a rich community with a plethora of example code, and are readily available. What makes them especially interesting for DIY projects is their versatility: lots of memory, radio, ADC, DAC (with some models) and plenty of GPIOs.
 
-This makes ESP microcontrollers very popular for DIY projects.
+On the down side, ESP32 do not excel in any area. So if you are focused on a specific feature, you may find other microcontrollers that outperform ESP32. For example:
 
-On the downside, ESP microcontrollers are power-hungry and may not be the best choice for battery-powered portable devices. Their power consumption during normal operation is well above *100mA*, whereas the most power-efficient microcontrollers (i.e. the *Nordic nRF52* series such as the *nRF52840*) consume just *4-8mA*.
+* **Power:**    
+  ESP32 are relatively power-hungry, and even deep sleep doesn't always work well with many boards. So for battery-operated projects, other microcontrollers are more efficient (i.e. the *Nordic nRF52* series such as the *nRF52840*).
+* **Signal Analysis:**    
+  If you need to analyze digital signals, i.e. to create I2C sniffers or protocol analyzers, even a cheap *RP2040* clone is better suited.    
+* **ADC:**    
+  When you need to measure analog signals, the built-in 12-bit ADCs do not provide the best precision, and they are not exactly linear either.   
+* **Radio:**    
+  While this is a strength of ESP32, many boards use poor antennas. If you need high sensitivity and work in areas with poor WiFi coverage, make sure you select a board with good antenna, or better yet choose one with an antenna jack for an external antenna.
+
 
 ## Overview
 
-The ESP family of microcontrollers has grown quite large over time. For general-purpose DIY projects, however, only a few models are relevant:
+Espressif, the maker of ESP32 microcontrollers, became popular with their very affordable [ESP8266](https://done.land/components/microcontroller/families/esp/esp8266/). It was used in many commercial WiFi-enabled devices. Soon, the DIY community adopted this microcontroller which ended the *Arduino* dominance.
 
-| Microcontroller | Remark | Successor |
-| --- | --- | --- |
-| [ESP8266](https://done.land/components/microcontroller/families/esp/esp8266/) | Single-Core Simple MCU, many users transitioned to this MCU from *Arduino* | [ESP32-C3](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-c3/), [ESP32-S2](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s2/) |
-| [ESP32S](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32s/) | Powerful Two-Core MCU, has become DIY default for many projects | **ESP32-S3** |
+Then, in 2016, a much more powerful dual-core [ESP32S](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32s/) was released. This marked the begin of the ESP32 era and soon replaced the *ESP8266* in many projects. In the following years, Espressif released a number of additional microcontrollers.
 
-The first ESP microcontroller with overwhelming traction was the [ESP8266](https://done.land/components/microcontroller/families/esp/esp8266/). In 2016, the much more powerful dual-core [ESP32S](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32s/) started to replace the *ESP8266* and established itself as an affordable general-purpose DIY standard.
+### Relevant ESP32 Models
 
-While this is still the case, a number of successor microcontrollers have surfaced. In a nutshell:
+From all the different ESP32 family members, these have gained traction in the DIY community:
 
-* For simple projects that used *ESP8266* previously, today *ESP32-S2* or *ESP32-C3* are used.
-* For more advanced projects that used *ESP32S* before, today *ESP32-S3* often is a better choice.
+
+| ESP32 Model | Description |
+| --- | --- |
+| ESP32-C3 | Replaces the *ESP8266* in smaller projects where radio is required. |
+| ESP32-S2 | Replaces the *ESP8266* in smaller projects where **no radio** is required. Provides a large number of GPIOs |
+| ESP32S | General-purpose microcontroller with good computational power. Oldest member of the ESP32 family |
+| ESP32-S3 | Replaces the *ESP32S*: more computational power, modern design |
 
 The [Espressif Product Comparison](https://products.espressif.com/#/product-comparison) provides a complete list of models and specs.
 
@@ -41,18 +51,17 @@ Unless this is important for you, you can safely ignore these MCUs:
 | **ESP32-P4** | Newest member, supports Wi-Fi 5 GHz |  Wi-Fi 2.4 GHz & 5 GHz, BLE 5.x |
 
 ### UART and USB Support
-The initial ESP models ([ESP8266](https://done.land/components/microcontroller/families/esp/esp8266/), [ESP32S](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32s/)) require a separate UART-to-USB chip (like *CH340*, *CP2102*, or *FTDI*) for programming and serial communication via USB. 
+To upload firmware via USB, the initial ESP models required a separate UART-to-USB chip (like *CH340*, *CP2102*, or *FTDI*). This sometimes required the installation of specific drivers on the PC, and for terminal outputs, it was crucial to set the correct baud rates.
 
-This often required the installation of specific drivers on the PC, and for terminal outputs, it was crucial to set the correct baud rates.
+All newer ESPs come with native USB hardware (*USB-OTG*), so no extra chip is needed, and there are no additional drivers required. There is also no need anymore to set a baud rate. The new native USB support always uses the highest available transfer speed. In addition, since no extra chip is needed anymore, native USB support enabled much smaller development boards.
 
-All newer ESPs come with native USB hardware (*USB-OTG*). This allows them to connect directly to a computer via USB for programming and serial communication, without the need for a separate UART-to-USB bridge chip. 
+Initially, this caused many compatibility issues with existing tools and development environments, but by now, on-board USB is well established and works very well.
 
-While this *theoretically* simplifies connecting the MCU to a PC (no special drivers required, no baud rate), in reality it initially caused other issues, mostly related to the tools that use the USB connection (programmer software). 
+#### Caveats
 
-One reason is that native USB connections can be established using different techniques: *USB-OTG* (on-the-go) versus *USB Serial/JTAG* (USB CDC). Some development tools were initially not fully compatible to both, and some development board designs implemented two *different* virtual serial ports, one for terminal communication, and another one for flashing firmware. Again, some programming tools weren't initially prepared for this.
+Native USB connections can be established using different techniques: *USB-OTG* (on-the-go) versus *USB Serial/JTAG* (USB CDC). Some development tools were initially not fully compatible to both, and some development board designs implemented two *different* virtual serial ports, one for terminal communication, and another one for flashing firmware. Again, some programming tools weren't initially prepared for this.
 
 For example, [ESP32-S2 Mini](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s2/s2mini/) boards were notorious for connection problems.
-
 
 That's why board designs temporarily continued to use dedicated UARTs despite using an ESP model that could actually communicate natively with USB.
 
@@ -61,26 +70,70 @@ Meanwhile, most software hickups have been resolved, and native USB connections 
 > [!TIP]
 > For native USB connections to flawlessly work, you must specify the correct USB connection method in your development environment, i.e. in *platform.io* (`platformio.ini`). Else, you may not be able to connect, or you may loose selected features (i.e. terminal output).
 
-Native USB support has a range of advantages:
-
-* No PC drivers required for UART chips
-* Faster, no need to specify baud rates
-* Smaller development boards (as no separate UART chip is required)
-
 
 ### Form Factor
 
 Despite its many additional features, **ESP32** and its successors are not necessarily larger in size. The raw chip size did not significantly change compared to the initial *ESP8266*. The **ESP32 C3**-based board from **Seeed** for example is tiny:
 
-<img src="images/esp32_c3_seed_top_front_t.png" width="40%" height="40%" />
+<img src="images/esp32_c3_seed_top_front_t.webp" width="40%" height="40%" />
 
 <sup>**ESP32** boards can be extremely small yet very powerful</sup>
 
 If you do not need a *USB Connector*, you can further cut board size. The picture below shows an **ESP8266** on such a board. The same form factor is available for **ESP32**, effectively reducing the board size to the size of the actual microcontroller and a few supporting elements like a *ceramic WiFi antenna*:
 
-<img src="images/esp8266_wo_USB_t.png" width="40%" height="40%" />
+<img src="images/esp8266_wo_USB_t.webp" width="40%" height="40%" />
 
 <sup>Boards without USB connector and UART are even smaller but require an external programmer to transfer the firmware.</sup>
+
+### Memory
+
+ESP32 microcontrollers exist in many different configurations, and when you purchase, you should carefully look at the details.
+
+* **Flash Memory:**    
+  Flash memory is persistent memory used to store your code. It is not suited for rapidly changing data since flash memory has a fixed number of read and write operations before it fails. 
+  
+  The entry level is **4MB**. There are also versions with **8MB** and **16MB**. Obviously, you should always go for the maximum flash memory you can get. Do not compare apples and oranges when looking for a good price: saving a buck or two makes no sense if you then get a board with just a fraction of the flash memory.    
+* **PSRAM:**    
+  PSRam is volatile memory that can be used to work with data that changes frequently. You need PSRAM for example with displays (as screen buffer) and if you want to analyze larger data sets.
+
+  Modern good ESP32 microcontrollers come with **8MB PSRAM**. Cheaper variants have no PSRAM at all. So this is an especially important aspect to look at when you are shopping for new ESP32 boards.
+
+Often, you find designators like **N16R8** which translates to *16MB Flash, 8MB PSRAM*. Alternatively, you may come across labels like **ESP32-S3R8** which translates to *ESP32-S3 microcontroller with 8MB PSRAM*.
+
+It can't be overstated how important it is to check especially the on-board PSRAM. For example, there are costly ESP32-S3 tablets that are an excellent base for prototyping as they contain almost all the hardware you need in most DIY projects. However, [some tablets](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s3/guitionjc3248w535/) use good ESP32-S3 microcontrollers with 8MB PSRAM, whereas others have no PSRAM at all.
+
+Purchasing a tablet without PSRAM would be a mistake as this severely limits the range of applications you can run on this tablet.
+
+## Identifying ESP32
+
+I just outlined how important subtle differences like the amount of PSRAM are. Unfortunately, many vendors do not specify these specs, or they are wrong.
+
+That's why you should **check your ESP32** microcontroller yourself. This tells you *exactly* what type of ESP32 you have, how the microcontroller is configured, and how much memory it has. 
+
+In fact, I recommend doing this test with any new ESP32 board you get to quickly verify that the board is working correctly, and that you got the type of microcontroller you ordered and paid for.
+
+The test is super simple and does not require any special tools:
+
+1. Connect your ESP32 board to one of your USB ports.
+2. Navigate to one of the diagnostic websites listed below.
+3. Click its *Connect* or *Read chip info* button.
+4. A popup lists all connected USB ports; select the one that your ESP32 is connected to.
+
+> If your browser cannot connect to your microcontroller, make sure your browser is compatible with this connection technique. *Chrome* browsers are guaranteed to work. If you still cannot connect even with a *Chrome* browser, then reboot your PC to rule out any other issue before you declare the board as defective.
+
+### ESPConnect
+
+[ESPConnect](https://thelastoutpostworkshop.github.io/ESPConnect/?utm_source=chatgpt.com) is one of the most sophisticated browser-based tools.
+
+<img src="images/espconnect1.webp" width="100%" height="100%" />
+
+### ESPInspector
+
+[ESPInspector](https://make.cs.umass.edu/uc/esp32-info.html?utm_source=chatgpt.com) is another capable browser-based tool.
+
+<img src="images/espinspector1.webp" width="100%" height="100%" />
+
+
 
 
 ## History and Differences
@@ -240,4 +293,4 @@ To commission and control your *Matter*-compliant device, use any *Matter* contr
 
 > Tags: Microcontroller, ESP8266, ESP32, ESP32S, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4, WiFi, Bluetooth, BLE, Zigbee, Thread, Matter, CAN, AI, Camera, USB, JTAG, OTG
 
-[Visit Page on Website](https://done.land/components/microcontroller/families/esp/esp32?405392031823244200) - created 2024-03-23 - last edited 2025-08-02
+[Visit Page on Website](https://done.land/components/microcontroller/families/esp/esp32?405392031823244200) - created 2024-03-23 - last edited 2026-12-02

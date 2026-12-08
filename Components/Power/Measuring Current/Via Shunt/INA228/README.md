@@ -64,12 +64,22 @@ To better judge whether the INA228 is right for you, here are the most important
 
   <img src="images/ina228_matek2.webp" width="40%" height="40%" />
    
-  Clearly, you can identify its high-current shunt resistor with an extremely low *200 uΩ* resistance, and thanks to INA228's 20-bit ADC, its precision remains high even with low currents.
+  Clearly, you can identify its high-current shunt resistor with an extremely low *200 uΩ* resistance, and thanks to INA228's 20-bit ADC, its precision remains high even with low currents.   
+
+  **WARNING:** As of fall 2026, **Matek I2C-INA-BM** boards now silently use the inferior **INA238** (16-bit precision instead of 20-bit, no counters for *mAh* and *mWh*), despite most vendors still advertising it as **INA228** board.
+
+  Since there is no clear communication by *Matek*, apparently the new and inferior **INA238** boards are not an alternative SKU but in fact the new default board.
+
+  **If you have purchased this board recently, make sure you double-check the markings on the chip so you can return it.**
 
 * **Charge and Energy Accumulation:**    
   While cheaper chips calculate power internally, they do not *accumulate* it. Your microcontroller needs to poll the values in short intervals and accumulate the readings externally. This ties up the microcontroller, is inherently inaccurate, and congests I2C. 
   
-  INA228 autonomously accumulates both charge and enery. It delivers total mAh or mWh when you need it - ideal for i.e. battery testing. 
+  INA228 autonomously accumulates both charge and enery. It delivers total mAh or mWh when you need it - ideal for i.e. battery testing.   
+
+  This benefit is another reason why recent **Matek I2C-INA-BM** boards are no longer a good choice: the **INA238** that is now used on these boards does not support charge and energy accumulation.
+
+
 
 ## Breakout Boards
 
@@ -102,22 +112,24 @@ There are many ready-to-use breakout boards available. Here are the most commonl
 
   The boards can use INA226, INA228, or INA229, so again make sure you order the correct version. And even if you do, verify that the correct chip is used. It is quite common that these boards come with a cheap INA226, often hidden beneath a "quality control" sticker, even though an expensive INA228 was ordered.
 
-* **Heavy-Duty MATEK I2C-INA-BM (204,8 A):**   
-  [This board](https://www.mateksys.com/?portfolio=i2c-ina-bm) is ideal for measuring seriously high currents. It is well made and comes with a 200 uΩ copper precision shunt. The board is designed for 150 A continuous and 204,8 A in short bursts, and is often used with drones.
+* **Heavy-Duty MATEK I2C-INA-BM (204,8 A):** 
+
+  If you have older versions of this board in stock, then [this board](https://www.mateksys.com/?portfolio=i2c-ina-bm) is ideal for measuring seriously high currents. It is well made and comes with a 200 uΩ copper precision shunt. The board is designed for 150 A continuous and 204,8 A in short bursts, and is often used with drones.
 
   <img src="images/ina228_matek1.webp" width="30%" height="30%" />
 
-  The well-made package comes with JST 1.25 connector cables. Since this board is targeted towards drone operation, it does not use the Qwiic JST 1.0 connector.
+  Newer versions of this board no longer use an **INA228** (replaced by **INA238**), so they now have a significantly reduced precision and no charge and energy accumulation anymore. This makes these boards a poor choice for many use cases.
+
+  The package comes with JST 1.25 connector cables. Since this board is targeted towards drone operation, it does not use the Qwiic JST 1.0 connector.
 
   <img src="images/ina228_matek2.webp" width="80%" height="80%" />
 
-
-  In addition, this is a **5V board** specified to operate in a range of 4-9 V, so it does not fit well with modern 3.3 V microcontrollers, even though my boards did work flawlessly with 3.3 V as well. 
+  **IMPORTANT:**  This board is designed for **5V supplies** (specified operating voltage 4-9 V). My boards work well with 3.3 V microcontrollers however this is clearly out of spec.
  
 
 ### Prices
 
-The cost of these boards vary greatly, and you can save much money by carefully comparing offers.
+The cost of boards vary greatly. You can save considerably by carefully comparing offers.
 
 
 | Board | Competitive Price | Sometimes as much as |
@@ -137,6 +149,6 @@ Shop wisely, compare extensively, and wait for a sale. It pays off.
 [INA228 Datasheet including I2C register map](materials/ina228.pdf)
 
 
-> Tags: Measure, Current, INA, Shunt, Adafruit, INA228, Matek
+> Tags: Measure, Current, INA, Shunt, Adafruit, INA228, MATEK I2C-INA-BM
 
-[Visit Page on Website](https://done.land/components/power/measuringcurrent/viashunt/ina228?980106101205262717) - created 2026-10-04 - last edited 2026-10-04
+[Visit Page on Website](https://done.land/components/power/measuringcurrent/viashunt/ina228?980106101205262717) - created 2026-10-04 - last edited 2026-11-27

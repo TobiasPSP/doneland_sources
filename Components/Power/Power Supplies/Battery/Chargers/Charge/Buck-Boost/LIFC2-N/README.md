@@ -1,10 +1,10 @@
 <img src="/assets/images/charging.png" width="100%" height="100%" />
 
-# LIFC2-N 2-4S 18W LiIon/LiPo Charger 
+# LIFC2-N 2-4S 18W LiIon/LiPo/LiFePo4 Charger 
 
-> 2-4S LiIon/LiPo Buck-Boost Charger With USB-C Input
+> 2-4S LiIon/LiPo/LiFePo4 Buck-Boost Charger With USB-C Input
 
-This small breakout board is a highly flexible charger for 2-4S LiIon battery packs.
+This small breakout board is a highly flexible charger for 2-4S lithium battery packs.
 
 <img src="images/lifc2-n__usb_t.webp" width="50%" height="50%" />
 
@@ -14,12 +14,13 @@ It can be powered via USB-C port or via a fixed input voltage in the range of 5-
 * When using USB-A cables, it requests 12V.     
 * With non-USB PD power supplies, it uses 5V input.    
 
-> [!NOTE]
-> Boards come preconfigured for **2S**, **3S**, or **4S** **LiIon** battery packs. Make sure you order the version you need. It is **not possible to re-configure the board** later for a different string count.
+The charging voltage is set by four resistors on the board and can range from 3.6 V to 21.0 V. Boards are typically preconfigured for **LiIon/LiPo** chemistry, and there are versions for **2-4S**. 
+
+Using the boards with **LiFePo4** or **LiHV** requires manually adjusting the resistor values.
 
 
 > [!IMPORTANT]
-> While the predecessor **LIFC1** board targeted *LiFePo4* cells, the **LIFC2** targets *LiIon/LiPo* and cannot be used for *LiFePo4*.
+> While the predecessor **LIFC1** board targeted *LiFePo4* cells, the **LIFC2** targets *LiIon/LiPo*. If you want to use *LiFePo4*, you need to manually adjust the voltage configuration resistors on the board.
 
 ## Overview
 
@@ -35,9 +36,10 @@ This board uses an unknown (and undocumented) power management chip. Considering
 
 | Item | Description |
 | --- | --- |
-| Voltage Input | 5-20V, built-in USB PD Trigger up to 20V |
-| Battery Chemistry | *LiIon* or *LiPo*<br/>*(LiFePo4 not supported)* |
-| String Count | 2S, 3S, **or** 4S<br/>*(preconfigured, not adjustable)* |
+| Voltage Input | *5V - 20V* (built-in USB PD Trigger) |
+| Charger Voltage Range | *3.6V - 21V* |
+| Battery Chemistry | all chemistries <br/>(preconfigured for LiIon/LiPo) |
+| String Count | 2S - 4S |
 | LEDs | 3 LEDs (red, green, and blue)<br/>*charging*, *quick charge*, and *fully charged* |
 | Protections | Over-Temperature, Short-Circuit<br/>*(separate BMS required)* |
 
@@ -55,39 +57,81 @@ Here are the most important differences:
 | USB Connector | USB-C and Micro-USB | USB-C |
 | Power | 18W | 18W |
 | Preconfigured | **LiFePo4**<br/>2-4S | **LiIon/LiPo**<br/>2-4S |
-| Configurable | yes, via `R1` and `R2` | no |
+| Configurable | yes, via `R1` and `R2` | yes, via 4 unlabeled resistors |
 
 The most notable differences are the target battery chemistries:
 
 * **LIFC1** targets *LiFePo4* chemistries with lower charging voltages. Its USB trigger supports 9V and 12V.
 * **LIFC2** targets *LiIon/LiPo* chemistries. Since charging voltages are higher compared to *LiFePo4*, its USB trigger voltages were raised to up to *20V*.
 
-## Reconfiguration Misconceptions
-The older *LIFC1* could be re-configured using two clearly marked resistors `R1` and `R2`. This way, you could change its target cell chemistry from *LiFePo4* to *LiIon*, and you could also change the string count as needed.
+> [!NOTE]
+> You can use **both boards** with **all lithium chemistries** if you are willing and capable of adjusting the voltage configuration resistors on the board.
 
-With **LIFC2**, manual **re-configuration is no longer possible** despite some sellers claiming so.
+## Reconfiguring Charging Voltage
 
-### Confusion Among Sellers
-The original manufacturer has stopped producing *LIFC1*. It is (currently) no longer available on the Chinese market.
+Boards are sold preconfigured to a specific charger voltage. Typically, boards are preconfigured for **LiIon/LiPo** and available in versions for 2S, 3S, and 4S.
 
-This apparently let many sellers to believe that *LIFC2* was some sort of successor to *LIFC1* and a direct replacement - **which it clearly is not**: *LIFC1* targets *LiFePo4* whereas *LIFC2* targets *LiIon/LiPo*, and it would be catastrophic if you replaced a *LIFC1* with a *LIFC2* and tried to charge a *LiFePo4* battery with it.
+You can always change the charger voltage though by adjusting four (tiny) resistors on the board, and there are good reasons for it:
 
-There are almost no sellers anymore who sell *LIFC1*, and those who still advertise it, silently ship *LIFC2* instead. 
+* you want to change the string count later
+* you want to target LiFePo4 chemistry
+* you want to target LiHV cells
+* you want to support special use cases, i.e. build a charger that charges just to a 70% storage level
 
-### Chip Determines String Count
-Here is a direct comparison of 4S, 3S, and 2S versions of LIFC2 (from top to down):
+Four resistors determine the charger voltage. Unfortunately, they are not labeled. 
+
+> [!NOTE]
+> In a previous version of this article I accidentally missed the option to reconfigure the charging voltage. Big thanks to *Misha1tigr* and *sergii-brt* for calling this out!   
 
 
-<img src="images/lifc2-n_2-4s_compare_t.webp" width="100%" height="100%" />
+### Identifying Resistors
+Below the main chip, you find a bank of four resistors, with the rightmost typically being absent (unpopulated).
 
-As you can see, even on close inspection **there are no differences in passive components**. All three boards use the same resistors and capacitor values. 
+Here are the three stock board versions preconfigured for 2-4S LiIon/LiPo, with the respective voltage resistors marked:
 
-So with LIFC2, there are clearly no "resistors `R1` and `R2`" anymore that could be adjusted. Instead, the boards use **different chip versions**. This makes production easier but eliminates the option to manually re-configure the board.
+<img src="images/lifc2-n_2-4s_compare3_t.webp" width="100%" height="100%" />
 
-### No Longer Applicable
-Many sellers still use the "reconfiguration information" involving `R1` and `R2` that was applicable to *LIFC1* but no longer applies to *LIFC2*.      
 
-On the older *LIFC1* board, these resistors were clearly marked on the board and documented on the backside:
+
+The resistor bank is organized in *pairs*: the first two resistors are connected in parallel, and so are the latter two. This way, you can use one primary resistor, then use a second large value resistor to fine tune the total resistance of the pair.
+
+The resistors are not labeled on the board, let's call the first two `R1` and `R1.1`, and the second two `R2` and `R2.1`.
+
+### Setting Charging Voltage aka String Count
+
+The total resistance of two resistors in parallel are calculated as follows:
+
+<img src="images/lifc2_formula1.webp" width="40%" height="40%" />
+
+
+The formula for setting the charging voltage is:
+
+<img src="images/lifc2_formula2.webp" width="30%" height="30%" />
+
+
+This assumes `R1.1` and `R2.1`being unpopulated. To calculate the voltage with all four resistors in place, use this:
+
+<img src="images/lifc2_formula3.webp" width="50%" height="50%" />
+
+### Example Calculation
+
+Consider this configuration:
+
+| Resistor | Value |
+| --- | --- |
+| `R1` | 18M |
+| `R1.1`| 18.2K |
+| `R2` | 180K |
+| `R2.1` | *(unpopulated))* |
+
+According to above formula, this would set the charging voltage to 10.9 V, suitable for 3S LiFePo4:
+
+<img src="images/lifc2_formula4.webp" width="60%" height="60%" />
+
+
+### Older Boards
+
+On the older *LIFC1* board, the configuration resistors are clearly marked on the board and documented on the backside:
 
   <img src="images/lifc1_compare2_t.webp" width="50%" height="50%" />
 
@@ -96,13 +140,8 @@ On the older *LIFC1* board, these resistors were clearly marked on the board and
 
   <img src="images/lifc2-n_back_top_t.webp" width="50%" height="50%" />
 
-You can therefore use *LIFC2* boards only in their pre-configured **2S**, **3S**, **-or- 4S** setup, and only for **LiIon/LiPo** cells.
 
-> [!NOTE]
-> *LIFC2* is an awesome board that works very well and is more affordable than *LIFC1*. While you may not be able to reconfigure it, or use it for *LiFePo4*, most users wouldn't want to fiddle with tiny resistors anyway. Just make sure you order the board in the configuration you need, and you are all set.
-
-
-All board versions I tested worked flawlessly for the string count that they were made for, and they all cut charging power at exactly *18W* maximum (short of *1A* for a *4S* configuration).
+All board versions I tested cut charging power at exactly *18W* maximum (short of *1A* for a *4S* configuration).
 
 
 ### Heat Generation
@@ -163,4 +202,4 @@ This is not true anymore for *LIFC2* and false information. The board cannot be 
 
 > Tags: LIFC2-N, LIFC1, LX-LIFC1, 2S, 3S, 4S, LiIon, Charger, USB PD
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/battery/chargers/charge/buck-boost/lifc2-n?204605101913255914) - created 2025-10-12 - last edited 2025-10-28
+[Visit Page on Website](https://done.land/components/power/powersupplies/battery/chargers/charge/buck-boost/lifc2-n?204605101913255914) - created 2025-10-12 - last edited 2026-11-27
