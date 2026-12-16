@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="486" viewBox="0 0 1000 486" role="img" aria-labelledby="title desc">
+  <title id="title">nRF52840 power supply modes</title>
+  <desc id="desc">Normal voltage mode connects VDD and VDDH to a 1.7 to 3.6 volt supply, bypassing REG0. High voltage mode uses VDDH at 2.5 to 5.5 volts and REG0 supplies VDD. In each mode VDD determines GPIO logic levels and REG1 powers the core. USB VBUS supplies a separate USB regulator.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#43566a"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#152c43;font-size:17px} .head{font-size:23px;font-weight:bold}.small{font-size:15px}.bold{font-weight:bold}.wire{stroke:#43566a;stroke-width:2.5;fill:none;stroke-linejoin:round;marker-end:url(#arrow)}.branch{stroke:#43566a;stroke-width:2.5;fill:none;stroke-linejoin:round}.chip{fill:#f4f7fa;stroke:#9bafbf;stroke-width:1.5;stroke-dasharray:6 5}.supply{fill:#fff0d4;stroke:#c18c35;stroke-width:1.6}.reg{fill:#dcebf7;stroke:#6195bd;stroke-width:1.6}.load{fill:#e2f2e7;stroke:#70a584;stroke-width:1.6}.usb{fill:#f0e9fa;stroke:#9675b4;stroke-width:1.6}
+    </style>
+  </defs>
+  <rect x="12" y="12" width="478" height="462" rx="13" fill="#fff" stroke="#c6d1da"/>
+  <rect x="510" y="12" width="478" height="462" rx="13" fill="#fff" stroke="#c6d1da"/>
+  <text class="head" x="251" y="46" text-anchor="middle">Normal-voltage mode</text>
+  <text class="head" x="749" y="46" text-anchor="middle">High-voltage mode</text>
+  <rect class="supply" x="38" y="66" width="242" height="56" rx="7"/>
+  <text class="bold" x="159" y="89" text-anchor="middle">1.7–3.6 V supply</text><text class="small" x="159" y="110" text-anchor="middle">VDD and VDDH tied together</text>
+  <rect class="supply" x="536" y="66" width="242" height="56" rx="7"/>
+  <text class="bold" x="657" y="89" text-anchor="middle">2.5–5.5 V supply</text><text class="small" x="657" y="110" text-anchor="middle">e.g. protected 1S Li-ion cell</text>
+  <rect class="usb" x="316" y="66" width="148" height="56" rx="7"/>
+  <text class="bold" x="390" y="89" text-anchor="middle">USB VBUS</text><text class="small" x="390" y="110" text-anchor="middle">5 V nominal</text>
+  <rect class="usb" x="814" y="66" width="148" height="56" rx="7"/>
+  <text class="bold" x="888" y="89" text-anchor="middle">USB VBUS</text><text class="small" x="888" y="110" text-anchor="middle">5 V nominal</text>
+  <rect class="chip" x="28" y="153" width="446" height="298" rx="10"/>
+  <rect class="chip" x="526" y="153" width="446" height="298" rx="10"/>
+  <text class="small bold" x="46" y="177">nRF52840</text><text class="small bold" x="544" y="177">nRF52840</text>
+  <path class="wire" d="M159 122V263"/><text class="small" x="169" y="207">REG0 bypassed</text>
+  <path class="wire" d="M657 122V186"/><text class="small" x="668" y="144">VDDH</text>
+  <rect class="reg" x="550" y="186" width="214" height="57" rx="7"/>
+  <text class="bold" x="657" y="209" text-anchor="middle">REG0</text><text class="small" x="657" y="231" text-anchor="middle">LDO or DC/DC</text>
+  <path class="wire" d="M657 243V263"/>
+  <rect class="load" x="55" y="263" width="208" height="52" rx="7"/>
+  <text class="bold" x="159" y="285" text-anchor="middle">VDD / GPIO logic</text><text class="small" x="159" y="304" text-anchor="middle">Equals input voltage</text>
+  <rect class="load" x="553" y="263" width="208" height="52" rx="7"/>
+  <text class="bold" x="657" y="285" text-anchor="middle">VDD / GPIO logic</text><text class="small" x="657" y="304" text-anchor="middle">1.8–3.3 V configurable*</text>
+  <path class="wire" d="M159 315V333"/><path class="wire" d="M657 315V333"/>
+  <rect class="reg" x="55" y="333" width="208" height="48" rx="7"/>
+  <rect class="reg" x="553" y="333" width="208" height="48" rx="7"/>
+  <text class="bold" x="159" y="353" text-anchor="middle">REG1</text><text class="small" x="159" y="371" text-anchor="middle">LDO or DC/DC</text>
+  <text class="bold" x="657" y="353" text-anchor="middle">REG1</text><text class="small" x="657" y="371" text-anchor="middle">LDO or DC/DC</text>
+  <path class="wire" d="M159 381V400"/><path class="wire" d="M657 381V400"/>
+  <rect class="load" x="55" y="400" width="208" height="35" rx="7"/>
+  <rect class="load" x="553" y="400" width="208" height="35" rx="7"/>
+  <text class="bold" x="159" y="423" text-anchor="middle">CPU / radio</text><text class="bold" x="657" y="423" text-anchor="middle">CPU / radio</text>
+  <path class="wire" d="M390 122V186"/><path class="wire" d="M888 122V186"/>
+  <rect class="usb" x="316" y="186" width="148" height="57" rx="7"/>
+  <rect class="usb" x="814" y="186" width="148" height="57" rx="7"/>
+  <text class="bold" x="390" y="209" text-anchor="middle">USB regulator</text><text class="small" x="390" y="231" text-anchor="middle">3.3 V</text>
+  <text class="bold" x="888" y="209" text-anchor="middle">USB regulator</text><text class="small" x="888" y="231" text-anchor="middle">3.3 V</text>
+  <path class="wire" d="M390 243V263"/><path class="wire" d="M888 243V263"/>
+  <rect class="usb" x="316" y="263" width="148" height="52" rx="7"/>
+  <rect class="usb" x="814" y="263" width="148" height="52" rx="7"/>
+  <text class="bold" x="390" y="285" text-anchor="middle">USB signaling</text><text class="small" x="390" y="304" text-anchor="middle">D+ / D−</text>
+  <text class="bold" x="888" y="285" text-anchor="middle">USB signaling</text><text class="small" x="888" y="304" text-anchor="middle">D+ / D−</text>
+  <text class="small" x="390" y="369" text-anchor="middle">QFN48 supported</text>
+  <text class="small" x="888" y="350" text-anchor="middle">* Subject to</text><text class="small" x="888" y="369" text-anchor="middle">input headroom.</text><text class="small" x="888" y="405" text-anchor="middle">Not on QFN48.</text>
+</svg>

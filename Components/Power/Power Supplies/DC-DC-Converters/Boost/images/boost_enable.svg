@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#087eaa"/></marker></defs><rect x="12" y="12" width="976" height="396" rx="24" fill="none" stroke="#9dafbf" stroke-width="2"/>
+<text x="42" y="57" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#263b50">Controlling EN from a microcontroller</text>
+<text x="42" y="88" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">Typical active-high enable wiring • verify the actual regulator datasheet</text>
+<path d="M500 112 V370" stroke="#9dafbf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="50" y="137" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#263b50">Factory configuration</text>
+<text x="535" y="137" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#263b50">GPIO-controlled configuration</text>
+<rect x="310" y="220" width="140" height="110" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<text x="380" y="270" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" text-anchor="middle" fill="#263b50">Boost IC</text>
+<text x="320" y="246" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">EN</text>
+<path d="M310 243 H215 V223" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M215 165 V165.0 M215 223.0 V223" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="202" y="165.0" width="26" height="58" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<text x="235" y="199" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">Rpull-up</text>
+<path d="M215 165 H145" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="145" y="159" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#263b50">VIN</text>
+<text x="52" y="373" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#52677c">Always enabled when VIN is present</text>
+<rect x="810" y="220" width="140" height="110" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<text x="880" y="270" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" text-anchor="middle" fill="#263b50">Boost IC</text>
+<text x="820" y="246" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">EN</text>
+<rect x="535" y="215" width="100" height="58" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<text x="585" y="250" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#263b50">GPIO</text>
+<path d="M635 243 H810" stroke="#087eaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="720" cy="243" r="4" fill="#087eaa"/>
+<path d="M720 243 V257.5 M720 315.5 V330" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="707" y="257.5" width="26" height="58" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<path d="M720 330 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="742" y="292" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">100 kΩ</text>
+<text x="535" y="393" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#52677c">Default off • common ground required</text>
+</svg>

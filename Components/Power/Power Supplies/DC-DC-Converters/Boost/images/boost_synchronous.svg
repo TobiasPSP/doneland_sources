@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460"><defs>
+<marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#087eaa"/></marker>
+<marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b65d15"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bd3939"/></marker>
+<marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#263b50"/></marker>
+</defs><rect x="12" y="12" width="976" height="436" rx="24" fill="none" stroke="#9dafbf" stroke-width="2"/>
+<text x="42" y="56" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#263b50">Synchronous boost converter</text>
+<text x="42" y="87" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">Two controlled switches • body diodes shown separately</text>
+<path d="M90 178 H220" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M220 178 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M356 178 H502" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M502 178 H540 M620 178 H658" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="540" cy="178" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="620" cy="178" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<path d="M545 178 L615 144" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M502 178 V116 H528 M632 116 H658 V178" stroke="#52677c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M528 116 H561 M599 116 H632 M599 93 V139 M561 95 L599 116 L561 137 Z" stroke="#52677c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M658 178 H930" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="580" y="151" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">S2</text>
+<path d="M420 178 V229.0 M420 299.0 V350" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="420" cy="229.0" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="420" cy="299.0" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<path d="M420 294.0 L455 234.0" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M420 178 H365 V224 M365 304 V350 H420" stroke="#52677c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(365 264) rotate(-90)">
+<path d="M-52 0 H-19 M19 0 H52 M19 -23 V23 M-19 -21 L19 0 L-19 21 Z" stroke="#52677c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M740 178 V256.0 m-24 0 h48 m-48 16 h48 M740 272.0 V350" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M885 178 V234.0 M885 294.0 V350" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="872" y="234.0" width="26" height="60" rx="2" fill="none" stroke="#263b50" stroke-width="3"/>
+<text x="909" y="270" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#263b50">Load</text>
+<path d="M90 350 H930" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="420" cy="178" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="420" cy="350" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="740" cy="178" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="740" cy="350" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="885" cy="178" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="885" cy="350" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="90" cy="178" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="90" cy="350" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="930" cy="178" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="930" cy="350" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<path d="M520 350 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="90" y="148" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">VIN</text>
+<text x="930" y="148" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">VOUT</text>
+<text x="288" y="140" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">L1</text>
+<text x="472" y="270" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#263b50">S1</text>
+<text x="770" y="270" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#263b50">COUT</text>
+<text x="447" y="205" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#52677c">SW</text>
+<text x="42" y="416" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">Simplified power stage • controller and input bypass capacitor omitted</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="854" viewBox="0 0 1000 854">
+<title>Choosing a voltage conversion method</title>
+<desc>AC uses a transformer. DC may require a buck-boost, boost or step-down solution. For small currents and voltage drops, choose a resistor or linear regulator according to load stability and regulation needs.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>
+<rect x="12" y="12" width="976" height="830" rx="25" fill="none" stroke="#a9b8c7" stroke-width="1.7"/>
+<text x="40" y="56" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#172b40">Choosing a voltage converter</text>
+<text x="40" y="84" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#475569">Follow the questions to find a suitable way of changing voltage.</text>
+<text x="40" y="122" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#526579">DECISION</text>
+<text x="603" y="122" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#526579">RECOMMENDED METHOD</text>
+<rect x="40" y="140" width="430" height="94" rx="15" fill="#f8fafc" stroke="#91a3b6" stroke-width="1.7"/>
+<text x="255.0" y="194.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">Is your input voltage AC?</text>
+<rect x="603" y="140" width="357" height="94" rx="15" fill="#e9f2ff" stroke="#6595cc" stroke-width="1.7"/>
+<text x="619" y="169" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#172b40">Transformer</text>
+<text x="619" y="194" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">Step up or down; autotransformer</text>
+<text x="619" y="214" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">if isolation is not needed.</text>
+<path d="M470 187 H598" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="536" y="176" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">Yes</text>
+<path d="M255 234 V260" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="268" y="255" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">No (DC)</text>
+<rect x="40" y="265" width="430" height="94" rx="15" fill="#f8fafc" stroke="#91a3b6" stroke-width="1.7"/>
+<text x="255.0" y="306.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">Can the input be above AND</text>
+<text x="255.0" y="332.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">below your target voltage?</text>
+<rect x="603" y="265" width="357" height="94" rx="15" fill="#e3f5ef" stroke="#59a28a" stroke-width="1.7"/>
+<text x="619" y="294" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#172b40">Buck-Boost converter</text>
+<text x="619" y="319" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">Raises or lowers DC voltage.</text>
+<path d="M470 312 H598" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="536" y="301" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">Yes</text>
+<path d="M255 359 V385" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="268" y="380" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">No</text>
+<rect x="40" y="390" width="430" height="94" rx="15" fill="#f8fafc" stroke="#91a3b6" stroke-width="1.7"/>
+<text x="255.0" y="431.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">Is the input below your</text>
+<text x="255.0" y="457.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">target voltage?</text>
+<rect x="603" y="390" width="357" height="94" rx="15" fill="#e3f5ef" stroke="#59a28a" stroke-width="1.7"/>
+<text x="619" y="419" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#172b40">Boost converter</text>
+<text x="619" y="444" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">For low-power auxiliary voltages,</text>
+<text x="619" y="464" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">consider a suitable charge pump.</text>
+<path d="M470 437 H598" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="536" y="426" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">Yes</text>
+<path d="M255 484 V510" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="268" y="505" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">No</text>
+<rect x="40" y="515" width="430" height="94" rx="15" fill="#f8fafc" stroke="#91a3b6" stroke-width="1.7"/>
+<text x="255.0" y="556.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">Are load current and</text>
+<text x="255.0" y="582.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">voltage difference low?</text>
+<rect x="560" y="515" width="400" height="94" rx="15" fill="#f8fafc" stroke="#91a3b6" stroke-width="1.7"/>
+<text x="760.0" y="556.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="600" fill="#172b40">Very low, nearly constant current</text>
+<text x="760.0" y="582.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="600" fill="#172b40">and no need for precise voltage?</text>
+<path d="M470 562 H555" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="515" y="551" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">Yes</text>
+<path d="M255 609 V674" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="268" y="646" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">No</text>
+<rect x="40" y="680" width="430" height="100" rx="15" fill="#e3f5ef" stroke="#59a28a" stroke-width="1.7"/>
+<text x="56" y="709" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#172b40">Buck converter</text>
+<text x="56" y="734" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">Efficient DC step-down.</text>
+<text x="56" y="754" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">Suitable for higher currents or voltage drops.</text>
+<path d="M645 609 V674" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="658" y="646" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">Yes</text>
+<path d="M865 609 V674" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="878" y="646" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">No</text>
+<rect x="540" y="680" width="210" height="100" rx="15" fill="#fff5df" stroke="#c7a355" stroke-width="1.7"/>
+<text x="556" y="709" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#172b40">Resistor / divider</text>
+<text x="556" y="734" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#334155">Simple voltage drop.</text>
+<text x="556" y="754" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#334155">Not a regulated supply.</text>
+<rect x="760" y="680" width="200" height="100" rx="15" fill="#fff5df" stroke="#c7a355" stroke-width="1.7"/>
+<text x="776" y="709" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#172b40">Linear regulator</text>
+<text x="776" y="734" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#334155">LDO for small drops.</text>
+<text x="776" y="754" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#334155">Stable output.</text>
+<path d="M40 797 H960" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="40" y="820" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#475569">Assumes AC-to-AC or positive DC output. Check voltage range, current and heat.</text>
+</svg>

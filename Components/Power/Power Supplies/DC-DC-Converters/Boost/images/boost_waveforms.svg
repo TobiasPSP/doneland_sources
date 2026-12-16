@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570"><defs>
+<marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#087eaa"/></marker>
+<marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b65d15"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bd3939"/></marker>
+<marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#263b50"/></marker>
+</defs><rect x="12" y="12" width="976" height="546" rx="24" fill="none" stroke="#9dafbf" stroke-width="2"/>
+<text x="42" y="56" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#263b50">Switching waveforms</text>
+<text x="42" y="87" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">Example: 5 V to 12 V • ideal CCM • duty cycle ≈ 58%</text>
+<rect x="270" y="122" width="110.83333333333333" height="350" fill="#087eaa" opacity="0.07"/>
+<path d="M380.8333333333333 122 V472" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="460" y="122" width="110.83333333333333" height="350" fill="#087eaa" opacity="0.07"/>
+<path d="M570.8333333333334 122 V472" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<rect x="650" y="122" width="110.83333333333333" height="350" fill="#087eaa" opacity="0.07"/>
+<path d="M760.8333333333334 122 V472" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M840 122 V472" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="45" y="166" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#263b50">S1 gate</text>
+<text x="45" y="193" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#52677c">on / off</text>
+<path d="M270 178 H875" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45" y="257" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#263b50">SW voltage</text>
+<text x="45" y="284" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#52677c">0 V / ≈ 12 V</text>
+<path d="M270 269 H875" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45" y="348" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#263b50">L1 current</text>
+<text x="45" y="375" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#52677c">continuous</text>
+<path d="M270 360 H875" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="45" y="439" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#263b50">VOUT</text>
+<text x="45" y="466" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#52677c">≈ 12 V + ripple</text>
+<path d="M270 451 H875" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M270 190 V145 H380.8333333333333 V190 H460 M460 190 V145 H570.8333333333334 V190 H650 M650 190 V145 H760.8333333333334 V190 H840 " stroke="#087eaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M270 281 H380.8333333333333 V235 H460 V281 M460 281 H570.8333333333334 V235 H650 V281 M650 281 H760.8333333333334 V235 H840 V281 " stroke="#087eaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M270 377 L380.8333333333333 330 L460 377 M460 377 L570.8333333333334 330 L650 377 M650 377 L760.8333333333334 330 L840 377 " stroke="#087eaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M270 442 L380.8333333333333 457 L460 442 M460 442 L570.8333333333334 457 L650 442 M650 442 L760.8333333333334 457 L840 442 " stroke="#b65d15" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M270 490 H870" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ink)"/>
+<text x="876" y="496" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#263b50">t</text>
+<text x="42" y="540" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">Shaded regions: S1 on • output capacitor supports the load during this phase.</text>
+</svg>

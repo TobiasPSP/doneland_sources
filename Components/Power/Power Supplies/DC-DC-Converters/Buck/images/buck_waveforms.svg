@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#087eaa"/></marker></defs><rect x="12" y="12" width="976" height="526" rx="24" fill="none" stroke="#9dafbf" stroke-width="2"/>
+<text x="42" y="57" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#263b50">From pulses to a stable voltage</text>
+<text x="42" y="88" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">Idealized waveforms • 12 V input, 5 V output • continuous conduction</text>
+<rect x="250" y="118" width="87.5" height="354" rx="3" fill="#087eaa" opacity=".07"/>
+<path d="M250 118 V472" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="293.75" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#087eaa">ON</text>
+<text x="398.75" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#52677c">OFF</text>
+<rect x="460" y="118" width="87.5" height="354" rx="3" fill="#087eaa" opacity=".07"/>
+<path d="M460 118 V472" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="503.75" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#087eaa">ON</text>
+<text x="608.75" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#52677c">OFF</text>
+<rect x="670" y="118" width="87.5" height="354" rx="3" fill="#087eaa" opacity=".07"/>
+<path d="M670 118 V472" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="713.75" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#087eaa">ON</text>
+<text x="818.75" y="135" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#52677c">OFF</text>
+<text x="42" y="188" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#263b50">SW voltage</text>
+<path d="M250 200 H930" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="318" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#263b50">Inductor current</text>
+<path d="M250 330 H930" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="438" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#263b50">Output voltage</text>
+<path d="M250 450 H930" stroke="#9dafbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="234" y="160" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#52677c">12 V</text>
+<text x="234" y="205" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#52677c">0 V</text>
+<path d="M250 200 V155 H337.5 V200 H460 V155 H547.5 V200 H670 V155 H757.5 V200 H880" stroke="#087eaa" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M250 305 L337.5 260 L460 305 L547.5 260 L670 305 L757.5 260 L880 305" stroke="#087eaa" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M250 282.5 H880" stroke="#52677c" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="234" y="287" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#52677c">IOUT</text>
+<path d="M250 421 H880" stroke="#52677c" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="234" y="426" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="normal" text-anchor="end" fill="#52677c">5 V</text>
+<path d="M250 424 Q293.75 432 337.5 418 Q398.75 410 460 424 Q503.75 432 547.5 418 Q608.75 410 670 424 Q713.75 432 757.5 418 Q818.75 410 880 424" stroke="#087eaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="510" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#52677c">Duty cycle ≈ 42% • output ripple exaggerated for visibility</text>
+<text x="925" y="490" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="#52677c">Time →</text>
+</svg>

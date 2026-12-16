@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540"><defs>
+<marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#087eaa"/></marker>
+<marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b65d15"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bd3939"/></marker>
+<marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#263b50"/></marker>
+</defs><rect x="12" y="12" width="976" height="516" rx="24" fill="none" stroke="#9dafbf" stroke-width="2"/>
+<text x="42" y="56" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#263b50">Adjusting the output voltage</text>
+<text x="42" y="87" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">The controller regulates the feedback voltage to its internal reference.</text>
+<circle cx="80" cy="167" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="80" cy="355" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="930" cy="167" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="930" cy="355" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<path d="M85 167 H160" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M160 167 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M296 167 H428" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M428 167 H461 M499 167 H532 M499 144 V190 M461 146 L499 167 L461 188 Z" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M532 167 H925" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M85 355 H925" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M520 355 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M350 167 V226.0 M350 296.0 V355" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="350" cy="226.0" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<circle cx="350" cy="296.0" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
+<path d="M350 291.0 L385 231.0" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M640 167 V253.0 m-24 0 h48 m-48 16 h48 M640 269.0 V355" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M825 167 V183.5 M825 243.5 V260" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="812" y="183.5" width="26" height="60" rx="2" fill="none" stroke="#263b50" stroke-width="3"/>
+<path d="M825 260 V277.5 M825 337.5 V355" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="812" y="277.5" width="26" height="60" rx="2" fill="none" stroke="#263b50" stroke-width="3"/>
+<circle cx="350" cy="167" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="350" cy="355" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="640" cy="167" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="640" cy="355" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="825" cy="167" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="825" cy="355" r="4" fill="#263b50" stroke="#263b50" stroke-width="1"/>
+<circle cx="825" cy="260" r="4" fill="#087eaa" stroke="#087eaa" stroke-width="1"/>
+<text x="80" y="144" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">VIN</text>
+<text x="930" y="144" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">VOUT</text>
+<text x="228" y="135" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">L1</text>
+<text x="480" y="134" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">D1</text>
+<text x="378" y="278" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#263b50">S1</text>
+<text x="680" y="267" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold" text-anchor="start" fill="#263b50">COUT</text>
+<text x="850" y="220" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#263b50">R1</text>
+<text x="850" y="318" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#263b50">R2</text>
+<rect x="82" y="398" width="260" height="82" rx="8" fill="none" stroke="#263b50" stroke-width="3"/>
+<text x="212" y="429" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" text-anchor="middle" fill="#263b50">Controller</text>
+<text x="212" y="456" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="#52677c">Internal VREF</text>
+<path d="M825 260 H900 V440 H342" stroke="#087eaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="352" y="430" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#087eaa">FB</text>
+<path d="M212 398 V302 H317 L336 270" stroke="#52677c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#ink)"/>
+<text x="94" y="291" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#52677c">Switch control</text>
+<text x="410" y="505" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#087eaa">VOUT = VREF × (1 + R1 / R2)</text>
+</svg>

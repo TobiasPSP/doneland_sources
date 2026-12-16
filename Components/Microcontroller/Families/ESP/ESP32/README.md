@@ -24,6 +24,10 @@ Espressif, the maker of ESP32 microcontrollers, became popular with their very a
 
 Then, in 2016, a much more powerful dual-core [ESP32S](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32s/) was released. This marked the begin of the ESP32 era and soon replaced the *ESP8266* in many projects. In the following years, Espressif released a number of additional microcontrollers.
 
+From a classic ESP32 perspective, despite the many family members, this best describes the evolution:
+
+**ESP32S -> ESP32-S3 -> ESP32-S31**
+
 ### Relevant ESP32 Models
 
 From all the different ESP32 family members, these have gained traction in the DIY community:
@@ -35,8 +39,31 @@ From all the different ESP32 family members, these have gained traction in the D
 | ESP32-S2 | Replaces the *ESP8266* in smaller projects where **no radio** is required. Provides a large number of GPIOs |
 | ESP32S | General-purpose microcontroller with good computational power. Oldest member of the ESP32 family |
 | ESP32-S3 | Replaces the *ESP32S*: more computational power, modern design |
+| ESP32-S31 | Replaces the *ESP32-S3*: much faster and much more capable |
+
 
 The [Espressif Product Comparison](https://products.espressif.com/#/product-comparison) provides a complete list of models and specs.
+
+
+### New Flagship: the ESP32-S31
+
+Here is a quick overview illustrating relevant improvements in the latest ESP32 flagship:
+
+* Faster dual-core RISC-V CPU (up to 320 instead of 240 MHz)
+* dedicated low-power processor
+* faster PSRAM with up to 32 MB
+* simultaneous flash and PSRAM access
+* Wi-Fi 6 instead of Wi-Fi 4
+* Bluetooth 5.4 with LE Audio and synchronized multi-stream audio
+* Bluetooth Classic support
+* Zigbee and Thread support
+* Gigabit Ethernet
+* High-Speed USB (480 instead of 12 Mbit/s)
+* improved hardware acceleration for audio and graphics
+* more GPIOs (60 instead of 45)
+
+Since *ESP32-S31* was released just recently as of this writing, development boards are still comparably pricey but this typically eases quickly.
+
 
 ### Specialized ESP32 Models
 
@@ -48,7 +75,58 @@ Unless this is important for you, you can safely ignore these MCUs:
 | --- | --- |  --- |
 | **ESP32-C6** | Adds Wi-Fi 6, Thread, Zigbee |  Wi-Fi 6 (2.4 GHz), BLE 5.0, IEEE 802.15.4 (Thread, Zigbee) |
 | **ESP32-H2** | Focus on Thread/Zigbee, no Wi-Fi |  IEEE 802.15.4 (Thread, Zigbee), BLE 5.2 |
-| **ESP32-P4** | Newest member, supports Wi-Fi 5 GHz |  Wi-Fi 2.4 GHz & 5 GHz, BLE 5.x |
+| **ESP32-P4** | Focus on computational power and image processing |  No radio |
+
+### How ESP32-S31 changes the picture
+
+The **ESP32-S31** largely eliminates the need to choose between high processing power and modern wireless standards within the ESP32 family.
+
+Previously, the S3 was the preferred choice for demanding applications, while the C6 and H2 were particularly attractive for modern wireless connectivity, Matter, Thread and Zigbee.
+
+The S31 combines these capabilities in a single, considerably more powerful MCU.
+
+| Feature | ESP32-S31 | ESP32-C6 | ESP32-H2 |
+|---|---|---|---|
+| CPU | **Dual-core RISC-V** | Single-core RISC-V | Single-core RISC-V |
+| Maximum clock | **320 MHz** | 160 MHz | 96 MHz |
+| Internal SRAM | 512 KB | 512 KB | 256 KB |
+| Integrated PSRAM | **Up to 32 MB** | ❌ | ❌ |
+| Wi-Fi 6 | ✅ | ✅ | ❌ |
+| Bluetooth LE | **5.4** | 5.3 | 5.3 |
+| Bluetooth Classic | ✅ | ❌ | ❌ |
+| Bluetooth LE Audio | ✅ | ❌ | ❌ |
+| IEEE 802.15.4 | ✅ | ✅ | ✅ |
+| Zigbee | ✅ | ✅ | ✅ |
+| Thread | ✅ | ✅ | ✅ |
+| Matter | ✅ | ✅ | ✅ (via Thread) |
+| Ethernet MAC | ✅ **1 Gbit/s** | ❌ | ❌ |
+| USB Serial/JTAG | ✅ | ✅ | ✅ |
+| High-Speed USB OTG | ✅ **480 Mbit/s** | ❌ | ❌ |
+| JPEG acceleration | ✅ | ❌ | ❌ |
+| Graphics acceleration | ✅ | ❌ | ❌ |
+| Audio processing | **Advanced** | Basic | Basic |
+| Power consumption | Higher | Low | **Low, optimized for wireless endpoints** |
+| Hardware cost | Higher | **Low** | **Low** |
+| Primary use case | Multimedia, gateways, complex IoT | Wi-Fi-enabled IoT devices | Battery-powered Thread/Zigbee devices |
+
+When computational power is required, the P4 still has an edge over the S31:
+| Feature | ESP32-S31 | ESP32-P4 |
+|---|---|---|
+| CPU | Dual-core RISC-V | Dual-core RISC-V |
+| Maximum clock | 320 MHz | **400 MHz** |
+| Internal SRAM | 512 KB | **768 KB** |
+| Integrated PSRAM | Up to 32 MB | Up to 32 MB |
+| Wi-Fi | ✅ **Wi-Fi 6** | ❌ |
+| Bluetooth | ✅ **5.4 LE + Classic** | ❌ |
+| Zigbee / Thread | ✅ | ❌ |
+| Ethernet MAC | **1 Gbit/s** | 100 Mbit/s |
+| High-Speed USB | 480 Mbit/s | 480 Mbit/s |
+| GPIOs | **60** | 55 |
+| JPEG acceleration | ✅ | ✅ |
+| H.264 hardware encoder | ❌ | ✅ |
+| MIPI-DSI display interface | ❌ | ✅ |
+| MIPI-CSI camera interface | ❌ | ✅ |
+| Audio processing | Very good | More powerful |
 
 ### UART and USB Support
 To upload firmware via USB, the initial ESP models required a separate UART-to-USB chip (like *CH340*, *CP2102*, or *FTDI*). This sometimes required the installation of specific drivers on the PC, and for terminal outputs, it was crucial to set the correct baud rates.
@@ -106,11 +184,9 @@ Purchasing a tablet without PSRAM would be a mistake as this severely limits the
 
 ## Identifying ESP32
 
-I just outlined how important subtle differences like the amount of PSRAM are. Unfortunately, many vendors do not specify these specs, or they are wrong.
+I just outlined how important subtle differences like the amount of PSRAM are. Unfortunately, many vendors do not specify all specs, or they may be wrong.
 
-That's why you should **check your ESP32** microcontroller yourself. This tells you *exactly* what type of ESP32 you have, how the microcontroller is configured, and how much memory it has. 
-
-In fact, I recommend doing this test with any new ESP32 board you get to quickly verify that the board is working correctly, and that you got the type of microcontroller you ordered and paid for.
+When you get a new ESP32 MCU, you therefore should check it immediately, it is very simple. This tells you *exactly* what type of ESP32 you have, how the microcontroller is configured, and how much memory it has. It also ensures that the ESP32 you get is actually working.
 
 The test is super simple and does not require any special tools:
 
@@ -133,8 +209,82 @@ The test is super simple and does not require any special tools:
 
 <img src="images/espinspector1.webp" width="100%" height="100%" />
 
+### When Information is Missing
+
+The listed web-based tools are just as good as their underlying code. Occasionally, these tools do not identify all parameters for very new MCUs. Specifically, if you check a **ESP32-S31**, neither tool reports the **PSRAM** configuration (at the time of this writing).
+
+#### Checking the ESP32-S31 PSRAM Size
+
+The Python-based `esptool` often can identify properties missing in other tools, without requiring any firmware changes. 
+
+````
+PS> py -m esptool version
+esptool v5.7.0
+5.7.0
+PS> py -m esptool --chip esp32s31 --port COM11 flash-id
+esptool v5.7.0
+Connected to ESP32-S31 on COM11:
+Chip type:          ESP32-S31NRV16 (revision v0.0)
+Features:           Wi-Fi 6, BT 5.4 (LE), IEEE802.15.4, Dual Core + LP Core, 300MHz, Embedded PSRAM 16MB (AP)
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+MAC:                1c:29:04:d3:7d:c4
+
+Stub flasher running.
+
+Flash Memory Information:
+=========================
+Manufacturer: 46
+Device: 4018
+Detected flash size: 16MB
+
+Hard resetting via RTS pin...
+````
+
+This is what you do on a Windows PC to set up the command `esptool`:
+
+1. Open PowerShell.
+2. Check whether Python is installed: `py --version`
+3. If Python is missing, install it using `winget install Python.Python.3.13`, then reopen PowerShell.
+4. Install or update esptool: `py -m pip install --upgrade esptool`
+5. Connect the ESP32-S31 board via USB and identify its COM port in Windows Device Manager.
+6. Run the following command (replace COM11 with your actual COM port):
+
+   ```powershell
+   py -m esptool --chip esp32s31 --port COM11 flash-id
+   ```
+
+7. Check the output for the chip type, embedded PSRAM capacity, and detected flash size.
+
+The chip type identifies the embedded PSRAM capacity:
+
+| Chip type | Embedded PSRAM |
+|---|---|
+| ESP32-S31 | None |
+| ESP32-S31NRV16 | 16 MB |
+| ESP32-S31NRV32 | 32 MB |
+
+This procedure is non-destructive and does not modify the installed firmware.
 
 
+Alternatively, if you prefer not to install Python, standalone esptool executables are available from the [esptool GitHub releases page](https://github.com/espressif/esptool/releases).
+
+#### Identifying Correct COM Port
+
+For the commands above, you need to specify the correct **COM Port** that the ESP is connected to. Either open *Device Manager* and look up the port, or use this PowerShell snippet (which may take a few seconds to execute):
+
+````powershell
+Get-PnpDevice -Class Ports -PresentOnly |
+    Select-Object FriendlyName
+````
+
+The result looks similar to this:
+
+````
+FriendlyName
+------------
+Serial USB-Device (COM11)
+````
 
 ## History and Differences
 
@@ -291,6 +441,6 @@ To commission and control your *Matter*-compliant device, use any *Matter* contr
 * [ESP-Matter documentation](https://docs.espressif.com/projects/esp-matter/en/latest/)
 
 
-> Tags: Microcontroller, ESP8266, ESP32, ESP32S, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4, WiFi, Bluetooth, BLE, Zigbee, Thread, Matter, CAN, AI, Camera, USB, JTAG, OTG
+> Tags: Microcontroller, ESP8266, ESP32, ESP32S, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4, ESP32-S31, WiFi, Bluetooth, BLE, Zigbee, Thread, Matter, CAN, AI, Camera, USB, JTAG, OTG
 
 [Visit Page on Website](https://done.land/components/microcontroller/families/esp/esp32?405392031823244200) - created 2024-03-23 - last edited 2026-12-02

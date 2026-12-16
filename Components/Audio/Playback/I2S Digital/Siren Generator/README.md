@@ -5,7 +5,9 @@
 > I²S Siren Generator - Seamlessly Looping Short Audio Samples to Simulate a Fire Truck Air Horn
 
 
-In this mini project, I am using a cheap [ESP32-S2 Mini](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s2/s2mini/) and a `MAX98357A` I²S Amplifier to create a German Firtruck Air Horn Player.
+In this mini project, I am using a cheap [ESP32-S2 Mini](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s2/s2mini/) and a `MAX98357A` I²S Amplifier to create a German Firetruck [compressor "Martin Horn"](https://powershell.one/S2-Mini-Basic-Siren-Engine/german-fire-truck-siren.wav) Player.
+
+You can upload a pre-compiled firmware directly from your Chrome browser to the [ESP32-S2 Mini](https://done.land/components/microcontroller/families/esp/esp32/developmentboards/esp32-s2/s2mini/). All source code is [available here](https://github.com/TobiasPSP/S2-Mini-Basic-Siren-Engine/blob/main/README.md) if you prefer to manually compile or make adjustments to the code.
 
 <img src="images/sirengenerator_final.webp" width="80%" height="80%" />
 
@@ -16,13 +18,20 @@ Since all signal processing is done digitally, the microcontroller can seamlessl
 
 ## Overview
 
-When you play back music tracks, gap-less looping is no issue at all. That's why dedicated audio playback modules such as the popular [DFPlayer Mini](https://done.land/components/audio/playback/dfplayermini/) work extremely well for many scenarios. And even *if* you want to loop tracks, the **DFPlayer Mini** has a little-known [AutoPlay Loop Mode](https://done.land/components/audio/playback/dfplayermini/manualcontrol/#autoplay-loop-mode) so you can listen to your favorite music track all day long.
+When you play back music tracks, gap-less looping isn't important. It is perfectly ok to have gaps and short periods of silence between the tracks. That's why dedicated audio playback modules such as the popular [DFPlayer Mini](https://done.land/components/audio/playback/dfplayermini/) work extremely well for playing back music. 
 
-When it comes to emergency sirens, though, gap-less looping does become an issue. If you sample an audio signal like a siren or air horn, looping must work seamless. You can't have a short click noise or period of silence after each wail. So with **DFPlayer Mini** and similar approaches, your only choice is to sample the audio for as long as you want it to run. That's wasteful and awkward.
+### Gapless Looping
+With emergency signal simulation, gapless looping becomes crucial though: you are providing just a short original audio recording of the horn and need the player to repeat it seamlessly.
 
-### I²S and DMA
+### DFPlayer Mini and its Caveats
+The **DFPlayer Mini** has a little-known [AutoPlay Loop Mode](https://done.land/components/audio/playback/dfplayermini/manualcontrol/#autoplay-loop-mode) which can do this for you. However, there are many different *DFPlayer Mini* hardware versions out there with subtle differences, and only very few are able to loop truly seamless. Most modules exhibit a short but audible gap.
 
-With I²S, seamless looping is no problem: the MCU controls the audio data that is transferred to I²S devices, and ESP32 MCUs support fast DMA (direct memory access) so a short sample can be loaded into a memory buffer and served to I²S over and over again.
+### I²S and DMA to the Rescue
+
+The ESP32 ecosystem of microcontrollers supports powerful DMA- and I²S techniques that can play audio in loops without any gap: the microcontroller simply "serves" the required audio information seamlessly via DMA to its I²S interface, and an I²S amplifier can pick it up from there.
+
+If you'd like to instead serve the audio signal to a beefy analog amplifier, simply replace the I²S amplifier by an I²S DAC board that produces an analog signal that can be directly fed into a classic amplifier.
+
 
 ## Parts
 
@@ -37,9 +46,17 @@ In this project, I am using an affordable [ESP32-S2 Mini](https://done.land/comp
 
 ### I²S Amplifier 
 
-I am using a low-cost `MAX98357A` breakout board. Any I²S amplifier board will do. This board takes the I²S input from the MCU and outputs a signal that can drive a 4-8 Ohms speaker.
+I am using a low-cost `MAX98357A` breakout board. Any I²S amplifier board will do. This board takes the I²S input from the MCU and outputs a 3 W signal that can drive a 4-8 Ohms speaker.
 
 <img src="images/sirengenerator_max98357a_standalone.webp" width="20%" height="20%" />
+
+This amplifier can be operated from 3.3 V but **should be operated from 5 V** for maximum output volume. As long as you do not connect its control pins to the MCU, the different voltage domains are no issue.
+
+For a louder siren experience, you *could* be intreagued to swap it out for a more powerful I²S amplifier. This is not cost efficient though: powerful I²S amplifiers are a niche market and therefore expensive. 
+
+A much more cost effective approach is swapping out the `MAX98357A` for a I²S DAC like `PCM5102A` or `UDA1334A`. These use the very same I²S pins and produce an analog signal that then can be fed into any of the ubiquitously available inexpensive and beefy analog amplifier modules.
+
+Before you power up the amplifier, though, first try and optimize the speaker. Replacing a classic speaker with a dedicated **horn speaker** of good quality can boost the audible output experience 3-8 fold without adding any more complexity and increasing power consumption.
 
 ### Push Button
 
@@ -50,12 +67,14 @@ Any simple push button will do. The push button turns the air horn on and off.
 
 ### Speaker
 
-One speaker suitable for your I²S amplifier. Typically, the speaker needs to be 4-8 ohms. 4 ohm speakers produce more volume than 8 ohms speaker.
+One speaker suitable for your I²S amplifier. Typically, the speaker needs to be 4-8 ohms. 4 ohm speakers produce more volume than 8 ohms speakers.
 
 If you can get your hand on a real emergency vehicle air horn speaker, then this increases volume by about factor 5 which can make all the difference between a toy and a serious emergency sound generator. Such horns are available for cheap on second hand markets.
 
 <img src="images/sirengenerator_airhorn.webp" width="40%" height="40%" />
 
+
+> Very cheap "Chinese" horn speakers often do not provide any benefit: while they look like horn speakers, internally they do not provide a substantially better coupling and perform on the same level as conventional speakers.
 
 ## Wiring
 

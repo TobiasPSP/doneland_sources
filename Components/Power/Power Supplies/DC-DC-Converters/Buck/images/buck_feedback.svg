@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#087eaa"/></marker></defs><rect x="12" y="12" width="976" height="466" rx="24" fill="none" stroke="#9dafbf" stroke-width="2"/>
+<text x="42" y="57" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#263b50">Adjusting the output voltage</text>
+<text x="42" y="88" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#52677c">A feedback divider tells the controller how much voltage it is producing</text>
+<rect x="90" y="145" width="250" height="180" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<text x="215" y="195" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="bold" text-anchor="middle" fill="#263b50">Buck regulator</text>
+<text x="215" y="231" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="middle" fill="#52677c">Internal reference</text>
+<text x="215" y="259" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="middle" fill="#52677c">and control loop</text>
+<path d="M40 172 H90" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="153" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#263b50">VIN</text>
+<path d="M340 172 H440" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M440 172 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0 a 17 20 0 0 1 34 0" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M576 172 H910" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="910" cy="172" r="5" fill="none" stroke="#263b50" stroke-width="3"/>
+<text x="910" y="145" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">VOUT</text>
+<path d="M630 172 V274.0 M607 274.0 h46 M607 290.0 h46 M630 290.0 V392" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="630" cy="172" r="4" fill="#263b50"/>
+<circle cx="810" cy="172" r="4" fill="#263b50"/>
+<path d="M810 172 V198.0 M810 256.0 V282" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="797" y="198.0" width="26" height="58" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<path d="M810 282 V308.0 M810 366.0 V392" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="797" y="308.0" width="26" height="58" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
+<circle cx="810" cy="282" r="4" fill="#263b50"/>
+<path d="M810 282 H700 V348 H410 V286 H340" stroke="#087eaa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="350" y="275" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="start" fill="#087eaa">FB</text>
+<text x="835" y="232" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#263b50">R1</text>
+<text x="835" y="344" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="#263b50">R2</text>
+<text x="654" y="276" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#263b50">COUT</text>
+<path d="M215 325 V392 H810" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="630" cy="392" r="4" fill="#263b50"/>
+<path d="M495 392 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="458" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#087eaa">VOUT = VREF × (1 + R1 / R2)</text>
+</svg>
