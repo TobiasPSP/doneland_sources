@@ -2,42 +2,34 @@
  
 # RGB LED
 
-> Wiring And Mixing Colors With Conventional RGB LEDs
+> Mix Any Color: Red, Green And Blue LED Combined Provide A Universal Color LED
 
-If you want one indicator to show several colors, an RGB LED gives you three little lights in one package. You choose the color you see by changing how brightly red, green and blue shine.
 
-If you want the package to include a separate white LED as well, look for RGBW.
+*RGB* **LED** contain at minimum three separate **LED** in the colors *red*, *green*, and *blue*. In addition, *cold white* and *warm white* **LED** can be added to provide more levels of *brightness* and *contrast*.
 
-<img src="images/led-rgb-color-mixing.svg" width="100%" height="100%" />
+<img src="images/rgbled_t.png" width="30%" height="30%" />
 
-<img src="images/rgbled_t-256w.webp" width="30%" height="30%" />
+> [!NOTE]
+> Please do not confuse **RGB LED** with *programmable **RGB LED***. Simple **RGB LED** (as discussed here) are often used in *cheap* **LED** *strips*: they can change color, but they can change the color only for the entire strip.   
+> *Programmable **RGB LED*** come with a built-in chip *per LED*. They are more expensive but can be individually controlled. Each *programmable **RGB LED*** can have its *individual color* and *brightness*.
 
-## Identify The Common Terminal
+## Identifying Anode and Cathode
 
-Look for the pin drawing before wiring the LED. Many RGB LEDs with legs have three color pins and one shared pin, while others give you two pins for each color.
+Classic **RGB LED** have *four* pins: a *common ground*, and *three* pins for the *three individual **LED***.
 
-A four-pin [programmable LED](https://done.land/components/light/led/programmable/) can look similar. Its pins carry power and data, so it needs different wiring.
+* **Common Cathode (-):** the *longest* pin is the *common cathode* (**-**).
+* **Red:** On one side of the *common cathode*, there is only *one* pin. That's the *anode* for the *red* **LED**
+* **Green and Blue:** on the other side of the *common cathode*, there are *two* pins: first the *anode* for *green*, then for *blue*
 
-## Drive And Balance The Channels
 
-Give each color its own [resistor or driver channel](https://done.land/components/light/led/current/). Choose the resistor for the voltage that color needs and the current you want.
 
-When the colors share a cathode, the circuit sends current into each color pin. When they share an anode, the circuit draws current out of each color pin.
+Be careful:
 
-Add up the current through every lit color when checking the shared pin’s limit.
+* **Do not confuse LED type:** *programmable* **RGB LED** *also* come with *four* pins, however they are completely different: two supply power, one is the *digital input*, and the other one serves as *digital output* to daisy-chain the signal to other *programmable* **RGB LED** in that string.
+* **You are responsible:** In *classic* **RGB**, *you* are *solely responsible* for providing the correct *current* to each individual color **LED**. Each *color* has a different *forward voltage* and needs a different *series resistor*. If you want to connect multiple **RGB LED**, it's therefore much easier to use a *constant current* power supply. In *programmable* **RGB LED**, the built-in chip takes care of current control, and you just submit **5V**, **12V** or **24V** to the **LED** (depending on type).
 
-To dim a color, you can switch it on and off so quickly it looks steady. This is called PWM. Changing how long the LED stays on during each pulse changes how bright it looks.
 
-Keep the current within the LED’s rating while it’s on. For white, adjust the colors by eye with the diffuser fitted and in the light where you’ll use it.
 
-<details><summary>Why can equal settings look tinted?</summary><br/>
+> Tags: LED, Light, Anode, Cathode, RGB, Common Cathode
 
-The three LEDs don’t give the same visible brightness at equal settings. The eye is also more sensitive to some wavelengths than others, so equal on-time for red, green and blue rarely looks neutral.
-
-</details>
-
-* [Texas Instruments: RGB color mixing with PWM and separate current-limiting resistors](https://www.ti.com/lit/an/slaa979/slaa979.pdf)
-
-> Tags: RGB LED, RGBW, PWM Dimming, Color Mixing, Common Anode, Common Cathode
-
-[Visit Page on Website](https://done.land/components/light/led/rgb?698156031318243445) - created 2024-03-03 - last edited 2026-12-19
+[Visit Page on Website](https://done.land/components/light/led/rgb?698156031318243445) - created 2024-03-03 - last edited 2024-03-18

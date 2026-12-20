@@ -1,50 +1,72 @@
 <img src="/assets/images/light.png" width="80%" height="80%" />
  
 # TM1637
-> A Driver Chip For Numeric LED Displays And Buttons On Some Boards
+> Controls Up To Six 8-Segment LED Displays Or 48 Individual LED And Comes With Keyboard Scan Capabilities, Too
 
-The TM1637 is the chip that lights the digits for you on many small clock displays. It can drive up to six common-anode digits, with up to eight segments per digit. You can choose from eight brightness levels, and some boards let the chip read buttons too.
+The *TM1637* controller is a clever **LED** *controller* used in many *7-segment **LED** displays*.
 
-<img src="images/led_matrix_tm1637_angle_t-427w.webp" width="50%" height="50%" />
+<img src="images/led_matrix_tm1637_angle_t.png" width="50%" height="50%" />
 
-<img src="images/led_matrix_tm1637_2_angle_t-680aee6f1c-427w.webp" width="50%" height="50%" />
+It is available in many different breakout boards.
 
-## Serial Interface
+<img src="images/led_matrix_tm1637_2_angle_t.png" width="50%" height="50%" />
 
-A TM1637 board uses two signal wires marked `CLK` and `DIO`. Choose a library made for the TM1637 so your program can use the commands the chip expects.
 
-<details><summary>Why does DIO go both ways?</summary><br/>
+> [!TIP]
+> What sets this controller apart from others is its *two-wire* serial interface and the built-in *keyboard scan* support which can make this controller a one-stop solution to control *device user interfaces* consisting of *indicator **LED*** and *keys*.
 
-The microcontroller sends commands on `DIO`. It then lets go of the wire so the display driver can pull it low to acknowledge.
+## LED Driver
 
-The library handles this along with the start, stop and acknowledgment timing specified by Titan Micro.
+*MAX7219* lets you flexibly control the connected **LED**:
 
-</details>
+| Item | Description |
+| --- | --- |
+| Common Anode | **LED** are controlled by their *cathode* (**-**) and all use the same *anode* (**+**) |
 
-Check what voltage the board takes and what voltage its pull-up resistors put on the signal wires. If `DIO` can go to 5 V, make sure your microcontroller pin can accept 5 V or use a suitable level shifter.
 
-When the board is running, try displaying the colon and each decimal point. Their wiring varies across modules.
+
+## Interface
+
+*TM1637* supports a simple 2-wire *serial interface*. 
+
 
 ## Breakout Boards
 
-<img src="images/led_matrix_tm6137_top_t-427w.webp" width="50%" height="50%" />
+Typically, the *MAX7219* comes on a breakout board ready-to-use with *7-segment* displays:
 
-<img src="images/led_matrix_tm1637_bottom_t-427w.webp" width="50%" height="50%" />
+<img src="images/led_matrix_tm6137_top_t.png" width="50%" height="50%" />
 
-<img src="images/led_matrix_tm1637_2_bottom_t-427w.webp" width="50%" height="50%" />
+The *controller* and all logic is placed on the back side:
 
-Read the controller marking before wiring an unfamiliar matrix module. The pictured 8 × 8 board is included for comparison with the [MAX7219](https://done.land/components/light/led/7-segment/max7219/), which can directly scan an 8 × 8 matrix.
+<img src="images/led_matrix_tm1637_bottom_t.png" width="50%" height="50%" />
 
-A TM1637 has connections to select six digit positions.
+The actual component placement and size of the breakout boards can vary:
 
-<img src="images/led_dotmatrix_8x8_tm1637_angle_t-427w.webp" width="50%" height="50%" />
+<img src="images/led_matrix_tm1637_2_bottom_t.png" width="50%" height="50%" />
 
-<img src="images/led_dotmatrix_8x8_tm1637_overview_t-427w.webp" width="50%" height="50%" />
+### 8x8 Dot Matrix Displays
 
-<img src="images/led_dotmatrix_8x8_tm1637_back_t-427w.webp" width="50%" height="50%" />
+*MAX7219* is a very popular controller for driving *8x8 dot matrix displays* as well:
 
-* [Titan Micro TM1637 datasheet](materials/tm1637_datasheet.pdf)
+<img src="images/led_dotmatrix_8x8_tm1637_angle_t.png" width="50%" height="50%" />
 
-> Tags: TM1637, Common Anode, Two-Wire Display Interface, Clock Display, Key Scan
+They are *cheap* and available as breakout boards with *one* or *many* 8x8 dot matrix displays. In the picture you can see the connectors that take a *8x8 dot matrix module*, and the *MAX7219* chip beneath:
 
-[Visit Page on Website](https://done.land/components/light/led/7-segment/tm1637?323971030026242123) - created 2024-03-28 - last edited 2026-12-19
+<img src="images/led_dotmatrix_8x8_tm1637_overview_t.png" width="50%" height="50%" />
+
+The *8x8 dot matrix modules* have two rows with 8 pins each. They are available in all common **LED** colors.
+
+<img src="images/led_dotmatrix_8x8_tm1637_back_t.png" width="50%" height="50%" />
+
+> [!CAUTION]
+> The *MAX7219* is primarily designed to drive simple *7-segment displays*. Its *constant current* is limited. While *8x8 dot matrix modules* are flexible and can display **LED** *ticker* and patterns, the *brightness* is *very limited*. These displays are not up-to-date with current technology. For vivid colors and blinding brightness, consider using modern *WS2182*-based **RGB** *matrix displays* instead. 
+
+
+
+## Data Sheet
+
+[Data Sheet](materials/tm1637_datasheet.pdf)
+
+> Tags: LED, 7-Segment, Matrix, Controller, TM1637, 5V, 8x8 Segment
+
+[Visit Page on Website](https://done.land/components/light/led/7-segment/tm1637?323971030026242123) - created 2024-03-28 - last edited 2024-03-28

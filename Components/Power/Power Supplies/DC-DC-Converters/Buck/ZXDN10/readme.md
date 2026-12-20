@@ -3,37 +3,55 @@
 
 # ZXDN10
 
-> Identify and test a salvaged ZXDN10 step-down module
+> ZXDN10 S1205SAW 10A/50W 5V Synchronous Buck Converter
 
 The *ZXDN10* (often labeled *ZXDN10 S1205SAW*) is a non-isolated synchronous DC-DC buck power **module** (small PCB) originally manufactured by *ZTE* for use in telecom equipment like base stations and fiber optic systems.
 
 <img src="images/zxdn10_20.webp" width="50%" height="50%" />
 
-These are usually salvaged modules mounted on a second circuit board. Check the markings and the ratings for the exact assembly. A public manufacturer datasheet for this board was not available for this article.
+The modules you get are typically salvaged (not new) buck boards that have been placed onto small base PCBs. There is no public datasheet.
+
+> [!NOTE]
+> These **used industrial** boards are still massively better than most cheap **factory-new** buck modules.
 
 ## Overview
 
-The example here uses a 12 V source and a 5 V output. Other sellers may use different carrier boards, so the input range, adjustment and cooling can vary. A higher-voltage capacitor alone does not establish a higher input rating for the module.
+
+This is an **industrial grade** module which is using excellent brand components and MOSFETs with low Rdson. The module has >90% efficiency and comes with solid output short circuit protection.
+
+
+It steps down input voltages from 8.3-14V to an adjustable output of 0.6-5.5V, typically set to 5V. The module *ZXDN10* itself can handle higher input voltages. By changing the electrolytic capacitor at the input (*16V* by default, change to *36V*), you can extend the input voltage to *24V* and more.
 
 ### Pros
 
-- The tested module held a steady 5 V under load.
-- Some versions come already mounted on a carrier with accessible power pads.
+- Stable continuous *5V 10A 50W* output
+- good voltage stability
+- industrial design
+- real output shortcut protection
+- output voltage can be adjusted in the range of 0.6-5.5V    
+  (typical modules use fixed voltage adjust resistors for 5V but can be changed)
+- extendable input voltage range   
+  (swap input electrolytic capacitor for a higher voltage version)
 
 ### Cons
 
-- Power use at idle and heating at higher loads matter for battery projects.
-- The carrier can be difficult to solder, and it may do little to cool the parts on the upright board.
-- Used modules and different carrier boards may behave differently. Confirm the limits and protection of the one you have.
+- High quiescent consumption (>50mA)
+- hard to solder (aluminum substrate pcb)
+- requires fan >5A output.    
+- module is typically salvaged and used
+- aluminum substrate pcb does not serve well as a heat sink
 
 ### Where to get
 The ZXDN10 is sold on sites like AliExpress and Alibaba as **salvaged** (used) parts from ZTE gear, typically, ZXDN10 soldered as piggyback board (daughterboard) onto a primary PCB.
 
 <img src="images/zxdn10_4.webp" width="30%" height="30%" />
 
-## Efficiency
+It is popular in hacker and DIY communities for repurposing into DC-ATX power supplies, server boards, and high-current 5V regulators due to its low cost and open-source optimizations.
 
-The table shows published measurements for one module at 12 V input and 5 V output. Use them to understand how efficiency changed with load in that test. Measure the temperature and output of your own assembly before relying on any continuous-current figure.
+## Efficiency
+The ZXDN10 is a synchronous buck topology with good efficiency for embedded and power electronics applications. Even as salvaged (used) units, it is much better than the typical cheap 2-5A buck converters sold on AliExpress: those have an efficiency of only 85% at 2A, and even lower at 3A which is why these get very hot at comparably low currents.
+
+The ZXDN10 module, in contrast, has a much higher efficiency and can be used up to 5A with no additional cooling. When adding a small 3010 fan, it can be used with up to 10A output.
 
 | Output Current | 1A | 2A | 3A | 4A | 5A | 6A | 7A | 8A | 9A | 10A | 11A |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -43,14 +61,12 @@ The table shows published measurements for one module at 12 V input and 5 V outp
 
 ## Schematics
 
-A contributor has [reverse-engineered](https://blog.iccfish.com/2021/08/02/%E7%9B%98%E4%B8%80%E4%B8%8B%E6%9C%80%E8%BF%91%E6%94%B6%E5%88%B0%E7%9A%84%E4%BA%8C%E6%89%8Bdc%E9%9D%9E%E9%9A%94%E7%A6%BB%E9%99%8D%E5%8E%8B%E6%A8%A1%E5%9D%97/) the module and drawn this schematic:
+A Chinese blogger has [reverse-engineered](https://blog.iccfish.com/2021/08/02/%E7%9B%98%E4%B8%80%E4%B8%8B%E6%9C%80%E8%BF%91%E6%94%B6%E5%88%B0%E7%9A%84%E4%BA%8C%E6%89%8Bdc%E9%9D%9E%E9%9A%94%E7%A6%BB%E9%99%8D%E5%8E%8B%E6%A8%A1%E5%9D%97/) the module and drawn this schematic:
 
 <img src="images/zxdn10_reverse_schem.webp" width="30%" height="30%" />
 
 
-<details><summary>What connections did the reverse-engineering report identify?</summary><br/>
-
-On the board in that report, the connections are listed below. Confirm the carrier and pin markings against documentation for your board before wiring it.
+From left to right:
 
 * **Enable:**     
   Turns output on and off
@@ -60,35 +76,41 @@ On the board in that report, the connections are listed below. Confirm the carri
 * **Output:**    
   Positive Output (0.6-5.5V)   
 * **Voltage Adjust:**    
-  Resistor connected to ground. `100Ω` produces 5.0V output.
-
-</details>
+  Resistor connected to ground. `100Ω` produces 5.0V output. 
 
 ## Use Cases
 
-This module can be useful when you want 5 V from a documented 12 V source. Check the voltage at the converter while the load is running, especially if you’re using long leads or an older supply.
+This board is perfect whenever you need **strong 5V** from 12V sources (8.3-14V):      
 
-If you plan to use a battery, check the full charged-to-discharged voltage range. A pack that can exceed the board’s verified input rating needs a different converter.
 
-With USB Power Delivery, use a trigger and source that give you a documented input voltage and enough power for the project. Verify that voltage before connecting the module.
+* **From Batteries:** 
+  Ideal for **3S LiIon** and **4S LiFePo4** battery packs. 4S LiFePo4 voltage range is *10.0V-14.8V*, slightly exceeding the modules' maximum 14,0V. However, LiFePo4 voltage settles after charging to around 13.4-13.6V. To be extra safe, replace the input electrolytic capacitor (16V) with a 36V version.         
+* **From 12V Power Supplies:**     
+  Cheap 12V power supplies can often deliver substantial currents but the output voltage of such supplies may not be very stable and drop considerably under load. With this module, even poorly regulated 12V sources can be turned into stable and powerful 5V output. For example, users repurpose salvaged *DC-ATX* power supplies from PCs to build a strong 5V output.    
+* **From USB PD:**    
+  Most USB PD sources (power supplies, power banks) can supply 5V only with very limited power (typically 2-3A, 10-15W). The same sources supply 12V at much higher power (i.e. 3-5A, 36-60W).
+
+  By using a USB trigger to get 12V from the USB source, this module can convert the 12V to stable 5V at 6-8A (30-40W).
 
 ### Caveats
 
-On the salvaged assembly, the small converter board stands upright on an aluminum carrier. That carrier helps mount the board. The hot parts on the upright board may still need airflow directed at them.
+Repurposed modules are often piggybacked onto a generic motherboard, and vendors use aluminum substrate pcbs that are supposed to act as heat sinks - which they don't really do. Since the *ZXDN10* module is added in a vertical position to the motherboard, its hot components (MOSFETs, inductor) are far away from the aluminum pcb and cannot dissipate **much** heat through it.
 
-The carrier also draws heat from your soldering iron. Keep the module’s temperature limits in mind if you use preheating.
+If you add a fan, make sure it points to the *ZXDN10*. If you have a heat sink to spare then adding it to the aluminum substrate pcb certainly wouldn't hurt but the heat that you can dissipate there has already travelled a long way and won't cool the parts much that are the heat source.
+
+The aluminum substrate pcb may not be the most effective heat sink in this setup for the hot components on the vertical board, but unfortunately it *is* an effective heat sink for your soldering iron when you try and solder wires to it, which can be a bit painful.
 
 <img src="images/zxdn10_3.webp" width="30%" height="30%" />
 
 
-The aluminum carrier takes heat away from the soldering iron. Follow the limits for the carrier and its fitted parts if you use preheating to make soldering easier.
+You may want to pre-heat the PCB on a hot plate to 100C, and/or use a hot air station with a small nozzle instead of a classic soldering iron.
 
 
 <img src="images/zxdn10_5.webp" width="20%" height="20%" />
 
 ## Example: Convert 12V to 5V 10A
 
-For this bench example, identify the input and output pads first. Use wires and connectors rated for the current on each side, and protect the source with a suitable current limit.
+Solder 16-18AWG wires to input and output pads.
 
 
 <img src="images/zxdn10_9.webp" width="50%" height="50%" />
@@ -97,7 +119,7 @@ When you supply 12V to the input, on the motherboard a green LED lights up, indi
 
 <img src="images/zxdn10_11.webp" width="30%" height="30%" />
 
-On the tested module, the output stayed at 5 V and the temperature settled around 60 °C near 5 A in this setup. Check the output and temperature on your own board under its expected load and airflow.
+On the output, you now have stable 5V. Up around 5A, the temperature stabilizes naturally at around 60C.
 
 
 <img src="images/zxdn10_6.webp" width="60%" height="60%" />
@@ -105,20 +127,20 @@ On the tested module, the output stayed at 5 V and the temperature settled aroun
 
 ### Drawing More Than 5A
 
-In this test, the uncooled board kept getting hotter above 5 A. Stop a test if the temperature continues to rise or exceeds a documented limit, even if the voltage still looks steady.
+When you exceed 5A, the module continues to work and produces excellent stable 5V. However, it now starts to produce more heat than it can dissipate, and the module temperature continues to gradually rise above 100C.
 
 
 
 <img src="images/zxdn10_7.webp" width="60%" height="60%" />
 
 
-The test used a small 12 V fan aimed at the upright module to improve airflow. Match the fan to its rated voltage and check the result with your intended load.
+You can solve this issue easily by adding a small 3010 12V fan (connect it to the source side).
 
 
 <img src="images/zxdn10_10.webp" width="20%" height="20%" />
 
 
-With that fan, the temperature in this setup stayed below 50 °C at the higher tested loads.
+The fan keeps the module temperature reliably below 50C at higher loads:
 
 <img src="images/zxdn10_8.webp" width="30%" height="30%" />
 
@@ -126,10 +148,10 @@ With that fan, the temperature in this setup stayed below 50 °C at the higher t
 
 ## USB Strong 5V Output
 
-If you’re using a USB PD supply, find out whether it actually offers 12 V and how much current it can deliver at that voltage. Then verify the trigger’s output before connecting the buck module.
+To produce strong 5V with up to 10A from any USB PD source, use a USB PD trigger board set to 12V.
 
 > [!TIP]
-> Check the ratings of the source, cable and trigger board. A higher wattage printed on the power bank does not tell you how much power it offers at 12 V.
+> Most USB PD power sources excel at **20V** and can deliver much more power than at **12V**. If your USB PD power source cannot supply enough current at 12V, you may want to replace the input electrolytic capacitor on the board (rated for 16V) with a different one that is rated for >20V, then use a *20V USB Trigger*.     
 
 ### USB PD Trigger Board
 I used this small board which is set to 12V by factory design:
@@ -143,7 +165,8 @@ I used this small board which is set to 12V by factory design:
 There are plenty of other USB trigger boards to choose from. Some need solder bridges, some have DIP switches. 
 
 > [!IMPORTANT]
-> Verify the trigger is set for 12 V before connecting the pictured setup. Some trigger boards request a higher voltage by default. Choose a converter documented for a higher input if you need to use one.
+> If the trigger board is configurable, make sure you do not set the trigger board to a voltage higher that 12V! Many such boards request the highest available voltage by default, which in many instances can be *20V* or *28V*, and destroy the input electrolytic capacitor (rated for 16V). Replace it with a >20V capacitor if you want to use 20V input.  
+
 
 ### Connections
 Connect the output from the USB trigger to the input of the *ZXDN10*. 
@@ -152,21 +175,23 @@ Then plug in the USB PD power source into the trigger board.
 
 <img src="images/zxdn10_17.webp" width="50%" height="50%" />
 
-The current going to the converter passes through the trigger board and its connectors. Check that they stay within their ratings in your setup.
+Since the trigger board is just requesting voltages, it typically does not get hot, regardless of currents you draw.
 
 <img src="images/zxdn10_15.webp" width="50%" height="50%" />
 
 ### Maximum Currents
-A source offering 12 V at 3 A supplies 36 W before converter losses. Even at perfect efficiency, that would be only 7.2 A at 5 V. Use the actual source rating and allow for losses before choosing an output current.
+Physical USB-C connectors are typically rated for **5A max**. At 12V and 5A, that's 60W maximum. When you subtract the conversion losses, there are 10.8A (54W) available to the *ZXDN10*. That's fully sufficient to operate it at its max ratings.
 
-If the output drops or the USB source turns off, check the power available at the requested voltage and measure the input at the converter under load.
+A much more relevant question is whether your USB PD supply can supply the requested energy. Even with 100W powerbanks and USB PD PSUs, at 12V they can deliver typically **much less** (often 12V 3A 36W).
+
+When you draw too much current on the 5V side, your USB PD power supply may shut down once the ZXDN10 current draw exceeds its limits.
 
 ### Heat Dissipation
-Check the temperature under the actual load. The example uses a fan aimed directly at the upright board.
+The same heat dissipation issues apply here, too, that were discussed earlier. When you exceed 5A output on the 5V side, add a fan:
 
 <img src="images/zxdn10_13.webp" width="30%" height="30%" />
 
 
 > Tags: Buck, Daughterboard, Synchronous, Step-Down, ZTE, Salvaged, ZXDN10 S1205SAW
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/zxdn10?442270051811262146) - created 2026-05-10 - last edited 2026-12-19
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/zxdn10?442270051811262146) - created 2026-05-10 - last edited 2026-05-10

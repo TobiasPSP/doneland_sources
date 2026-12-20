@@ -2,28 +2,61 @@
 
 # HW-816 Programmable Buck Converter
 
-> Set a lower output voltage with push buttons and read it on the built-in display
+> Digitally Programmable 3A 7-37V To 0.5-35V Buck Converter With Display
 
-The HW-816 is an LM2596 buck board with a three-digit display and four buttons. If you want to change the voltage in small steps, the buttons let you do that without turning a trim screw.
+The **HW-816** is a buck converter based on the *LM2596* regulator from Texas Instruments. It comes with a three-digit 7-segment voltmeter and four buttons. 
+
+This buck converter is exceptional in the way its output voltage is set. Rather than using a conventional multi-turn potentiometer, the output voltage can be lowered or raised in small increments of *0.02V/0.1V* by two push buttons. 
+
+The board is occasionally available for under EUR 3.00 in which case it serves very well as a cheap and small versatile mini bench power supply.
+
+> [!TIP]
+>
+> By soldering wires to the push buttons, the output voltage decrement and increment functionality can easily be controlled by microcontroller *GPIOs*, additionally enhancing the versatility of this board. In combination with a voltage sensing shunt, the board can be an excellent choice for digitally controllable *constant voltage* power sources of up to *3A*.
+
 
 > [!CAUTION]
-> The board provides constant voltage only. Use a charger designed for the battery if you need to charge one.
+>
+> This is a *Constant Voltage (CV)*-only Buck converter. It cannot supply a *constant current* (*CC*) and is therefore unsuitable for charging batteries.
 
-## Adjusting Output Voltage
 
-Keep the device you plan to power disconnected while setting the board. The output must be lower than the input. The board described here needed roughly 1–2 V of headroom.
 
-Use the **+** and **−** buttons by the edge of the board. On this version each press changes the setting by 0.02 V below 10 V, or by 0.1 V at higher settings. Check the output at the terminals with a meter before connecting your project.
+
+
+
+| Property | Value |
+| --- | --- |
+| Input Voltage | 7-36V                                                        |
+| Output Voltage | 0.5-35V |
+| Max Output Current | 3A (>2A add heat sink) |
+| Size | 56x41x13mm |
+| LED                | 2 (*IN* and *OUT*, indicating the voltage the voltmeter is showing) |
+| Voltmeter | 3-digit, input or output voltage, can be turned off |
+
+> [!CAUTION]
+>
+> For output currents >2A, an additional *heat sink* and/or *fan* is required.
+
+
+
 
 ## Measuring Input/Output Voltage
 
-**IN/OUT** selects which voltage appears on the display. The nearby **IN** or **OUT** light shows the selection.
+The board comes with *four push buttons*, two on each side of the display. The two lower buttons on each side are marked *IN/OUT* and *ON/OFF*:
 
-A short press of **ON/OFF** toggles the display on the board described here. A long press toggles the output. With nothing connected, the output voltage can take a few seconds to fall after switching off, so verify it with a meter before touching the wiring.
+* **IN/OUT:** Toggles the voltmeter to display either the input voltage or the output voltage. The currently selected mode is shown by the LEDs *IN* and *OUT*.
+* **ON/OFF:** When short-pressed, turns the voltmeter on and off. When long-pressed, turns the output voltage terminal on and off. When turning the output voltage off by a long-press without a load connected, it may take a few seconds for the output voltage to drop to 0V.
 
-> [!CAUTION]
-> Check the ratings of the complete board you bought, including cooling. The LM2596’s 3 A chip rating alone cannot establish what this board can supply continuously.
+## Adjusting Output Voltage
+
+This is a *buck* converter: the *output* voltage is always *lower* than the *input* voltage. The maximum output voltage is about *1-2V* below the input voltage.
+
+The output voltage is set with the two buttons at the rim of the board, marked *+* and *-*.
+
+For output voltages below *10V*, the increment and decrement is *0.02V* per key press. For higher voltages, it is *0.1v*.
+
+
 
 > Tags: Buck, HW-816, Programmable, Display
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/lm2596/hw-816?499126041911245144) - created 2024-04-11 - last edited 2026-12-19
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/lm2596/hw-816?499126041911245144) - created 2024-04-11 - last edited 2024-04-11

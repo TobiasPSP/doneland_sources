@@ -2,36 +2,60 @@
  
 # WS2812
 
-> A One-Wire RGB Pixel With Revision-Specific Electrical And Timing Limits
+> The Most Popular LED Controller Takes 5V, Can Control RGB LED And Daisy-Chain Using One Wire
 
-You can control the colors on a WS2812 or WS2812B strip from one microcontroller data pin. Each LED comes with a small driver inside that handles its own colors. The same setup works for a matrix or a chain of separate modules.
+The *WS2812* was the first *truly embedded* **LED** controller integrated right into *SMD* (and other) **LED**. This was a huge success, and the controller underwent a number of revisions to further improve it.
 
-When setting up a new strip, check which version you bought. The settings that work with an older one may need adjusting.
 
-<img src="images/led_matrix_overview_t-d16d5a9465-427w.webp" width="50%" height="50%" />
 
-<img src="images/led_matrix_16x16_angle_t-427w.webp" width="50%" height="50%" />
+Today the *WS2812B* is the *most popular* and widely used controller type. The *SMD* **LED** with this embedded controller are used in a wide range of **LED** setups such as *strips*, *matrix displays*, and individual **LED**.
 
-## Compare WS2812B Revisions
+<img src="images/led_matrix_overview_t.png" width="50%" height="50%" />
 
-| Specification | Earlier Bundled Sheet | Bundled V5 Sheet |
-| --- | --- | --- |
-| Minimum input high | 0.7 × VDD, or 3.5 V at VDD = 5 V | 2.7 V in the listed 5 V, 25 °C test conditions |
-| Reset low | Over 50 µs | Over 280 µs |
+> [!TIP] 
+> The American company *Adafruit* even minted a new marketing term for it: *NeoPixel*. *NeoPixels* are no different from other *WS2812B* based **LED**, though.
 
-Check the marking or ask the vendor which version you have before using the numbers in the table.
 
-The current each pixel draws and how fast it dims internally can vary by version too. When choosing how to power the strip, use the current given for that version or measure the strip you have.
+## When To Use
 
-## Test A New Strip
+If you are looking for *programmable **RGB LED*** and you would like to run them with **5V**, then the *WS2812B* is the *de facto* standard controller.
 
-Connect the data wire to the end marked `DIN` and connect the grounds together. Test with a short chain first, sending red, green and blue separately to make sure every pixel updates.
+It has a *efficient standby* power consumption and is a perfect companion for *DIY projects*: there are countless examples and supporting *libraries* available.
 
-If pixels keep showing an old color, check the voltage of the data signal and the pause your software leaves after sending a full set of colors. If the first pixel works but colors go wrong farther down, also measure the voltage along the strip while it’s lit.
+<img src="images/led_matrix_16x16_angle_t.png" width="50%" height="50%" />
 
-* [Earlier Worldsemi WS2812B datasheet](materials/ws2812b_datasheet_original.pdf)
-* [Worldsemi WS2812B V5 datasheet](materials/ws2812b_datasheet_revised.pdf)
+## When To Not Use
 
-> Tags: WS2812, WS2812B, NeoPixel, WS2812B Revisions, Reset Timing, Logic Threshold
+The culprit of this controller is its **5V** supply voltage and its limit to *three* channels.
 
-[Visit Page on Website](https://done.land/components/light/led/programmable/ws2812?238337031419241823) - created 2024-03-02 - last edited 2026-12-19
+These shortcomings define the cases where you may want to choose a *different* controller:
+
+* **Many LED:** For *many* **LED** (like in very long *LED strips* or huge *matrix displays*), you should switch to a controller with a higher *voltage* (i.e. **12V** or *24V**). With **5V**, the *voltage drop* is considerable, and you would need to frequently *inject voltage* by supplying the voltage to multiple spots to keep voltage stable. Even this wouldn't help with the immense *current* needed that can quickly exceed *20A*.
+* **RGBW:** You *can* drive the *three* channels in **RGB LED**, but you *cannot* drive the *four* channels required for **RGBW LED**
+* **Fail Safe:** If the installation you plan is built into furniture or devices where you later *cannot service* them, the *one data line* of *WS2812* is a *single point of failure*: should *one* *WS2812* in your string fail, then all *following* **LED** will also fail. For more fail-safeness, choose a controller with a redundant *fallback data line*.
+
+
+## Secret Revisions
+
+In 2017 major improvements were backported from its rarely available and expensive successor *WS2813*, however without changing the part number. These *improved WS2812B* are still sold as *WS2182B*, making them indistinguishable from their early siblings under the same name.
+
+*WS2812B* **LED** can therefore have significantly different properties:
+
+* **Refresh Rate:** increased from 400Hz to 2000Hz for flicker free recordings in HD video.
+* **Reduced Current:** *RGB port* current was reduced from *17.5mA* to *16.5mA*. The slight decrease in brightness is not visible and may also be compensated by more efficient **LED** today.
+* **Reset Time:** increased from *50us* to *280us*
+
+> [!CAUTION]
+> The change in *reset time* can cause *breaking changes* when your projects drive these controllers with *extremely low* reset times. To fix, review the libraries you use and make sure you increase the *reset time* to *roubust* values of **>280us**.   
+
+
+## Datasheet
+
+The original [datasheet](materials/ws2812b_datasheet_original.pdf) of the initial *WS2812B* version was published by the American company *Adafruit*.
+
+Around 2017, the *WS2812B* specifications changed (see above), and the manufacturer released a [new datasheet](materials/ws2812b_datasheet_revised.pdf).
+
+
+> Tags: WS2812, WS2812B, LED, RGB, NeoPixel, Controller, 5V
+
+[Visit Page on Website](https://done.land/components/light/led/programmable/ws2812?238337031419241823) - created 2024-03-02 - last edited 2024-03-19

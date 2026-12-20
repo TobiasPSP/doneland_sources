@@ -2,26 +2,56 @@
 
 # LM5116 Buck Converter
 
-> Choose and test a board built around the LM5116 step-down controller
+> Input 6-100V, Output 1.215-80V, Often Limited to 32V to Protect Condensators, Current 20A, CV, CC
 
-The LM5116 is a buck controller. On boards that use it, separate power transistors and other parts do the work of supplying current to your project. Check the ratings for the complete board before buying or wiring it.
+
+The **LM5116** from *Texas Instruments* is a popular step-down converter capable of outputting significant currents of up to *20A*. 
 
 <img src="images/LM5116_all_w.png" width="90%" height="90%" />
 
-## Set up the board you have
+> The board above costs around EUR 4 including heat sinks and is a *heavy-duty* workhorse for hobbyist projects. It supports both *constant voltage* and *constant current*, settable via two clearly marked potentiometers. Turn them *rightwards* to *increase* their setting, and *leftwards* to *decrease*. 
+>
+> :warning: The board comes with a tiny switch at the *input* terminal. Make sure this switch is in *ON* position or else there will be no output voltage.
+>
+> To adjust the voltage, connect a voltmeter to the output terminal, then turn the potentiometer marked **CV** (turn *right* to *raise* and *left* to *lower*).
+>
+> To adjust the *constant current* requires a load to be connected to the output terminal (preferrably a dedicated electronic load device where you can vary the load, but any load will do).
+>
+> You can now measure the current that flows at the output terminal with a **DC** clamp ampere meter (do *not* use a simple multimeter. It typically support high currents only for a few seconds before it starts to smoke).
+>
+> A red *LED* close to the *input terminal* tells you if your output is *above* the *constant current*: if the LED is *dim* or *off*, then the **Buck** converter has actively lowered or shutdown the current (by lowering the voltage, and if that still did not suffice, by turning the output *off*).
+>
+> You can then turn the **CC* potentiometer rightwards to *increase* the *constant voltage* until the red *LED* starts to *fully* glow again (if you wanted to allow higher currents at the output).
+>
+> If you find that the breakout board provides much less current than **20A** before it starts to drop the voltage and shutdown, regardless of what you do, make sure your *input power supply* is capable of providing *enough energy* in the first place. The **Buck** can't generate current out of nothing.
+>
+> For example, if you supply *24V* and want to draw *10A* at *12V*, your power supply must be capable of supplying at least *24V* at *5A*. If it does not, or if you have accidentally set it to some *constant current* cap, the **LM5116** tries to maintain the set *constant current* by gradually *decreasing the voltage*.
 
-The pictured board comes with a small input-side switch and separate **CV** and **CC** adjustments. Verify the controls and their direction on your board before relying on them. Use a meter to set the voltage without your project connected.
+| Property | Value |
+| --- | --- |
+| Input Voltage | 6-100V |
+| Output Voltage | 1.215-80V (may be lower in breakout boards |
+| Max Output Current | 20A |
+| Efficiency | up to 96% |
+| Switching Frequency | 50kHz-1MHz (programmable) |
 
-For adjustable current regulation, use the [current-setting procedure with a rated test load](https://done.land/components/power/powersupplies/dc-dc-converters/#setting-the-current-limit). Use current-measuring equipment rated for the circuit, such as a suitable DC clamp meter. Confirm the result at the output instead of relying on the indicator LED alone.
+> [!TIP]
+> The maximum output current of **20A** requires heat sinks. Fortunately, many breakout boards come with them premounted. That said, you should test and experiment for yourself to see at which parameters the **LM5116** gets too hot.
+>
+> This depends on how much "work" it needs to do, so it is related to the actual *input* and *output* voltages you have set, and the voltage difference between them. So you might get away with a fairly cool **LM5116** at high currents for hours, while other setups may experience excess heat even after a few minutes.
+>
+> One cause of excessive heat is when you *do not supply enough input power*: if the power source cannot provide enough current to drive the output terminal, the **LM5116** works very hard to try and provide the set *constant current* nevertheless (i.e. by lowering the voltage). This is inefficient and makes no sense. You should always use the *constant current* setting to limit the output current to a safe level that does not cause excessive *input currents* that your *input power supply* cannot handle.
 
-## Check power and cooling
-
-The controller’s datasheet gives a 6–100 V input range for the IC under its stated conditions. A finished board can have a lower limit. Its capacitors, switches, inductor, terminals and cooling determine its usable ratings, even when a listing says 20 A.
-
-A load drawing 10 A at 12 V needs 120 W. A 24 V source would have to deliver 5 A even with no losses, so the real input current is higher. If the output starts to drop, measure the input voltage at the board and check the source’s current limit before changing the board’s setting.
+| Feature | Supported |
+| --- | --- |
+| Constant Current | yes |
+| Output Shortcut Protection | yes |
+| Over Voltage Protection | yes |
+| Thermal Protection | yes |
+| Softstart | yes, programmable |
 
 [Data Sheet](materials/LM5116_datasheet.pdf)
 
 > Tags: Buck, CC, CV, 20A, 36V
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/lm5116?325130020426240854) - created 2024-02-27 - last edited 2026-12-19
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/lm5116?325130020426240854) - created 2024-02-27 - last edited 2024-02-27

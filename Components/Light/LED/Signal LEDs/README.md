@@ -2,43 +2,74 @@
  
 # Signal LEDs
 
-> Choose a status light people can read at a glance
+> Signalling State Via LEDs
 
-A status LED can show power, charging, a network connection or a fault at a glance. Start with what the person looking at the device needs to tell apart. That helps you choose how many colors or blink patterns to use.
 
-## Choosing An Indicator
+One fundamental use case for *LEDs* is to *signal a state*: best known and ubiquous are *power indicator LEDs* which are simple *LEDs* with a current limiting resistor, directly connected to a power source. They light up once a device is powered on.
 
-| What You Need | Suitable Approach |
-| --- | --- |
-| Power present or one GPIO state | One indicator and a sized series resistor |
-| Two mutually exclusive states | A two-lead anti-parallel LED, a three-lead dual-color LED, or two separate LEDs |
-| Several colors or brightness patterns | An individually driven RGB LED or an addressable pixel |
-| Many panel indicators | An LED driver, I/O expander with suitable drive stages, or addressable chain |
+*Signal LEDs* can do much more, though:
 
-<img src="images/multicolor_led_overview_t-342w.webp" width="40%" height="50%" />
+*Bi-color* or *RGB LED* indicate more information than just an *on/off* state. 
 
-## GPIO And Package Choices
+* With two colors, *standby* and *ready* or *charging* and *full* can be indicated by different colors. 
+* *RGB LED* provide even more options and effects (such as *breathing color* (color transitions), i.e. while connecting to a network).
 
-If a two-leg LED lights a different color when you reverse it, it’s an anti-parallel LED. With a three-leg dual-color LED, you can usually turn on each color separately through a shared anode or cathode.
+## Multi-Color LEDs
 
-Check the pin drawing for RGB LEDs too. Some use a shared pin, others give each color two pins, and some four-leg parts such as the [APA106](https://done.land/components/light/led/programmable/apa106/) have a chip that needs a digital signal.
+There are three different popular packaging forms:
 
-<img src="images/smb_ws2812_single_overview_top_t-171w.webp" width="20%" height="20%" />
+### LEDs with Legs 
 
-A chain of addressable LEDs can share one microcontroller pin for data. The chain still needs its own connections for power and ground.
+ Multi-color *LEDs* typically come with more than *two* legs, although *bi-polar bi-color LED* can have just *two*, like a regular *LED* (controlling emitted color by applied polarity):
 
-A high-power RGB star board may let you drive each LED inside it separately. It usually needs more cooling and a different driver than a small status light.
+<img src="images/multicolor_led_overview_t.png" width="40%" height="50%" />
 
-<img src="images/cree_rgb_led_illustration_top_t-171w.webp" width="20%" height="20%" />
+* **Two Legs:** either a monochrome (regular) *LED*, or a *bi-polar LED*. *Bi-polar LEDs* are really two *LEDs* in opposite direction. Depending on applied polarity, either one lights up in a separate color.
+* **Three Legs:** *bi-polar LED* with a common *anode* or *cathode*. Again, *two separate LEDs* are used inside, and depending on whether you supply power to an outer leg, it lights up. Since with this design, you can also power *both LEDs* at the same time, effectively mixing their colors, such *LED* can emit *three colors*.
+* **Four Legs:** *RGB LED* with *three* internal *LED* and a common *anode* or *cathode* (longest leg). *RGB LED* can be used as a simple *bi-color LED*, indicating state in *green* and *red* (by ignoring the blue LED). By combining all three *red*, *green*, and *blue LED* and adjusting their brightness individually via current or *PWM*, this *LED* can emit *any* color.
+* **Four Legs (programmable):** Indistinguishable from the former, they can contain a microchip that manages *RGB colors* and *current limiting*. Such *LEDs* (like the [APA106](https://done.land/components/light/led/programmable/apa106)) take *5V power* with two legs, and a *control signal* with the other two legs. These *LED* can be *daisy-chained*, and a microcontroller can control as many of these *LEDs* as needed with just two *GPIO*.
 
-## Make States Easy To Recognize
+### LEDs on Star-Shaped Heat Sinks
 
-For a fault or a success signal, add a label or use different blink patterns so color isn’t the only clue. A slow blink can show that the device is still doing something, such as connecting to Wi-Fi.
+The most flexible type of *RGB LED* provides separate connections to *each internal LED* and does not use a *common anode* or *cathode*. 
 
-You can make an LED look dimmer by switching it off for part of each short cycle. This is called PWM. Choose a brightness that’s easy to see where the device will sit, and test the effect on camera if it will be filmed.
+<img src="images/cree_rgb_led_illustration_top_t.png" width="20%" height="20%" />
 
-If you want to show the state of an existing output without spending a second GPIO, compare the [single-GPIO bi-color circuits](https://done.land/components/light/led/signalleds/bi-colorsignals/).
+Such *LED* are typically *high power illumination LED* (1W or even 3W per *LED*, with a *RGBW LED* bein rated for a maximum overall power of *12W*). As such, they are typically mounted on a heat sink (star) and can have additional *white LEDs* (*RGBW* or *RGBWW*). 
 
-> Tags: Signal LED, Status Indicator, Bi-Color LED, GPIO Indicator, Blink Patterns
+Nevertheless, even if this might be technical overkill and not economical, they, too, can be used to signal state.
 
-[Visit Page on Website](https://done.land/components/light/led/signalleds?384042080926244727) - created 2024-02-18 - last edited 2026-12-19
+
+### Programmable SMD RGB LED
+Programmable *LEDs* (such as the popular [WS2812](https://done.land/components/light/led/programmable/ws2812)) are commonly used in individually addressable *LED light strips*. Since these *LED* are *individually addressable*, they can also be used as single *signal LEDs*. The only prerequisite is that your project uses a microcontroller that can produce the control signal required to program the *LED*.
+
+
+<img src="images/smb_ws2812_single_overview_top_t.png" width="20%" height="20%" />
+
+Such *LED* are typically *SMD* (*Surface Mount Devices*), so they are directly soldered to a *PCB* (*printed circuit board*), and have no legs. Breakout boards exist with premounted *SMD LED* that are easier to use in DIY projects.
+
+> [!TIP]
+> *SMD LED* are available in different sizes (i.e. *3528*, *5050*, and *2835*). These numbers refer to the size of the *LED*. A *3528 SMD LED* for example is *3.5mm x 2.8mm*.
+
+
+## Light Patterns
+
+*Blinking* and other light *patterns* (like *breathing color changes*) are another great way of visualizing information. 
+
+*PWM* (*pulse width modulation*) is just an extreme variant of blinking, with a frequency so high that the human eye cannot distinguish the *on* and *off* phases anymore, effectively *dimming LEDs* - again another option of signalling state.
+
+## GPIOs
+
+Simple *indicator LEDs* are either directly connected to a power source (to indicate *power on*), or controlled by firmware using a dedicated *GPIO*. 
+
+Devices with more than just one or two *indicator LEDs* can quickly require a lot of *GPIOs* just for the *signal LEDs*, and since *GPIOs* are often scarce, there are better ways:
+
+* clever wiring can signal *GPIO state* without requiring another dedicated *GPIO* 
+* programmable *RGB LED* need just *two GPIOs* for *any* number of *indicator LEDs* which is one of the best ways to scale.
+* *Dedicated LED driver ICs* just require *two GPIOs* (typically using *I2C*) and can control a great number of *LEDs* or *RGB LEDs*. These specialized ICs often come with built-in support for current control and/or blinking and other patterns.
+
+
+
+> Tags: Bi-Color, Signal LED, RGB LED
+
+[Visit Page on Website](https://done.land/components/light/led/signalleds?384042080926244727) - created 2024-02-18 - last edited 2024-08-25

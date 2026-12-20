@@ -2,29 +2,37 @@
 
 # LM2596 Buck Converter
 
-> Step down a DC voltage with an LM2596 board
+> Input 4.5-40V, Output 1.2-37V, Current 3A, CV, CC
 
-An LM2596 board can turn a higher DC voltage into a steady lower one, such as 5 V for a small project. Check whether the board comes with a fixed output or a screw for adjusting it.
 
-Before connecting your project, measure the output at the board and check what the complete board can supply continuously. The chip is rated for 3 A under the manufacturer’s conditions. The board’s inductor, wiring and cooling can lower the usable current.
+The **LM2596** from *Texas Instruments* is a monolithic buck converter accepting up to *40V* input and converting it to a lower voltage at a maximum current of *3A*. 
 
-| LM2596 chip | What the datasheet specifies |
+The chip exists in *fixed-output voltages* as well as in *variable output voltage*. It uses an internal 150 kHz switching frequency.
+
+
+| Property | Value |
 | --- | --- |
-| Input voltage | 4.5–40 V for the adjustable version under the specified conditions |
-| Output | Fixed 3.3 V, 5 V or 12 V versions, or an adjustable version covering 1.2–37 V with enough input headroom |
-| Switching frequency | 150 kHz nominal |
-| Current protection | Internal peak switch-current limiting and thermal shutdown |
+| Input Voltage | 4.5-40V |
+| Output Voltage | 1.2-37V |
+| Max Output Current | 3A |
+| Efficiency | up to 96% |
+| Switching Frequency | 150kHz |
+| Standby Current | 80uA |
 
-A plain LM2596 regulates voltage. If the board claims to offer adjustable output current, verify that it has a separate circuit for that feature. Follow the [loaded current-setting procedure](https://done.land/components/power/powersupplies/dc-dc-converters/#setting-the-current-limit) for a board that supports it.
+The controller supports shutting down the regulator circuit using logic level, dropping standby current to 80uA. To turn the regulator *on*, the *ON/OFF* pin needs to be pulled below *1.3V* (or connected to *GND*).
 
-<details><summary>How does the chip’s ON/OFF pin work?</summary><br/>
+This feature can be used in *soft start* scenarios when the input power source is limited in the current it can deliver, preventing high initial current spikes. Buck converters require less input current at higher voltages: turning the regulator on only when the full voltage is present reduces input current requirements.
 
-A low level on `ON/OFF` turns the chip on. Check the datasheet’s guaranteed high and low levels before wiring this pin, and check whether your board exposes it. The datasheet lists about 80 µA typical shutdown current under its test conditions, measured for the chip.
+It can also be used for *under-voltage* protection scenarios where the output should be active only when a *minimum voltage threshold* is exceeded to protect sensitive consumers.
 
-</details>
+| Feature | Supported |
+| --- | --- |
+| Constant Current | yes |
+| Over Current Protection | yes, two-stage reduction in switching frequency |
+| Thermal Protection | yes |
 
 [Data Sheet](materials/lm2596_datasheet.pdf)
 
 > Tags: Buck, CC, CV, 3A, 40V, LM2596
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/lm2596?489125041911245144) - created 2024-04-11 - last edited 2026-12-19
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/lm2596?489125041911245144) - created 2024-04-11 - last edited 2024-04-11

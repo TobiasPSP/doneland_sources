@@ -16,7 +16,7 @@
 <path d="M428 167 H461 M499 167 H532 M499 144 V190 M461 146 L499 167 L461 188 Z" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M532 167 H925" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M85 355 H925" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M520 355 v12 m-11 0 h22 l-11 13 Z" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="537" y="379" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#263b50">GND</text>
+<path d="M520 355 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M350 167 V226.0 M350 296.0 V355" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="350" cy="226.0" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
 <circle cx="350" cy="296.0" r="5" fill="none" stroke="#263b50" stroke-width="2"/>

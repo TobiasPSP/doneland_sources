@@ -13,7 +13,7 @@
 <text x="235" y="199" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">Rpull-up</text>
 <path d="M215 165 H145" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <text x="145" y="159" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#263b50">VIN</text>
-<text x="52" y="373" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#52677c">Pull-up voltage must suit EN</text>
+<text x="52" y="373" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#52677c">Always enabled when VIN is present</text>
 <rect x="810" y="220" width="140" height="110" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
 <text x="880" y="270" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" text-anchor="middle" fill="#263b50">Buck IC</text>
 <text x="820" y="246" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">EN</text>
@@ -23,7 +23,7 @@
 <circle cx="720" cy="243" r="4" fill="#087eaa"/>
 <path d="M720 243 V257.5 M720 315.5 V330" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="707" y="257.5" width="26" height="58" rx="4" stroke="#263b50" stroke-width="3" fill="none"/>
-<path d="M720 330 v12 m-11 0 h22 l-11 13 Z" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="737" y="354" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#263b50">GND</text>
-<text x="742" y="292" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">RPD</text>
-<text x="535" y="393" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#52677c">Default low • shared circuit GND</text>
+<path d="M720 330 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="742" y="292" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="#263b50">100 kΩ</text>
+<text x="535" y="393" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#52677c">Default off • common ground required</text>
 </svg>

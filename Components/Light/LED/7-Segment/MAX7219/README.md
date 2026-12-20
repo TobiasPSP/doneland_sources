@@ -2,66 +2,79 @@
  
 # MAX7219
 
-> Control up to eight seven-segment digits or a grid of up to 64 LEDs
+> Controls Up To Eight 7-Segment LED Displays Or 64 Individual LED
 
-With a MAX7219, your program can tell the display what to show and get on with other work. The chip remembers the pattern and keeps lighting it. It can drive up to eight common-cathode digits or a grid of up to 64 LEDs.
+The popular *MAX7219* *controller* is used in many *7-segment **LED** displays* and can drive up to *eight* displays (for displaying *eight* digits):
 
-<img src="images/led_matrix_max7219_angle_t-427w.webp" width="50%" height="50%" />
+<img src="images/led_matrix_max7219_angle_t.png" width="50%" height="50%" />
 
-## Interface And Logic Levels
+> [!TIP]
+> This controller is essentially an **LED** *driver*. You are not limited to use a *7-segment* **LED** *display*. You could as well drive up to *64 individual **LED***, i.e. to control *indicator **LED*** or drive a **LED** *bar graph*.
 
-Wire data, clock and LOAD from the microcontroller, then connect a shared `GND` and power the module at its rated voltage. A typical MAX7219 board runs on 5 V.
+> [!CAUTION]
+> This is a **5V** device. Use *MAX6951* if you need **3.3V** operation. Typically though, even for **3.3V** *ESP* microcontrollers, it is best to use **5V** to drive **LED** and employ a *level shifter* for the control wires.
 
-To add another display, run `DOUT` to the next board’s data input.
+## Architecture
 
-If your microcontroller uses 3.3 V, check whether you need a level shifter. The MAX7219 requires at least 3.5 V to guarantee a high signal under the datasheet’s stated conditions.
+The *MAX7219* consists internally of these units:
 
-<details><summary>Clock speed and related driver chips</summary><br/>
+* **BCD Code-B Decoder:** converts *4-bit* decimal numbers in a 7-segment decimal
+* **Multiplex Scan Circuitry:** controls *8 **LED*** at a time in rapid succession (*800Hz*)
+* **Static RAM:** stores the value displayed in each display
 
-The MAX7219’s serial clock is rated up to 10 MHz. The MAX7221 supports SPI-compatible framing and slows the segment output edges to reduce electrical noise.
+## LED Driver
 
-If you’re building around 3 V, check Analog Devices’ MAX6950 and MAX6951 and their separate requirements.
+*MAX7219* lets you flexibly control the connected **LED**:
 
-</details>
+| Item | Description |
+| --- | --- |
+| Common Cathode | **LED** are controlled by their *anode* (**+**) and all use the same *cathode* (**-**) |
+| Brightness | digital and analog brightness control |
+| Max recommended current per **LED** | 40mA |
+| Segment Control | individual **LED** segment control: each **LED** can be controlled individually |
+| LED Current | provides *constant current* that can be set through an external resistor |
+| Max Sink Current | 500mA (62.5mA per **LED**) |
+| Blank Mode | Can blank display to reduce energy consumption while retaining the information |
+| Digits | Can be set to control between 1 (8 **LED**) and 8 (64 **LED**) 7-segment displays. |
 
-## Set Current And Brightness
+### Brightness Control
 
-On a ready-made board, check whether the resistor between `V+` and `ISET` is already fitted and what value it has. That resistor sets the current while a bar is lit. Use the chip’s brightness setting to change how long the bar stays on during its turn.
+**LED** brightness can be controlled via *current* (analog) by using an external resistor, and also *digitally* in *16 steps*.
 
-Before choosing the resistor, check how many digits you’ll scan, the LED’s pulsed current rating, and how much heat the driver can handle. The datasheet gives special limits when you scan only one to three digits.
+### Current Control
 
-Use the recommended operating ratings. An absolute maximum is a stress limit.
+**LED** are driven by *constant current*. The *current* per **LED** is set by an external resistor according to this table (select the column that matches the *forward voltage* of the **LEDs** you want to drive):
 
-<details><summary>MAX7219 example ISET resistor values</summary><br/>
-
-| Peak current (mA) | 1.5 V | 2.0 V | 2.5 V | 3.0 V | 3.5 V |
+| Current (mA) | 1.5V | 2.0V | 2.5V | 3.0V | 3.5V |
 | --- | --- | --- | --- | --- | --- |
 | 40 | 12.2k | 11.8k | 11k | 10.6k | 9.69k |
 | 30 | 17.8k | 17.1k | 15.8k | 15k | 14k |
 | 20 | 29.8k | 28k | 25.9k | 24.5k | 22.6k |
 | 10 | 66.7k | 63.7k | 59.3k | 55.4k | 51.2k |
 
-Values in the body are in kΩ. See the datasheet for the associated test conditions.
 
-</details>
+## Interface
 
-## Configure The Display
+*MAX7219* supports a simple 4-wire *10 MHz serial interface*. 
 
-If you want to show numbers, use **Code B** mode and let the chip work out which bars to light. For a grid or a custom shape, use **no-decode** mode so your program can choose the individual lights.
+> [!NOTE]
+> *MAX7221* supports *SPI*, *QSPI*, and *MICROWIRE* interfaces and is *slew-rate limited to reduce electromagnetic interference* (*EMI*). Otherwise, both chips are identical.
 
-Before sending the first pattern, set how many digits to scan and how bright they should be. Turn off display-test mode and bring the driver out of shutdown.
+## Breakout Boards
 
-Check the board markings for power, data input and the output to the next board.
+Typically, the *MAX7219* comes on a breakout board ready-to-use with *7-segment* displays:
 
-<img src="images/led_matrix_max7219_top_t-427w.webp" width="50%" height="50%" />
+<img src="images/led_matrix_max7219_top_t.png" width="50%" height="50%" />
 
-<img src="images/led_matrix_max7219_bottom_t-427w.webp" width="50%" height="50%" />
+The *controller* and all logic is placed on the back side:
 
-[View full-size image](images/led_matrix_max7219_bottom_t.png)
+<img src="images/led_matrix_max7219_bottom_t.png" width="50%" height="50%" />
 
-* [MAX7219/MAX7221 datasheet](materials/max7219_datasheet.pdf)
-* [Analog Devices: Migrating to MAX6950/MAX6951](https://www.analog.com/en/resources/technical-articles/migrating-from-the-max7219-and-max7221-to-the-max6950-and-max6951-led-drivers.html)
 
-> Tags: MAX7219, MAX7221, Common Cathode, Segment Current, Display Daisy Chain, 8x8 LED Matrix
+## Data Sheet
 
-[Visit Page on Website](https://done.land/components/light/led/7-segment/max7219?268130030026242123) - created 2024-03-28 - last edited 2026-12-19
+[Data Sheet](materials/max7219_datasheet.pdf)
+
+> Tags: LED, 7-Segment, Matrix, Controller, MAX7219, 5V
+
+[Visit Page on Website](https://done.land/components/light/led/7-segment/max7219?268130030026242123) - created 2024-03-28 - last edited 2024-03-28

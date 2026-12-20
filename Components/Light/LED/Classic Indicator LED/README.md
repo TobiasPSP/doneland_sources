@@ -2,24 +2,34 @@
  
 # Classic Indicator LED
 
-> Identify the legs of an indicator LED and choose a series resistor
+> Calculate Series Resistors For Classic Indicator LED And Start Playing
 
-Inexpensive indicator LEDs work well as status lights, for example to show that a device is powered on. The most common sizes are 3 mm and 5 mm.
+Probably anyone in electronics has come across the classic standard LEDs that come in two diameters: 3mm and 5mm.
 
-<img src="images/led_generic_size_t-c41e3dcb94-411w.webp" width="20%" height="20%" />
+<img src="images/led_generic_size_t.png" width="50%" height="50%" />
 
 
-Choose a size that fits the hole or space you have in mind.
+As *cheap indicator* **LED**, they are designed to emit a noticeable colored *light* to *indicate* a given *state*. That is not much asked - which is why these **LED** are *cheap* and popular among hobbyists to play around with.
 
+
+## Not Very Efficient
+
+These **LED** are neither very bright nor very efficient: at *20mA*, they consume relatively *much* energy for relatively *low* light output. Because of their low *currents*, they get away with it and despite their *inefficiencies* do not produce much heat or need *heat sinks*.
+
+What matters more is their *low price* and the many available colors:
+
+<img src="images/led_generic_group1_t.png" width="50%" height="50%" />
 
 ## Wiring: Anode and Cathode
 
-Before you connect the LED, find the **anode**, the leg where current enters when the LED lights. On many new LEDs it’s the longer leg. The other leg is called the **cathode**.
+Classic *indicator **LED*** have *two* "legs". The *longer* leg is the *anode* (**+**). 
 
-<img src="images/led_generic_find_anode_t-0f4a5d084e-355w.webp" width="50%" height="50%" />
+<img src="images/led_generic_find_anode_t.png" width="50%" height="50%" />
 
 
-If the legs were trimmed, you may still be able to see the contacts through a clear case. On the LED in the photo, the larger cup is on the cathode side. Use the drawing or a low-current diode test to confirm the markings on your own LED.
+Since most **LED** are transparent, you can look *inside* the **LED**. This is useful if the **LED** is already wired or its "legs" have been shortened or cut off otherwise.     
+
+Inside the **LED** head, a *short* metal piece is connected to the *anode* (**+**). The much *wider* cup-shaped counterpart is connected to the *cathode* (**-**). 
 
 <img src="images/edit_anode_cathode.png" width="50%" height="50%" />
 
@@ -27,15 +37,55 @@ If the legs were trimmed, you may still be able to see the contacts through a cl
 
 ## Calculating Series Resistor
 
-When you want to power a low-current indicator LED, the easiest way is to add a series resistor. Choose its value for the voltage you have and the LED you’re using.
+Due to their low power, cheap *series resistors* are used for *current limiting*. 
 
-Start with enough current to make the light easy to see. The [current-limiting guide](https://done.land/components/light/led/current/) shows how to work out the resistor value, including what changes if you connect the LED to a microcontroller pin.
+The required resistor value can quickly be calculated based on the well known **LED** *current* (20mA) and the also well-known *forward voltages* (based on **LED** color).
 
-<details><summary>How can I calculate the resistor value in PowerShell?</summary><br/>
+> [!CAUTION]
+> Each **LED** *color* has its own *forward voltage*. Do not use a *series resistor* for a *blue* **LED** on a *red* **LED**.
+
+Here is a quick reference sheet to find the right *series resistor* for a given **LED** color and the *voltage* you want it to power with:
+
+````
+PS> 5,9,12,24  | Get-LedResistor -Color yellow, orange, red, green, blue, white
+
+WARNING: LED Forward Voltage was guessed from color and can be completely different. Use at own risk.
+Required Resistor (Ohm) Operating Voltage (V) Led Current (mA) Led Voltage (V) Led Color
+----------------------- --------------------- ---------------- --------------- ---------
+                    160                     5               20             1.8 yellow   
+                    155                     5               20             1.9 orange   
+                    150                     5               20               2 red      
+                    130                     5               20             2.4 green    
+                    100                     5               20               3 blue     
+                     90                     5               20             3.2 white    
+                    360                     9               20             1.8 yellow   
+                    355                     9               20             1.9 orange   
+                    350                     9               20               2 red      
+                    330                     9               20             2.4 green    
+                    300                     9               20               3 blue     
+                    290                     9               20             3.2 white    
+                    510                    12               20             1.8 yellow   
+                    505                    12               20             1.9 orange   
+                    500                    12               20               2 red      
+                    480                    12               20             2.4 green    
+                    450                    12               20               3 blue     
+                    440                    12               20             3.2 white    
+                   1110                    24               20             1.8 yellow   
+                   1105                    24               20             1.9 orange   
+                   1100                    24               20               2 red      
+                   1080                    24               20             2.4 green    
+                   1050                    24               20               3 blue     
+                   1040                    24               20             3.2 white     
+````
+
+> [!CAUTION]
+> The table shows *typical* values. Use at *own risk*. Better yet, *calculate* the correct *series resistor* value yourself using the *specs* of your particular **LED**. You can also *adjust the values* for the **LED** forward voltages in the **PowerShell** script I used to create the table, and calculate your own. 
+
+<details><summary>PowerShell Script to calculate **LED** resistance values</summary><br/>
 
 To use the *PowerShell Cmdlet* `Get-LedResistor`, install the [PowerShell Module DoneLandTools](https://done.land/tools/powershell#install-donelandtools).
 
-You can look up one resistor value or pass in a range of voltages to make a table. Enter the LED’s own forward voltage if you know it. The estimate based on color may differ from the part you have.
+**PowerShell** commands are *extremely powerful and versatile*, and `Get-LedResistor` can calculate one individual resistor as well as *a resistor table* for a *wide range of operating voltages*:
 
 ````
 PS> Get-LedResistor -OperatingVoltage 3.3 -Color red -Current 10
@@ -63,11 +113,12 @@ Led Color               : green
 
 
 
-PS> 4..24 | Get-LedResistor -Current 15 -Color blue | Select-Object -Property required*, *operat*
+PS> 3..24 | Get-LedResistor -Current 15 -Color blue | Select-Object -Property required*, *operat*
 
 WARNING: LED Forward Voltage was guessed from color and can be completely different. Use at own risk.
 Required Resistor (Ohm) Operating Voltage (V)
 ----------------------- ---------------------
+                      0                     3
                      67                     4
                     133                     5
                     200                     6
@@ -93,36 +144,24 @@ Required Resistor (Ohm) Operating Voltage (V)
 
 </details>
 
-## Prewired LEDs
-Some indicators come with leads already attached:
+### Wired and Preconfectioned LED
 
-<img src="images/led_normal_back_t-24af3ec771-427w.webp" width="50%" height="50%" />
+You may come across *preconfectioned* **LED** that have *wires* already attached to them:
 
-Red and black wires often indicate anode and cathode. Confirm the polarity for the part you bought.
+<img src="images/led_normal_back_t.png" width="50%" height="50%" />
+
+*Wire color* typically lets you identify *anode* (red) and *cathode* (black). If the *wire color* is different or you want to make sure, you now know from above how looking *inside* the **LED** head can tell you the polarity.
 
 > [!CAUTION]
-> Some suppliers fit a series resistor inside the heat-shrink tubing before they sell the LED. Check whether your part already has one and look up its rated voltage before connecting it.
+> Wired **LED** often already come with a *series resistor* that hides inside the *shrink tube* (like seen in the picture above). In this case, the **LED** is already preconfigured for a particular operating voltage.
 
-<details><summary>How do I choose an indicator that’s easy to see?</summary><br/>
 
-Think about where people will view the finished panel and how bright the room or outdoor light will be.
 
-| Type | When it helps | What to check |
-| --- | --- | --- |
-| Clear, narrow lens | The light is viewed mainly straight on. | It may look much dimmer from the side. |
-| Diffused lens | You want a softer-looking light across several viewing angles. | Compare its brightness with a clear LED at the same current. |
-| Wide-angle [straw-hat package](https://done.land/components/light/led/strawhat/) | The light needs to be visible from the side. | Check its viewing angle and brightness straight on. |
+*Indicator* **LED** exist in many different shapes and forms and can also be *square*, *clear* or *fogged*. They all work the same.
 
-<img src="images/led_generic_group1_t-a77f3f0a18-427w.webp" width="30%" height="30%" />
+<img src="images/led_square_many_top_t.png" width="50%" height="50%" />
 
-When comparing datasheets, check the color, light intensity and viewing angle at the current you plan to use. Try the LED where it will actually sit. If it is easy to see, you can often run it at less current.
 
-Round or square bodies give you different mounting options. Pick one that fits the opening you need.
+> Tags: LED, Light, Anode, Cathode
 
-<img src="images/led_square_many_top_t-7115fb41a7-427w.webp" width="50%" height="50%" />
-
-</details>
-
-> Tags: Indicator LED, Through-Hole LED, LED Polarity, Luminous Intensity, Prewired LED
-
-[Visit Page on Website](https://done.land/components/light/led/classicindicatorled?276177032017241931) - created 2024-02-17 - last edited 2026-12-19
+[Visit Page on Website](https://done.land/components/light/led/classicindicatorled?276177032017241931) - created 2024-02-17 - last edited 2024-03-17

@@ -2,425 +2,381 @@
 
 # DC-DC Converters
 
-> Choose and test a converter for the voltage and current your project needs
+> Changing DC Voltage, Providing Fixed Output Voltage, and Limiting Current
 
-The battery, USB port or adapter you already have may give you a different voltage from the one your project needs. A DC-DC converter bridges that gap.
+Power sources like batteries, USB ports, solar panels, and AC power adapters may not match the voltage required by your project, or their voltage isn't stable.
 
-Start with the voltage you have and the voltage you want. Then check how much current your project needs and whether the board you’re considering can deliver it.
+There are a number of ways how you can lower or raise a DC voltage:
+
+
+* **Resistor:**    
+  Simplest; works as voltage divider according to Ohms law   
+* **LDO:**   
+  *Low Dropout Regulator*, can *adjust* its resistance to keep voltage fixed despite current fluctuations; other than that, a LDO works like a simple resistor and shares its limitations.   
+* **Switching Converter:**    
+  *Stores* rather than *dissipates* excess energy, so it can largely re-use this energy to lower or raise the voltage. Less heat is generated due to much higher conversion efficiency; suitable for higher currents and/or higher voltage differences.
+
+
 
 ## Overview
 
-Compare the full input range with the output voltage you want. If you’re using a battery, check its voltage range across its different state-of-charges (SOC). A single (1S) lithium cell, for example, can provide substantially different voltages in the range of 2.5-4.2 V, depending on its SOC.
 
-| What the Load Needs | Choose | Example |
-| --- | --- | --- |
-| A regulated voltage below the minimum input | [*Buck*](https://done.land/components/power/powersupplies/dc-dc-converters/buck/) | 12 V to 5 V, or a two-cell Li-ion pack to 3.3 V |
-| A regulated voltage above the maximum input | [*Boost*](https://done.land/components/power/powersupplies/dc-dc-converters/boost/) | 0.9–1.5 V from one AA cell to 3.3 V, or one Li-ion cell to 5 V |
-| A regulated voltage when the input can fall on either side of the target | [*Buck-Boost*](https://done.land/components/power/powersupplies/dc-dc-converters/buck-boost/) | 9–15 V to 12 V, or one Li-ion cell to 3.3 V |
-| A modest step-down with manageable heat and low switching noise | Linear regulator or LDO | 5 V USB to 3.3 V for a microcontroller |
-| Current limiting for a small indicator LED | Series resistor | 3.3 V logic output driving an LED |
-
-If the voltage you have only just reaches the voltage you want, check how much extra a *Buck* needs to work. The datasheet usually gives a dropout or maximum duty-cycle limit.
-
-A charge pump can be an option for a small extra voltage with very little current. For an isolated or negative output, see [Galvanic Isolation][section-galvanic-isolation] and [*Buck-Boost*](https://done.land/components/power/powersupplies/dc-dc-converters/buck-boost/).
+Here is a map that helps you identify the right strategy to get the voltage your project or device needs:
 
 <img src="images/voltage_conversion_decision_tree_v2.png" width="100%" height="100%" />
 
-<details><summary>When is a resistor, linear regulator, or switching converter useful?</summary><br/>
+
 
 ### Resistor, LDO, and Switching Converter
 
-**Series resistor**
+Let's first assess what the pros and cons of the three available voltage regulation concepts are.
 
-When you want to power a low-current indicator LED, the easiest way is to add a series resistor. Choose its value for the voltage you have and the LED you’re using.
+#### Resistor
+If you need to *lower* a voltage, a simple resistor may be the easiest way. 
 
-A resistor drops more voltage when more current flows. That makes it a poor choice for a microcontroller that keeps switching between active and sleep modes.
+A resistor lowers voltage by dissipating (wasting) energy as heat. The basic principle follows *Ohms Law* which explains its limits:
 
-**Linear regulator and LDO**
+* **Voltage Stability:** 
+  The current flowing through a resistor directly affects the amount of voltage it drops. If you need a *fixed* voltage, a resistor requires the current to be predictably *constant*. 
+  
+  A resistor may be perfectly suitable for a LED that consumes constant energy. The same resistor may be grossly inappropriate for a microcontroller whose current changes dramatically between active and sleep modes.
 
-A linear regulator adjusts itself to keep the voltage steady as the current changes. An LDO (*low-dropout regulator*) is useful when the voltage you have is only a little higher than the voltage you want.
+* **Heat:**   
 
-Check how hot it will get at your current. The chip package, the circuit board and the air around it all affect how much heat it can get rid of.
+    A resistor eliminates excess voltage by converting it to heat. This is acceptable with *low currents* and *a low voltage difference between input and output*. 
+    
+    Simple resistors work fine for low-current indicator LEDs. They would produce prohibitive heat when trying to power a 3 W high-performance LED.
 
-**Switching converter**
 
-If the voltage difference or current is large, a switching converter can save a lot of heat. Choose a *Buck*, *Boost* or *Buck-Boost* to suit the job, and check for switching noise if the device you’re powering is sensitive to it.
+#### Linear Voltage Regulator
+A linear regulator is a resistor "on steroids": it can *vary* the resistance, so it can balance out fluctuating currents and still maintain a fixed voltage. Other than that, a linear voltage regulator behaves just like an ordinary resistor.
 
-<details><summary>How much heat will the resistor or regulator make?</summary><br/>
+Many microcontroller development boards work well with a linear voltage regulator because they need little current, and the input voltage is typically close to the desired output voltage. 
 
-A resistor drops `I × R` volts and gives off `I² × R` watts of heat.
+An `LDO` (***L**ow **D**rop **O**ut* regulator) is just a special type of linear regulator that can maintain regulation even when its input voltage is only slightly higher than its output voltage.
 
-A linear regulator gives off about `(VIN − VOUT) × IOUT` watts, plus the power the regulator itself uses.
+#### Switching Converter
 
-A switching converter moves energy through an inductor or capacitors. Different circuits can lower, raise or invert the voltage.
+Such a converter is actually a fairly complex electronic circuit that uses an inductor to *store* part of the input energy in a magnetic field and can later re-insert it into the output. 
 
-</details>
+Unlike resistor and linear regulator, this stored energy enables the regulator to also *raise* a voltage. Resistors and linear regulators can only *lower* it.
+
+But there is another important advantage of *storing* rather than *wasting* energy: since the conversion is now much more efficient, it works well with higher currents and higher voltage differences where resistors or linear regulators would produce prohibitive amounts of heat.
+
 
 ### Real-World Examples
 
-These are calculated examples. They assume 90% efficiency for the *Buck* and neglect the linear regulator's own current.
+There is neither a "catch-all", nor are modern switching regulators always the best choice, so let's take a look at three real-world examples:
 
-| Supply and Load | Linear Regulator Loss | *Buck* Loss | Practical Choice |
-| --- | ---: | ---: | --- |
-| 12 V to 5 V at 1 A | 7 W | 0.56 W | A *Buck* saves substantial heat. For actual automotive use, check the full input range and transients. |
-| 5 V USB to 3.3 V at 400 mA | 0.68 W | 0.15 W | An LDO is an option if the board can dissipate the heat. At 300 mA, the two losses fall to 0.51 W and 0.11 W. For a sleeping microcontroller, compare the supplies' own current too. |
-| 3.3 V GPIO to a nominal 3.0 V LED at 15 mA | 4.5 mW dropped across a series resistor | 5 mW at the assumed efficiency | A nominal 20 Ω resistor illustrates the calculation. Check the LED's forward-voltage range and the GPIO's current and output-voltage limits, especially with just 0.3 V of headroom. |
+#### #1 USB Car Charger
+*Goal:* Producing 5 V and 1 A (5 W) from a 12 V car battery:
 
-</details>
+| Converter | Input | Output | Efficiency | Losses (Heat) |
+| --- | ---: | ---: | ---: | ---: |
+| Resistor | 12 W | 5 W | 42% | 7 W |
+| LDO / Linear Current Regulator | 12 W | 5 W | 42% | 7 W |
+| Switching Converter (Buck) | **5.56 W** | 5 W | 90% | **0.56 W** |
 
-## Choosing And Testing A Breakout Board
+*Assessment:* The switching converter produces **92% less heat** and needs **54% less power**. Resistors and linear regulators/LDOs would quickly overheat at 7 W losses.
 
-Check the ratings for the board you’re buying, even if you recognize the chip. Its coil, capacitors, cooling, wiring and connectors can change what it can handle.
+*Solution:* **Switching Regulator**
 
-Use the chip’s **recommended operating range** and the board’s own ratings. Absolute maximum ratings describe stress limits.
+#### #2 Powering ESP32 Microcontroller Board from USB
+*Goal:* Producing 3.3V and 400 mA (1.32 W) from a 5 V USB input:
 
-Check the highest voltage the board will see, including brief spikes. Then check whether it starts and keeps working at the lowest voltage you’ll have while the project is running.
+| Converter | Input | Output | Efficiency | Losses (Heat) |
+| --- | ---: | ---: | ---: | ---: |
+| Resistor | 2 W | 1.32 W | 66% | 0.68 W |
+| LDO / Linear Current Regulator | 2 W | 1.32 W | 66% | 0.68 W |
+| Switching Converter (Buck) | **1.47 W** | 1.32 W | 90% | **0.15 W** |
 
-<img src="images/dc-dc-test-order.svg" width="100%" height="100%" />
+*Assessment:* The switching converter produces **78% less heat** and needs **27% less power**, so the switching converter provides the most efficient conversion.
 
-1. **Check the board.** Read the chip markings and check the datasheet, capacitor ratings and jumper or pin settings.
+*Overall* though, an LDO wins: it is much smaller, cheaper, simpler, produces no voltage ripple, and can perfectly handle and dissipate the relatively marginal 0.68 W as heat.
 
-   Disconnect everything that powers the board and discharge the capacitors before tracing unfamiliar wiring.
-2. **Set the voltage.** Start with a current-limited source and verify the output at the board terminals before connecting your project.
-3. **Try the highest and lowest input voltages.** Test startup with the device connected, check what happens with nothing connected, and try a sudden change in how much current it draws.
+*Solution:* **LDO**
 
-   Watch for a surge that trips the source or battery protection. Let the board warm up before judging how much current it can deliver continuously.
-4. **Measure efficiency and ripple.** Measure voltage and current at the input and output while the project draws a steady current. Use equipment that can measure average power correctly if the current is pulsing or there is a lot of ripple.
+#### #3 Small LED Powered by a Microcontroller GPIO
+*Goal:* Producing 3.0 V at 15 mA (45 mW) from a 3.3 V GPIO pin:
 
-   With a scope connected to an earth-compatible reference, a short ground lead helps avoid showing ringing that isn’t really there. For a floating measurement, use a suitably rated differential probe or isolated input and keep the scope’s protective earth connected.
-5. **Check idle and shutdown.** Measure standby currents and verify output voltage, disconnect and backfeed with the connections and loads the project will actually use.
+| Converter | Input | Output | Efficiency | Losses (Heat) |
+| --- | ---: | ---: | ---: | ---: |
+| Resistor | 49.5 mW | 45 mW | 91% | 4.5 mW |
+| LDO / Linear Current Regulator | 49.5 mW | 45 mW | 91% | 4.5 mW |
+| Switching Converter (Buck) | 50 mW | 45 mW | 90% | 5 mW |
 
-<img src="images/dc-dc-fault-first-check.svg" width="100%" height="100%" />
+*Assessment:* Losses are minimal due to the small current, and the current is predictable and constant.
 
-| Symptom | First Checks |
-| --- | --- |
-| Output falls or repeatedly restarts | Measure input voltage at the converter under load. Check source sag, connector and cable drops, input current limiting, startup inrush and `UVLO`. |
-| Board overheats before reaching its advertised power | Check actual input and output power, inductor and switch current, ambient temperature and airflow. Compare with the continuous rating at that operating point. |
-| Output rises in sleep or after a load disconnects | Check for a minimum load requirement, the control mode and load-step overshoot. A correctly rated dummy load can help where required, at a continuous energy cost. |
-| Output looks noisy or a sensor misbehaves | Verify the probe setup. Use short power and return paths and the recommended input/output capacitors. Check ripple and EMI before adding a filter. Use the regulator's capacitance and ESR guidance to maintain stability. |
-| Load stays partly powered when disabled | Check load disconnect, output discharge and backfeed through signal or power connections. |
+*Solution:* **Resistor**
 
-## Voltage, Current, And Power
 
-When choosing a power source, check how much current the converter will draw from it. Start with the power your project needs at the output, then allow for the power the board loses as heat.
+## How Switching Converters Work
 
-Use volts and amps to calculate watts. In the formulas, write efficiency as a fraction, such as 0.90 for 90%.
+A simple switching converter contains a high-frequency switch (usually a MOSFET), a coil (inductor), a rectifier diode, and capacitors. This simple design is often called *One-Switch* or *Asynchronous* Converter.
 
-* `POUT = VOUT × IOUT`
-* `PIN = POUT / efficiency`
-* `IIN ≈ POUT / (VIN × efficiency)` for the average input current at a steady operating point
-* `Power lost = PIN − POUT`
+A controller turns the switch on and off in rapid succession:
+  * When the switch is *on*, a coil temporarily stores energy in its magnetic field.   
+  * When the switch is *off*, it returns the energy through the diode as part of the switching cycle. 
 
-<img src="images/voltage_current_power.png" width="100%" height="100%" />
+Capacitors smooth the voltage at the input and output, and a feedback circuit continually adjusts the switching pattern (*duty cycle*) to maintain the desired voltage or current.
 
-Say you want 12 V at 3 A. That’s 36 W out, so a converter that’s 80–90% efficient needs about 40–45 W in.
+<img src="images/converter_principle.png" width="100%" height="100%" />
 
-That means **9.5–10.7 A at 4.2 V**, or **13.3–15 A at 3.0 V**, measured at the converter input. The current can rise as the battery runs down.
+Depending on how the components are interconnected (the *topology* or *circuit design*), this technique can *lower* voltage, *raise* voltage, or *do both*. 
 
-Use the voltage you measure at the converter while the project is running. Check that the source can deliver that current continuously and that the wires, connectors and protection can handle it.
+### Asynchronous And Synchronous Converters
 
-When a listing says “4 A,” check what that number refers to. The current through the switch, the current from your battery, and the current your project can draw are three separate figures.
+In inexpensive simple converters like the one just outlined, a **diode** automatically conducts when the controller turns off the main switch. This is called *asynchronous* (or *non-synchronous*) operation:
 
-Look for the board’s output-current curve at the voltage you have and the voltage you want. Cooling, the coil’s rating and how much the current rises and falls during each cycle all affect how much current you can draw continuously.
+* **Harvest:**   
+  Switch is **on**, part of the input energy is stored in the inductors' magnetic field
+* **Return:**   
+  Switch is **off**, stored energy of collapsing magnetic field is returned into the circuit by the diode. 
 
-<details><summary>What does a switch-current limit measure?</summary><br/>
+Modern *synchronous* converters replace the diode with an actively controlled MOSFET, a *second switch*. Since the controller now switches the second MOSFET in synchrony with the first MOSFET, this concept is called *synchronous*.
 
-A controller can measure the current at the top or bottom of its rise and fall through the coil. Check the datasheet to see whether it uses a peak or valley limit.
+Replacing the diode by another MOSFET makes this converter much more efficient: the additional MOSFET has a much lower voltage drop than the diode, particularly at high currents. 
 
-</details>
+### Switching Frequency And Size
 
-## Efficiency - Not A Single Number
+The converter can switch at any frequency, however the lower the frequency, the more energy needs to be stored in the inductors' magnetic field. Likewise, the higher the frequency, the more switching cycles there are per second, and less energy needs to be stored *per cycle*. 
 
-If a board advertises “up to” a certain efficiency, check the numbers at the voltage and current you’ll actually use. Look at what happens when your project starts, idles and briefly draws extra current.
+The most direct consequence of switching frequency is **size**: the higher the switching frequency, the **smaller** the capacitors and inductors need to be. Likewise, at the *same size*, a higher-frequency switching converter is more powerful.
 
-How much power the board can deliver also depends on the circuit board, heatsink, airflow and surrounding temperature. Let the board warm up before judging what it can deliver continuously.
+There are also more subtle consequences:
 
-| Example Output Power | Loss at 95% | Loss at 90% | Loss at 80% |
-| --- | ---: | ---: | ---: |
-| 5 W | 0.26 W | 0.56 W | 1.25 W |
-| 18 W | 0.95 W | 2.00 W | 4.50 W |
+* **Efficiency:**   
+  Moving energy in and out of magnetic fields during a switching cycle causes inherent losses: higher switching frequencies can potentially hurt the overall converter efficiency.   
+* **Coil Whine:**   
+  Very **low frequencies** below roughly 25 kHz may cause an *audible high pitch sound*. This is a classic tradeoff: by allowing the converter to lower the switching frequency into audible ranges, it can be especially efficient at light loads.
+* **RMI (Radio Interference):**   
+  Very **high frequencies** may cause unwanted radio emissions and may require appropriate filtering and shielding. That's why high frequency converters produced by untrusted sources with potentially flawed circuit designs may be more susceptible to RMI risks.
 
-<img src="images/dc-dc-efficiency-heat.svg" width="100%" height="100%" />
-
-If the project runs on batteries, measure what the whole board draws with nothing connected to the output and again when it’s turned off. Repeat for the sleep and active states your project actually uses.
-
-The chip’s **quiescent current** (`Iq`) applies to the conditions given in its datasheet. The board’s power light and the resistors it uses to measure output voltage can draw more than the chip does at idle.
-
-<details><summary>Where do losses come from, and what changes at light load?</summary><br/>
-
-Resistive conduction losses rise with current squared. A rectifier diode dissipates roughly its forward drop times current while it conducts.
-
-MOSFET gate drive and switching transitions also consume energy, as do magnetic-core losses and the controller's own circuitry. When an inductor saturates, its inductance falls and current rises faster.
-
-Check both its saturation rating and its thermal current rating.
-
-At light loads, a controller may use `PFM`, pulse skipping or burst operation to reduce switching losses. Forced `PWM` keeps switching more predictable for filtering, but may use more power.
-
-Some synchronous controllers allow negative inductor current in this mode and can feed energy back toward the input. If the module has a `MODE`, `PS` or `PS/SYNC` pin, check the datasheet for its thresholds, polarity and behavior.
-
-</details>
 
 ## Galvanic Isolation
 
-On many DIY boards, input and output share the same `GND`.
+Most inexpensive DIY switching converter modules are *non-isolated*: their input and output are electrically connected, often sharing `GND`. 
 
-If you want to connect two outputs end to end to add their voltages, check whether their grounds are already connected. A shared connection can short one of the outputs.
+This is of **immense practical importance**, especially for beginners: you typically **cannot connect such converters in series**, and if you do, you may produce catastrophic short circuits.
 
-<details><summary>Do GND, signal ground and earth mean the same thing?</summary><br/>
+Since the reason for this isn't obvious, a practical example may help understand the risks better:
 
-In these diagrams, `GND` is the circuit’s common voltage reference and current return. A sensitive signal can have a separate reference called signal ground.
+### Catastophic Real-World Scenario
 
-Chassis ground refers to the conductive frame or enclosure. Protective earth is a safety connection.
+Assume you have a 3S LiIon battery with three cells connected in series. 
 
-Which points are bonded together depends on the equipment.
+Charging it from a 5V USB source would normally require a relatively expensive specialized 3S charger module. So why not use **three inexpensive 1S `TP4056` charger modules** instead, and use one module per cell?
 
-</details>
+If you do, you run into the *isolation* issue and may cause a catastrophic short circuit:
 
-Look for a converter with rated isolation if you need input and output to stay electrically separate. An isolated *Flyback*, for example, transfers energy across the barrier using a transformer.
+Such charger boards are also switching converters - they lower the 5 V USB input voltage to the actual LiIon charging voltage. Since they are **not isolated**, they all **share `GND`**. 
 
-Before joining or stacking outputs, check the isolation rating and look for other connections through cables, instruments or other equipment.
+Since your 3S battery connects its three cells **in series**, you would essentially connect the positive output of one charger module to `GND` of the next, and since that `GND` is electrically identical to the `GND` of the first module, you'd essentially connect both `+` and `-` of the first charger output. 
+
+**You are short-circuiting module #1 through module #2.**
+
+Isolation is the key: The concept *would* work if `GND` of your charger modules weren't shared but **isolated**:
+
+* If you rip the battery apart and disconnect the three cells from one another, you could happily charge them individually with the three 1S charger modules
+* If you powered each charger module from its own USB power supply, you could even charge the intact battery because now, the transformer in each of the separate USB power supplies would galvanically isolate.
+
+So as long as each charger module is electrically isolated from the others, all works fine. If you want to *combine* multiple converters, like in the scenario here, the safest and most resilient way is to **make the converter itself *galvanically isolated*** because then it wouldn't matter *how* you power and connect it. 
+
+An isolated DC-DC converter transfers energy across an isolation barrier, often using a transformer or coupled windings. Isolated *Flyback* converters are one common example. 
 
 > [!NOTE]
-> A cascade, in which one stage powers the input of the next, is different from stacking outputs to add voltages. Stacking common-return outputs can short a supply.
+> **Galvanically isolated** converters do not play an important role in DIY: they are more expensive, and for most DIY projects, a single converter is enough, so isolation isn't required. The opposite is true: occasionally DIY projects fail spectacularly when users try to combine multiple converters (i.e. chargers) in the same project, not considering that they are **not galvanically isolated**.
 
-<details><summary>Why can three USB-powered single-cell chargers short a series pack?</summary><br/>
+## Voltage, Current, And Power
 
-A [`TP4056`](https://www.toppwr.com/eproduct/view.php?id=478) is a single-cell **linear** charger. If three common-return charger boards are powered from the same USB supply and connected across three cells that are still wired in series, their input grounds tie the cell taps together.
+Any voltage converter keeps the energy (power) constant: when voltage increases, current decreases - and vice versa.
 
-A tap can be the positive side of one cell and the negative side of the next. Joining those taps through the USB return can short a cell or part of the pack.
+<img src="images/voltage_current_power.png" width="100%" height="100%" />
 
-Use a charger and protection intended for the complete series pack.
+This seems trivial, but it can have unexpected consequences with *Boost* converters. L
 
-</details>
+
+### Why it Matters
+
+Since energy stays constant, the higher a voltage difference is that your converter bridges, the higher is the current difference. This can lead to unpleasant surprises with *Boost* converters as people tend to focus on the converter *output* - and ignoring what the *input* does.
+
+Let's say your project needs 12 V at 3 A which is a manageable 36 W. If you decided to power this with a single LiIon battery and use a boost converter, the voltage difference would be fairly high: 3.0 - 4.2 V input to 12 V output.
+
+Since energy stays constant, the LiIon cell would need to supply the same 36 W that the output side consumes - adding conversion losses, it may rise to roughly 40-45 W.
+
+With a fully charged battery, 45 W at 4.2 V already require hefty **10.7 A**. And when the battery is almost discharged, and its voltage has dropped, currents rise even more: at 3.0 V, the battery needs to supply **15 A**.
+
+The relationship is `I_IN = (V_OUT × I_OUT) / (V_IN × efficiency)`, using efficiency as a fraction (0.90 in this example).
+
+The input current `I_IN` can often raise to significant levels that require thick cables, a fuse, and above all a LiIon cell that can actually *continuously* deliver this kind of current without catching fire.
+
+## Efficiency - Not A Single Number
+
+With switching converters, you often see sales pitches like *"Up to 95% converter efficiency"*, but efficiency is not a single number or percentage. Sales claims often refer to *peaks* or focus on best circumstances. 
+
+Actual efficiency depends on input voltage, output voltage, load, and operating mode. In some scenarios like low power demands, the converter's own current consumption may be much more relevant than its peak conversion efficiency. 
+
+Look for:
+
+* Low *quiescent current* (`Iq`)
+* Suitable light-load operating modes (`PFM`, pulse skipping, or similar techniques). 
+
+BTW, a permanently lit indicator LED on a breakout board can easily consume more current than a modern converter IC.
 
 ## Constant Voltage (CV) / Constant Current (CC)
 
-In *constant-voltage* (`CV`) mode the converter holds the configured voltage while the load draws less than the set current. If the load would draw more, a converter with *constant-current* (`CC`) regulation reduces the voltage to maintain the set current, within its specified operating range.
+Classic DC-DC converters are used to supply electronic devices with a *steady voltage* so they are *constant-voltage* (`CV`). 
+
+Some converter circuits include feedback loops that can *automatically regulate* the voltage based on current: once the current exceeds a set threshold, the converter *reduces the voltage* to reduce the current and keep a *steady current*: the converter is in *constant-current* (`CC`) mode.
+
 
 <img src="images/cv_cc.png" width="100%" height="100%" />
 
-When choosing a board with adjustable output current, check its documented response to an output short. A current setting and an internal switch limit describe different functions from short-circuit protection.
+* **CV Mode:** The output remains at the configured voltage while current is below the configured limit.
+* **CC Mode:** Once the load would draw more than the configured current, the converter lowers its output voltage to maintain that current.
 
-Some [*Boost* converters](https://done.land/components/power/powersupplies/dc-dc-converters/boost/#short-circuit-protection-and-setting-the-current-limit) can feed an output short even after the controller stops switching.
+A classic beginners' misconception is that *both* voltage *and* current are constant. That's technically not possible. When running in `CC` mode, the voltage is *capped* at the `CV` level but can also be much lower, depending on current.
 
 ### Setting The Current Limit
 
-Follow the board's documented adjustment procedure. Use a current-limited input supply and keep sensitive equipment disconnected while setting up.
+Not all switching converters support `CC`. Some are `CV` only. If a board supports `CV` and `CC`, it typically has two potentiometers, one to set the theshold for each mode.
 
-<img src="images/dc-dc-current-limit-test.svg" width="100%" height="100%" />
+While setting the `CV` threshold is easy - simply turn the potentiometer and look at a connected voltmeter - this is not necessarily the case for `CC`. 
 
-1. Set and measure the desired no-load output voltage.
-2. Verify which way the board's current adjustment works and start at its minimum setting.
-3. Use a power resistor or an electronic load in constant-resistance (`CR`) mode. At the voltage you set, it should try to draw a little more than the current you want to limit it to.
+**Do not** blindly **short the output** with an ammeter to set the `CC` threshold: Not every board tolerates a short circuit, and the charged output capacitor can discharge directly through the ammeter, regardless of the controller's current limit. You may also damage your ammeter which is often rated for only relatively short periods of high currents.
 
-   Check its voltage, power and current ratings. Read the current from the electronic load or use a suitably rated meter in series.
-4. Increase the current setting until the measured current reaches the target. Confirm the output voltage falls below the `CV` setting under that load.
+Here are the best practices:
 
-**Avoid shorting the output through an ammeter.** The charged output capacitor can discharge through the meter independently of the current regulation, and the converter or meter may be unable to withstand the fault.
-
-## Features To Watch Out For
-
-Choose protections for the fault you need to handle. Check how the board responds to a short or an input voltage outside its operating range. If power can come into the output from elsewhere, check reverse-current blocking too.
-
-<details><summary>What do the other protection and control labels mean?</summary><br/>
-
-| Feature | What to Verify |
-| --- | --- |
-| `UVLO` (undervoltage lockout) | The voltage at which the converter starts, turns off and starts again. Use protection matched to the battery if the converter's cutoff is below the battery's permitted range. |
-| `OVP`, `OCP`, `OTP` | Which voltage, current or temperature is monitored, the trigger range, and whether the converter limits, retries or latches off. |
-| `CC` and short-circuit protection | Whether the module can regulate output current and how it responds to a short. |
-| Load disconnect / true shutdown | Whether the input still feeds the output while disabled. |
-| Output discharge | Whether the module drains the output capacitor after shutdown. The output can otherwise stay charged. |
-| Reverse-current blocking | Whether an energized output, such as a battery, can feed back toward the input. Check this separately from load disconnect. |
-| `DIM` / `PWM` | Supported dimming frequency, logic levels and timing. |
-| Input regulation / `MPPT` | Whether the converter manages the load it presents to a solar panel or another limited source. |
-| Bidirectional operation | Whether the controller supports controlled power transfer in both directions. |
-| Galvanic isolation | Isolation rating and any external ground connections that can bridge the barrier. |
-
-</details>
-
-<img src="images/dc-dc-disabled-output.svg" width="100%" height="100%" />
-
-### Enable Pin (`EN`)
-
-Look for a pin marked `EN` if you want your microcontroller to switch the board on and off. Some boards connect it directly to `VIN` or make it hard to reach.
-
-Before wiring the pin, find out which signal turns the board on, what voltages it recognizes as high and low, and the highest voltage the pin can tolerate. An onboard pull-up to `VIN` can put too much voltage on a GPIO, even while the microcontroller is off or its pin is floating.
-
-Use a suitable level shifter if the two devices use different signal voltages. Decide what the converter should do while the microcontroller resets, and set that state in the wiring.
-
-If the converter powers that same microcontroller, make sure the converter can start on its own.
-
-If something stays powered after you turn the converter off, check whether current is coming back through a signal wire or through the converter itself.
-
-To dim LEDs, look for a documented `DIM` input or a board whose instructions say you can pulse `EN`. A normal enable pin may start too slowly, or the output capacitor may keep the LEDs on between pulses.
+1. Power the converter from a current-limited input power supply so in case settings are wrong or the converter cannot handle the load, no excessive currents flow.
+2. Set the desired output voltage on the converter first, using its `CV`` potentiometer
+3. Reduce the converter current limit to its minimum (verify the adjustment direction of the `CC` potentiometer).
+4. Connect a load through an ammeter, ideally drawing only slightly more than the desired current at the configured voltage. 
+    * a suitable power resistor.
+   * an electronic load in constant-resistance (`CR`) mode.   
+5. Adjust `CC` with the potentiometer on the converter until the ammeter shows the current you want
 
 ## Specialized Converters
 
-If you’re charging a battery, drawing power from a solar panel, or dimming LEDs, look for a board designed for that job. The extra controls depend on what the converter is meant to power.
+Some switching converters contain additional circuitry targeting specific use cases. 
 
-
-<img src="images/dc-dc-charger-decisions.svg" width="100%" height="100%" />
 
 ### [Battery Charging](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/)
 
-For unattended or permanently installed battery charging, use a **dedicated charger** matched to the battery. It controls when to reduce the current and when to stop charging.
+Dedicated battery charger controllers combine DC-DC conversion with a charging algorithm matched to the battery chemistry. 
 
-<details><summary>What does a dedicated lithium-ion charger do?</summary><br/>
-
-For conventional Li-ion batteries, the charger uses *constant-current* (`CC`) charging until the battery reaches its configured charging voltage, then switches to *constant-voltage* (`CV`) operation and terminates charging once the current has fallen below a defined threshold.
+For conventional Li-ion batteries, they use *constant-current* (`CC`) charging until the battery reaches its configured charging voltage, then switch to *constant-voltage* (`CV`) operation and terminate charging once the current has fallen below a defined threshold.
 
 A general-purpose lab bench power supply can *imitate* the basic `CC/CV` phases, but it does not inherently know when a battery is fully charged or when charging should stop or restart.
 
 Dedicated chargers may also provide safety-relevant features such as:
 
 * Reduced-current precharge for cells that are below their normal operating voltage but are safe to recharge.
-* Charge termination, safety timers, and battery temperature monitoring. If the charger and battery are separated by long leads, check the voltage at the battery terminals.
+* Charge termination, safety timers, and battery temperature monitoring.
 * Reverse-current protection to prevent the battery from discharging through the converter when the input supply is disconnected.
 * Power-path management to supply a connected device while charging the battery.
 
-</details>
-
 For series-connected lithium cells, suitable individual cell protection and, where required, balancing are also necessary. A charger does not automatically replace a battery management system (`BMS`), and a `BMS` does not automatically replace a charger.
 
-Use a generic `CV/CC` supply for supervised tests within the cell manufacturer’s limits. A `CV`-only converter or its internal switch-current limit is unsuitable as a charger.
+For unattended or permanently installed battery charging, always use a **dedicated charger**. 
 
-Do not attempt to recharge damaged cells or cells outside the manufacturer's permitted recovery limits.
+A generic `CV/CC` power supply is primarily useful for controlled tests by someone who knows the cell's charging limits and supervises the process. Do not attempt to recharge damaged cells or cells outside the manufacturer's permitted recovery limits.
 
 ### [Harvesting Solar Energy](https://done.land/components/power/powersupplies/solar/)
 
-A solar panel’s voltage can fall sharply if you draw too much current. There’s a point where its voltage and current together give you the most power, called the *maximum power point*.
+A solar panel is a voltage source that differs considerably from a a fixed-voltage power supply. Drawing more current can cause its voltage to drop sharply. The challenge is to draw just enough current that the combination of voltage and current delivers the most power (the *maximum power point*).
 
 <img src="images/solar_input_regulation.png" width="100%" height="100%" />
 
-A converter with input-voltage regulation can ease off when the panel voltage drops below the set value. That can get more useful power out of the panel.
-
-This setting controls what the converter draws from the panel. Output current regulation controls what the converter sends to your project.
+A converter with input-voltage regulation can maximize the energy yield from a solar panel by automatically reducing the current drawn from a panel when its voltage falls below a configured threshold. Unlike ordinary output current regulation, it adjusts the load presented to the *input* source. This helps keep the panel near a useful operating point.
 
 #### Maximum Power Point Tracking (MPPT)
-<details><summary>When is a tracking controller useful?</summary><br/>
+Simple implementations use a *fixed* input-voltage target chosen to approximate the panel's maximum-power voltage. They are inexpensive and often sufficiently effective for small solar panels. They are frequently advertised as `MPPT` (*Maximum Power Point Tracking*) even though they do *not* actively track a changing maximum power point.
 
-On a small solar setup, a fixed panel-voltage setting may be enough. You choose a voltage close to the panel’s best operating point.
+More advanced `MPPT` controllers actively search for the optimum operating point as sunlight, panel temperature, and other conditions change. One common technique is *Perturb & Observe* (`P&O`): the controller changes the operating point slightly and observes whether power increases or decreases, then adjusts its next step accordingly.
 
-Some boards call this `MPPT` (*Maximum Power Point Tracking*). Check whether the board really follows changes in the best operating point or simply holds the voltage you set.
-
-A tracker can adjust as sunlight and panel temperature change.
-
-<details><summary>How does Perturb & Observe find the best point?</summary><br/>
-
-With *Perturb & Observe* (`P&O`), the controller makes a small adjustment and checks whether the panel delivers more or less power. It uses that result to decide which way to move next.
-
-</details>
-
-For very small panels, compare the actual additional energy harvested with the controller's own consumption. A sophisticated algorithm is only beneficial if it produces a net gain for your project.
-
-</details>
+For very small panels, compare the actual additional energy harvested with the controller's own consumption. A sophisticated algorithm is only beneficial if it produces a net gain for your project. 
 
 A solar battery charger also needs the correct charging algorithm for the battery.
 
-<img src="images/dc-dc-led-driver.svg" width="100%" height="100%" />
-
 ### LED Drivers
 
-High-power LEDs are typically best supplied with a controlled current rather than an arbitrary fixed voltage. A dedicated LED driver automatically adjusts its output voltage to maintain the selected LED current.
-
-Depending on the LED string and input voltage, it may use a *Buck*, *Boost*, or *Buck-Boost* topology.
+High-power LEDs are typically best supplied with a controlled current rather than an arbitrary fixed voltage. A dedicated LED driver automatically adjusts its output voltage to maintain the selected LED current. Depending on the LED string and input voltage, it may use a *Buck*, *Boost*, or *Buck-Boost* topology.
 
 #### Dimmable or Not?
 Dimmable LED drivers often provide a `DIM` or `PWM` input that can rapidly turn the LED current on and off without repeatedly restarting the entire converter.
 
-See [enable pin timing][section-enable-pin-en] if the driver has only an `EN` input.
+Do not confuse such an input with an ordinary `EN` (*Enable*) pin. An `EN` pin typically shuts down the entire regulator. Soft-start behavior and energy remaining in the output capacitor can make it unsuitable for fast dimming or flashing, unless the datasheet specifically supports that use.
 
 ### [Powerbanks](https://done.land/components/power/powersupplies/battery/chargers/)
 
 Powerbank controllers integrate charging and discharging functions, often together with battery protection features, USB charging protocols, and battery level indicators.
 
-A power bank with one Li-ion cell can use a *Boost* to turn the cell’s nominal 3.7 V into 5 V USB. To recharge the cell, a *Buck* can lower the external 5 V to the charging voltage.
-
-The [`IP5306`](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/ip5306/) is an example of a chip that can use the same coil for both jobs.
+For example, a simple `1S` powerbank uses a *Boost* converter to raise the battery voltage (nominally 3.7 V) to 5 V USB, and a *Buck* converter to lower an external 5 V USB supply to the charging voltage. [`IP5306`](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/ip5306/) is a good example of an integrated solution that can use a shared inductor for both tasks.
 
 More advanced powerbank controllers support USB Power Delivery (`USB PD`) and may use a bidirectional *Buck-Boost* converter to accommodate charging and output voltages above or below the battery voltage. An example board is the [`IP2369`](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/ip2369/nouying45w/).
 
 <img src="images/powerbank_power_paths.png" width="100%" height="100%" />
 
-Depending on the implementation, two separate conversion stages can operate independently, or a shared converter stage alternates between charging the battery and supplying the load. A single shared stage cannot simultaneously transfer energy in both directions.
-
-Some implementations instead route external input power directly to the output while charging the battery.
+Depending on the implementation, two separate conversion stages can operate independently, or a shared converter stage alternates between charging the battery and supplying the load. A single shared stage cannot simultaneously transfer energy in both directions. Some implementations instead route external input power directly to the output while charging the battery.
 
 This may look like an uninterruptible power supply (`UPS`), but switching between external power and battery operation can produce a brief voltage dip or power interruption that resets a connected microcontroller. The specific module may also switch off automatically when a load draws very little current.
 
 If you need a genuine uninterrupted supply or an always-on powerbank for low-current electronics, explicitly test both behaviors. Bidirectional conversion, pass-through charging, and uninterrupted power are three different features.
 
-## How Switching Converters Work
+## Features To Watch Out For
 
-A switching converter uses short bursts of current to move energy from its input to its output. In many converters, a coil stores energy during part of each cycle and gives it back during another part.
+Two converter boards using the same controller IC may have very different features, depending on how their manufacturers have implemented the circuit and which pins are accessible.
 
-The controller watches the output voltage and adjusts the switching to keep it where you set it. Engineers call the fraction of time the switch is on the *duty cycle*.
+| Feature | Why It Matters |
+| --- | --- |
+| `EN` (Enable) | Turn a converter on and off under microcontroller control. Check voltage compatibility and default state. |
+| True Shutdown / Load Disconnect | Prevent input voltage from reaching the load while the converter is disabled. Particularly relevant for *Boost* converters. |
+| Output Discharge | Remove energy remaining in the output capacitor after shutdown. |
+| Reverse-Current Blocking | Prevent an external voltage at the output (e.g. a battery) from feeding energy backwards. |
+| `CC` | Adjustable output current regulation for LEDs, experiments, and certain supervised tests. |
+| Short-Circuit Protection | Protect the converter against accidental shorts; not automatically guaranteed by `CC`. |
+| `UVLO` | Stop operating below a specified input voltage. A battery may need a separate, higher cutoff threshold. |
+| `OVP` / `OTP` | Overvoltage / overtemperature protection. Check exactly what is protected and when it triggers. |
+| Low-Power Mode | Improve efficiency when the load consumes very little current. |
+| `DIM` / `PWM` | Rapidly switch LED current for dimming or flash patterns. |
+| Input Regulation / `MPPT` | Adapt current drawn from a solar panel or other limited input source. |
+| Bidirectional Operation | Transfer energy in either direction when the controller supports it. |
+| Galvanic Isolation | Electrically separate input and output; requires a suitably designed and rated converter. |
 
-<details><summary>Which parts are inside the converter?</summary><br/>
+A few of these features are easily confused. In particular, turning off a converter does not necessarily disconnect its output, and a disconnected output does not necessarily block reverse current. The detailed converter articles explain how the topology affects these behaviors.
 
-A typical inductor-based board uses one or more MOSFET switches, an inductor (coil), and capacitors at the input and output.
+## Choosing And Testing A Breakout Board
 
-The way those parts are connected determines where the current flows during each part of the switching cycle.
+Before ordering a module, write down the requirements of your project. This is often more useful than comparing advertised maximum wattages.
 
-</details>
+* **Input Voltage Range:** Include the maximum voltage of a freshly charged battery, the minimum voltage at the intended discharge cutoff, voltage sag under load, and any relevant supply spikes.
+* **Output Voltage And Current:** Consider both continuous and brief peak loads, such as radio transmission, motor startup, or LED flashes. Check that the selected topology can regulate throughout the full input range.
+* **Power And Cooling:** The advertised switch current limit is not necessarily the continuous output current rating. Look at the actual board, its inductor, connectors, and available cooling.
+* **Low-Power Behavior:** For sleeping microcontrollers, check quiescent current, minimum load requirements, and automatic shutdown behavior.
+* **Control And Protection:** Determine whether you need `EN`, `CC`, reverse-current blocking, isolation, or other special features.
 
-<img src="images/converter_principle.png" width="100%" height="100%" />
+When a board arrives, identify its actual IC and check the datasheet. Set the output voltage with a multimeter before connecting sensitive equipment. Use a current-limited bench power supply and a suitable load to test the input range, continuous current, efficiency, and temperature. If possible, use an oscilloscope to check startup, low-load operation, and sudden changes in load. An ordinary multimeter may miss a brief voltage overshoot that can damage electronics.
 
-### Asynchronous And Synchronous Converters
-
-In an *asynchronous* converter, a diode gives the current somewhere to go when the main switch turns off. A *synchronous* converter uses a second switch for that job, which can save heat, especially at higher currents.
-
-<details><summary>How does the second switch save power?</summary><br/>
-
-A MOSFET can lose less power while conducting than a diode. The controller adds a short pause called *dead time* so the two switches don’t turn on together and short a power rail.
-
-A diode built into the MOSFET can still carry current during that pause. Depending on the circuit, it can also leave a path for current after the converter is turned off.
-
-</details>
-
-### Switching Frequency And Size
-
-A faster-switching board can often use smaller coils and capacitors. Faster switching can also cost some efficiency, so compare how the boards perform at the voltage and current you’ll actually use.
-
-<details><summary>Where do switching noise and coil whine come from?</summary><br/>
-
-Switching produces electrical noise, known as electromagnetic interference (`EMI`). Board layout, the sharpness of the switching edges, and filtering all affect it.
-
-Some boards skip pulses or vary their frequency at light loads. That can add slower changes to the output voltage or make the coil whine, even when the normal switching frequency is above what you can hear.
-
-</details>
+Never connect the earth-referenced ground clip of an oscilloscope to a switching node or another point that cannot safely be tied to protective earth.
 
 ## Dive Into The Individual Converter Types
 
-Use these articles for current paths, controller examples and the bench checks specific to each topology.
+The following articles explain the operating principles, schematics, advantages and disadvantages, common controller ICs, and practical limitations of each converter type. They deliberately repeat some essential advice so that they can also be read independently.
 
 | Article | What You Will Find There |
 | --- | --- |
-| [*Buck* Converters](https://done.land/components/power/powersupplies/dc-dc-converters/buck/) | Step-down regulation, comparison with LDOs, synchronous rectification, dropout, minimum on-time, and low-load overshoot |
-| [*Boost* Converters](https://done.land/components/power/powersupplies/dc-dc-converters/boost/) | Step-up regulation, high input current, practical conversion ratios, shutdown current paths, and short-circuit limitations |
-| [*Buck-Boost* Converters](https://done.land/components/power/powersupplies/dc-dc-converters/buck-boost/) | Step-up/down regulation, SEPIC, two-switch asynchronous and four-switch synchronous circuits, charge pumps, and other topologies |
-| [Plug & Play Modules](https://done.land/components/power/powersupplies/dc-dc-converters/plug&playconverters/) | Integrated displays and controls, configurable limits, and bench supply applications |
+| [*Buck* Converters](./buck/) | Step-down regulation, comparison with LDOs, synchronous rectification, dropout, minimum on-time, and low-load overshoot |
+| [*Boost* Converters](./boost/) | Step-up regulation, high input current, practical conversion ratios, shutdown current paths, and short-circuit limitations |
+| [*Buck-Boost* Converters](./buck-boost/) | Step-up/down regulation, SEPIC, two-switch asynchronous and four-switch synchronous circuits, charge pumps, and other topologies |
 
 ## Further Reading
 
-<details><summary>Where can I read more about converter selection and testing?</summary><br/>
-
 * [Texas Instruments: Choosing a Power Supply Topology](https://www.ti.com/document-viewer/lit/html/SLVAFJ4)
 * [Texas Instruments: Buck, Boost and Buck-Boost Topologies](https://www.ti.com/document-viewer/lit/html/SLVAFJ5)
-* [Top Power ASIC: TP4056 single-cell linear charger](https://www.toppwr.com/eproduct/view.php?id=478)
-* [Texas Instruments: LDO thermal design](https://www.ti.com/en-us/design-development/educational-resources/video/5845988024001)
-* [Tektronix: probing power converters](https://www.tek.com/en/documents/application-note/probing-techniques-accurate-voltage-measurements-power-converters-oscillo)
-* [Power Supplies And Voltage Regulators][parent-voltage-regulators]
+* [Power Supplies And Voltage Regulators](../#voltage-regulators)
 * [Battery Charging](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/)
 * [Solar Energy](https://done.land/components/power/powersupplies/solar/)
 
-[section-galvanic-isolation]: #galvanic-isolation
-[section-enable-pin-en]: #enable-pin-en
-[parent-voltage-regulators]: ../#voltage-regulators
+> Tags: Switching, Power Supply, Voltage, Current, DC-DC Converter, Buck, Boost, Buck-Boost, LDO, Constant Current, Constant Voltage, Dimmable, LED Driver, MPPT, Perturb & Observe, P&O, Powerbank, Enable, Galvanic Isolation
 
-</details>
-
-> Tags: DC-DC Converter, LDO, Switching Frequency, Converter Efficiency, Quiescent Current, Galvanic Isolation, Constant Voltage, Constant Current, Enable, Battery Charging, MPPT, LED Driver, Powerbank
-
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters?999486121116263818) - created 2026-12-15 - last edited 2026-12-19
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters?999486121116263818) - created 2026-12-15 - last edited 2026-12-15

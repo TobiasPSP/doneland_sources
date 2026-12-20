@@ -2,63 +2,81 @@
  
 # High Performance LED
 
-> Selecting A Driver, Heatsink, And Optics For High-Power LEDs
+> Workhorses That Can Convert Many Watt Of Energy In Blinding Brightness
 
-When you want an LED to light an area, start with how much light you need and where it should go. Choose the LED, its driver, the lens and the heatsink together.
+*High performance **LED*** are designed to convert *much more current* into *light* than regular **LED** can. They are used in *super bright flashlights*, *floodlights*, *illumination*, on *stages* and in *studios*, and also in *emergency lights* on police cars and ambulances.
 
-## What To Read In The Datasheet
+There is no clear distinction when you start to enter the realm of *high performace* **LED** but typically these **LED** start at *3W* (compared to *50mW* for regular *indicator **LED***). Some *high performace* **LED** can go up to *30-50W*.
 
-* **Light output:** Compare the amount of light at the same current and temperature inside the LED. Allow for the lens or reflector when you compare finished lights.
-* **Electrical limits:** Check the voltage the LED needs and the recommended current for steady or brief pulses. Make sure the driver can supply that current over the needed voltage range. The advertised wattage on a generic board does not establish its safe current.
-* **Thermal limits:** Check the maximum junction temperature, the thermal resistance to the specified solder or case point, and the manufacturer's derating guidance.
+## Price And Heat
 
-<img src="images/led_generic_3w_angle_t-ff694e5a18-427w.webp" width="50%" height="50%" />
+This *performance* comes at a *high price* though, both *monetary* (they are much more expensive than regular **LED**) and *technically*:
 
-<img src="images/led_generic_3w_array_t-9a38aec670-427w.webp" width="50%" height="50%" />
+No **LED** is 100% efficient, and a fraction of the energy is *not converted to light* and ends up as *heat*. With the *high currents* of *1-10A*, even *very efficient* **LED** start to become very hot and need *heat sinks* or even *active cooling*. Without, they can be destroyed.
 
-## Driver And Heatsink
+For the same reason, you can no longer use simple *series resistors* to control the *current*. Their *inefficiency* would produce even more heat, and resistors would need to be huge to sustain the currents. Instead, you need to invest in a *constant current* power supply.
 
-Start with a [driver that keeps the current steady](https://done.land/components/light/led/current/) and matches your LED’s rating.
+For all of these reasons, you can't just pick an **LED** with a huge wattage and hope for the best. 
 
-If the LED already comes on a metal star board, the board helps spread the heat. Mount the board against a heatsink or chassis with a suitable layer between them to carry the heat across.
+## Entry Level
 
-Check whether the pads or board need to be electrically insulated from the metal they’re mounted on.
+*Cheap generic* **3W LED** are available and come mounted on star-like aluminum *heat sinks*. 
 
-<img src="images/led_cree_star_row_t-ddd15953e2-427w.webp" width="50%" height="50%" />
 
-<img src="images/led-junction-thermal-path.svg" width="100%" height="100%" />
+<img src="images/led_generic_3w_angle_t.png" width="50%" height="50%" />
 
-Let the light warm up and measure at the point named in its datasheet. Use that reading to check whether the LED itself will stay within its temperature limit.
+These **LED** are not much more expensive than regular **LED**. However, their performance often is similar, too:
 
-A cooler board, or even running at one-third of the seller’s claimed power, doesn’t establish a safe limit for an unknown LED.
+* **Low Efficiency:** A significant part of the supplied energy is converted to *heat*. These **LED** heat up quickly. If you plan to operate them at their maximum of **3W**, you will need to add *extensive heat sinks* and *active cooling*.
+* **Low Light Output:** Even then, while being brighter than normal **LED**, their light output is not nearly as blindingly bright as you probably had hoped for.
 
-<details><summary>How do I estimate the temperature inside the LED?</summary><br/>
+> [!TIP]
+> If you *must* use these types of **LED**, try and operate them at *a third* of their rated maximum (around *230mA*). This will get you almost the same light output but avoids the immense *heat problems* that can arise when operated at full *3W*.
 
-Measure at the solder point specified in the datasheet and use the listed junction-to-solder-point thermal resistance to estimate the junction temperature.
 
-For a conservative heat estimate, you can count all the electrical power going into the LED as heat. Use the temperature reading once it has stopped rising.
+<img src="images/led_generic_3w_array_t.png" width="50%" height="50%" />
 
-</details>
 
-<img src="images/heatsink_t-cc92684a0b-427w.webp" width="50%" height="50%" />
+## Professional Grade
 
-<img src="images/led_cree_star_side_t-2790ee58bb-427w.webp" width="50%" height="50%" />
+When you are *really* after super bright light, go get a *high performance* **LED** from a renown manufacturer like *Cree*. They are more expensive but this money buys you the performance you ask for.
 
-## High-Power RGB And RGBW
+Depending on type and color, typical *Cree* **LED** types have a maximum current of *700mA-2.000mA*.
 
-Stay within each color’s current rating, and also check how hot the board gets when several colors are on. Even LEDs with separate pins can share the same path for heat.
+<img src="images/led_cree_star_row_t.png" width="50%" height="50%" />
 
-Two colors can look very different in brightness at the same current or power. Adjust them by how they actually look in the finished light.
+These **LED** are often mounted to metal *LED Stars* available in various diameters and materials like aluminum and copper (more expensive but better *heat conductor*). 
 
-<img src="images/led_cree_star_rgb_single_angle_t-679c3dc3f0-427w.webp" width="50%" height="50%" />
+### Heat 
 
-<img src="images/led_cree_star_rgb_single_top_t-c76e3d2d67-427w.webp" width="50%" height="50%" />
+Even though *Cree* **LED** are much more *efficient* than *generic high performance* **LED**, when run close to their maximum *current* they, too, produce significant *heat* and cannot be driven without a proper heat sink.
 
-For examples from second-hand equipment, see [Hänsch high-performance LEDs](https://done.land/components/light/led/highperformance/emergencylights/).
+<img src="images/heatsink_t.png" width="50%" height="50%" />
 
-* [Cree LED: Thermal Management of XLamp LEDs](https://assets.cree-led.com/a/da/x/XLamp-Thermal-Management.pdf)
-* [Cree LED: XLamp XP and XT families](https://www.cree-led.com/products/leds/xlamp/xp-xt/)
+<sup><sub>Always make sure you use a proper heat sink or even active cooling for high performance **LED**</sub></sup>
 
-> Tags: High-Power LED, LED Thermal Design, Junction Temperature, Heatsink, LED Star Board, Constant Current Driver
+> [!TIP]
+> Since *Cree* **LED** *perform exceptionally well* and yield a lot of light output, driving them with *half of their maximum current* often produces all the light you need without running in *heat dissipation problems*.
 
-[Visit Page on Website](https://done.land/components/light/led/highperformance?198478031411241041) - created 2024-03-19 - last edited 2026-12-19
+<img src="images/led_cree_star_side_t.png" width="50%" height="50%" />
+
+## High Performance RGB LED
+
+Similar to *regular RGB* **LED**, these **LED** are also available in *high performance* versions, both from *generic* and *renown* vendors.
+
+Like their "normal" counterparts, they use *three* or *four* individual **LED** internally (*RGB* or *RGBW*).
+
+<img src="images/led_cree_star_rgb_single_angle_t.png" width="50%" height="50%" />
+
+> [!TIP]
+> While you *could* run all *four* internal **LED** at their maximum ratings of *1.000mA* (**10W**), this would produce severe *heat sink* challenges.
+> Rather, since each *color* is capable of outputting the maximum light, this allows for a constant *brightness* throughout the entire *color spectrum* at around **3W** maximum.
+> Whether you emit pure *red* light (by driving just the *red* **LED** at maximum current), or mix a *yellow* color (by driving *green* and *red* at half the maximum current), the overall light emission can be made comparable for *any color*.
+
+<img src="images/led_cree_star_rgb_single_top_t.png" width="50%" height="50%" />
+
+
+
+> Tags: LED, Light, Anode, Cathode, RGB, High Performance, Heat Sink
+
+[Visit Page on Website](https://done.land/components/light/led/highperformance?198478031411241041) - created 2024-03-19 - last edited 2024-03-20

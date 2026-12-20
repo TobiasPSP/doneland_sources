@@ -27,6 +27,6 @@
 <text x="654" y="276" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#263b50">COUT</text>
 <path d="M215 325 V392 H810" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <circle cx="630" cy="392" r="4" fill="#263b50"/>
-<path d="M495 392 v12 m-11 0 h22 l-11 13 Z" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="512" y="416" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#263b50">GND</text>
+<path d="M495 392 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <text x="42" y="458" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="bold" text-anchor="start" fill="#087eaa">VOUT = VREF × (1 + R1 / R2)</text>
 </svg>
