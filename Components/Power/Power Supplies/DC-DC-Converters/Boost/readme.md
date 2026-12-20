@@ -2,12 +2,11 @@
 
 # Boost Converters
 
-> Producing A Fixed Higher DC Voltage From A Variable Lower Input Voltage, And Optionally Limiting Current
+> Increasing Voltage and Optionally Limiting Current
 
-Transformers are the typical way of changing voltage in **AC**, directly using its magnetic field. With **DC**, there is no natural magnetic field. That's why *Boost* converters uses a high-frequency electronic switch to create a magnetic field. It is also called a *Step-Up Converter*, and is essentially the opposite of a [*Buck* converter](../buck).
+Since with *DC*, there is no natural magnetic field like in *AC*, you cannot use a transformer to change voltage. 
 
-
-Unlike a conventional bulky and heavy transformer, the basic circuit requires just a single coil, and can regulate its output voltage electronically.
+A *Boost* converter creates the missing magnetic field using high-frequency electronic switches instead. Such converters are also called *Step-Up Converter*. They essentially work like [*Buck* converters](../buck), except that they *raise* instead of *lower* a DC voltage.
 
 
 ## Overview
