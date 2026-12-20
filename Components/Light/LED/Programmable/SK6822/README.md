@@ -2,38 +2,27 @@
  
 # SK6822
 
-> A WS2813 Clone With Some Shortcomings 
+> A Dual-Data RGB Pixel With Its Own Wiring And Timing
 
-The *SK6822* is a *WS2813* *clone* with almost the same technical specifications.
+An SK6822 pixel has two paths for the color signal. If you’re using it to replace another type, check how your strip connects the backup path and what timing the new part expects.
 
-## Differences
+## Check Both Data Paths
 
-Its *input voltage range* seems wider (*3.3-7.5V*) than the original, allowing **3.3** microcontrollers to safely operate them.
+Follow the wiring diagram for your SK6822 and choose a controller setting that matches it. If you’re replacing a different LED, check the pinout, timing and order of the colors before connecting it.
 
-Then again, the original *WS2813* tolerates *3.3V* as well when the distance between first **LED** and microcontroller is less than *30cm*.
+<details><summary>What does the SK6822 Rev. 01 sheet specify?</summary><br/>
 
+It shows an input and output for each of the two data paths. Each bit takes about 1.7 µs, and the 24-bit color data starts with red.
 
-## When To Use
+</details>
 
-*SK6822* may be an alternative when *price* matters.
+If your microcontroller sends a 3.3 V signal, check whether the LED’s data input can read it reliably. Check the LED’s power voltage separately.
 
+The LEDCOLOR sheet lists 3.3–7.5 V under **absolute maximum ratings**, while the electrical measurements use 4.5–5.5 V. The first range cannot tell you whether it will work at 3.3 V.
 
-## When To Not Use
+* [LEDCOLOR SK6822 datasheet](materials/sk6822_datasheet.pdf)
+* [Worldsemi WS2813 datasheet for comparison](materials/ws2813_datasheet.pdf)
 
-This is a *clone* trying to mimick the original *WS2813*. 
+> Tags: SK6822, Dual Data Input, Pixel Timing, RGB Channel Order
 
-While some of the specs seem *improved* over the original, you pay the price elsewhere:
-
-There are reports about *strange timing issues* and *smaller LED die*. 
-
-*Clones* can be perfectly ok but do not always come with the same *quality* (i.e. smaller **LED** die = less brightness or issues with the *data protocol*)
-
-If you don't want to be a test pilot, choose the *WS2813* (if you need redundant data wires) or the *cheaper* and well proven *WS2812B*. Both are not *much* more expensive than the *clones* anyway.
-
-## Datasheet
-
-[WS2813 datasheet](materials/sk6822_datasheet.pdf)
-
-> Tags: SK6822, LED, RGB, Controller, 5V, Clone
-
-[Visit Page on Website](https://done.land/components/light/led/programmable/sk6822?435041031819243633) - created 2024-03-09 - last edited 2024-03-19
+[Visit Page on Website](https://done.land/components/light/led/programmable/sk6822?435041031819243633) - created 2024-03-09 - last edited 2026-12-19

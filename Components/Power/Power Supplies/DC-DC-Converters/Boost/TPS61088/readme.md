@@ -2,94 +2,53 @@
 
 # TPS61088
 
-> Synchronous Boost Converter Boosting 2.7-12V To 4.5-12.6V At Up To 30W And Up To 91% Efficiency
+> Step up a low DC voltage with a TPS61088 board and check what it can supply under load
 
-The [TPS61088](materials/tps61088_datasheet.pdf) is an extremely capable synchronous boost converter IC from *Texas Instruments*, operating at an adjustable switching frequency of 200kHz up to 2.2MHz. 
-
-This is a popular breakout board available on AliExpress that uses it:
+If you want a compact board that can raise a battery voltage, a [TPS61088](materials/tps61088_datasheet.pdf) module is one option. Check how much current it can supply at the lowest input voltage you expect, and look at the cooling the actual board provides.
 
 <img src="images/tps61088_board_t.webp" width="60%" height="60%" />
 
-The TPS61088 is just the very small black IC on that board. Most space is used for the external inductor, solder pads, and some decoupling inductors and configuration resistors. TPS61088 requires only very few external components, and solutions based on it can have an *extremely* small footprint. Still they boost a *1S LiIon battery input* (at around 3V) up to *12V* - at impressive *1.5A/18W*.
-
-
 ## Overview
 
-TPS61088 was designed with *1-2S* LiIon battery cells as input power source in mind. Yet, it can be used with any input voltage in the range of *2.7-12V*. 
+TI specifies 2.7–12 V input and 4.5–12.6 V output for the chip under its stated conditions. This is a boost chip so the selected output must be compatible with the input throughout its range.
 
-| Item | Description |
-| --- | --- |
-| Input Voltage | 2.7-12V |
-| Input Current | 9A max. |
-| Output Voltage | 4.5-12.6V |
-| Output Power  | 30W max<br/>*(depends on voltage gap, heat sink required)* |
-| Internal Switch | 10A max |
-| Efficiency | up to 92%, improving with higher output currents |
-| Switching Mode | PFM, PWM |
-| Switching Frequency | 200kHz - 2.2MHz<br/>*(adjustable by external resistor)* |
-| Quiescent Current | VIN 1 µA<br/>VOUT 110 µA |
-| Soft Start | programmable via capacitor on pin `SS`<br/>*(prevents high inrush currents)* |
-| Over-Voltage Protection | 13.2V |
-| Under-Voltage Protection | 2.7V raising, 2.4V falling |
-| Over-Current Protection | per cycle |
-| Thermal Shutdown | yes, 150°C<br/>*(released when temperature falls below 130°C)* |
+The chip’s 10 A figure describes its switch, and the datasheet gives peak switch-current limits for particular settings and operating modes. Use the complete board’s rating and measured temperature to judge the current you can draw at the output.
 
-### Size and Performance
+## TPS61088 Breakout Board
 
-TPS61088-based boost converters out-perform most "classic" boost converters, both in **size and output power**.
+The pictured compact board is sold in versions preset to 5 V, 9 V or 12 V. Verify the board markings and measure the output with your project disconnected.
 
-#### Comparable Size
-Boost boards of similar size are much less powerful. Here is a [MT3608](materials/mt3608_datasheet.pdf)-based board with roughly the same dimensions:
+<img src="images/tps61088_top_t.webp" width="70%" height="70%" />
 
-<img src="images/mt3608_t.webp" width="30%" height="30%" />
+### Output Voltage
 
-Even though the board is often advertised as *"2A boost board"*, the real-world capabilities are much different. Here is a comparison:
+On the board shown, a solder bridge selects the preset output. Match the pad markings and wiring to the board you have before changing anything. Set up and measure the output using a current-limited source before connecting your project.
 
-| Chip | boosting 3.7V to 12V continuously |
-| --- | --- |
-| TPS61088 | 18W / 1.5A |
-| MT3608 | 3.6W / 0.3A |
+<details><summary>How did the pictured board set its output voltage?</summary><br/>
 
-Even 3.6W can still be ok when you just need to power a **light load**, such as a microcontroller board. However, if you do need significant output power, *TPS61088* can deliver it whereas most other boards in this form factor cannot.
+The photographed version uses a resistor divider and has pads marked `5V`, `9V`, `12V` and `ADJ`. The notes for this board reported a 56 kΩ lower resistor and upper resistors of 182 kΩ, 360 kΩ and 504 kΩ at the presets. Treat these as board-specific observations and verify the actual divider and allowed output range before modifying another board.
 
+For a verified 56 kΩ lower resistor, the nominal upper resistance is `(VOUT − VREF) × 56 kΩ / VREF`. At 6 V and 1.212 V reference this gives about 221 kΩ. The datasheet gives separate feedback reference values for pulse-skipping and forced PWM operation.
 
-While you might be intreagued to pick more capable "classic" ICs such as *XL6009*, they often are more capable on their datasheets only: with typical board design and heat sinking, even a *XL6009* yields only a few hundred mA when boosting 3V to 12V. Continuous power draw significantly above 400mA likely results in thermal runaway or droop.
-
-
-
-#### Comparable Output Power
-
-
-
-Once you try and truly match the continuous boost output power provided by TPS61088, "classic" designs quickly grow in size and require extensive heat sinks: 
-
-
-<img src="images/boost_large_t.webp" width="70%" height="70%" />
-
-This of course is completely unusable for small devices, power converters, or adapters that you may wish to build.
-
-
-### Caveats
-Modern chips like TPS61088 drive next-generation boost converters with impressive specs, yet even the TPS61088 can't defeat physics: the wider the voltage gap that you want bridged, the more work the chip has to do - which comes at a cost:
-
-* **Thermal Management:**    
-  TPS61088 yields *up to* **30W** output power, however when the voltage gap is wide, the chip gets hot fast, and you need thermal management (passive heat sink, active fan).    
-
-  At 3V input and 12V output, around 22W are manageable with a passive heat sink. Anything beyond requires an active fan.
-
-* **Brief Instabilities:**    
-  If the load isn't drawing a steady current but has current **pulses** (as is the case i.e. with modern smartphones like iPhone 17 when opening apps like *email* that invoke the radio), TPS61088 may exhibit brief voltage fluctuations.
-
-  Whether these matter depends on how sensitive the electronics are that you are powering: a sensitive USB PD output module may reset due to instable voltage, and you see frequent voltage resets and re-negotiations. If you are powering more robust loads like a flashlight or siren, then you most likely won't even notice.
-
+</details>
 
 ## Performance
 
-TPS61088 has two hard limits: **10A** maximum input current, and **30W** continuous power output. However, the overall performance also depends on the supply voltage and the desired output voltage (voltage gap). 
+Begin with the current you need at the output. Test with a rated load and measure what the board draws from the source. Check whether the board holds voltage as it warms up and when the load changes suddenly.
 
-Testing (with adequate thermal management in place) yields the following results:
+<details><summary>What did the comparison boards deliver on the bench?</summary><br/>
 
-| Input Voltage | Output Voltage  | max. Output Current  | max. Output Power  | Ripple (typ, mVpp) |
+In the comparison reported here, the TPS61088 board supplied about 1.5 A at 12 V from 3.7 V. The [MT3608](materials/mt3608_datasheet.pdf) board supplied about 0.3 A at the same conversion. These measurements describe the boards tested and the conditions used.
+
+<img src="images/mt3608_t.webp" width="30%" height="30%" />
+
+A board designed for a higher continuous output may need more space for cooling.
+
+<img src="images/boost_large_t.webp" width="70%" height="70%" />
+
+The table below records earlier bench observations with cooling. It does not establish a safe continuous rating or guarantee that another board will achieve the same result. Some observations exceed the rating quoted for the board.
+
+| Input Voltage | Output Voltage  | Observed Output Current  | Observed Output Power  | Ripple (typ, mVpp) |
 | --- | --- | --- | --- | --- | 
 | 3V | 5V  | 3.78A | 18.9W | 20-73  |
 | 3V | 9V | 2.10A | 18.9W | 18-116 |
@@ -101,81 +60,16 @@ Testing (with adequate thermal management in place) yields the following results
 | 7V | 12V | 3.67A | 44.1W  |
 | 9V | 12V | 4.72A | 56.6W |
 
-Interestingly enough, the results suggest a clear relationship between input voltage and output power, and the **30W** stated in the datasheet seem to apply for **5V** input voltages only.
+</details>
 
-Below 5V, TPS61088 yields only **18W**, and with higher input voltages, it reaches as much as **50W**.
+## PWM vs. PFM Mode
 
-> [!NOTE]
-> These are raw test results only. The data sheet does not tie the **30W** limit to a specific input voltage, and drawing more than 30W may potentially hurt the chip.   
-
-
-
-
-## TPS61088 Breakout Board
-
-There is a 21x40mm breakout board widely available at AliExpress at around €1.00 when purchased in quantity. It is sold pre-configured for an output voltage of 5V, 9V, or 12V, limits the input current to conservative **9A**, and uses a *1MHz* switching frequency.
-
-
-<img src="images/tps61088_top_t.webp" width="70%" height="70%" />
-
-### Output Voltage
-Sellers offer the same board for varying prices, depending on which output voltage the board is preconfigured, despite the fact that these versions only differ in the location of a solder blob.
-
-If you are friends with soldering, then purchase the cheapest variant, and reconfigure the `5V`, `9V`, `12V` solder pads to your liking. Only one solder pad may be connected at a time.
-
-#### Custom Output Voltage
-TPS61088 supports any output voltage in the range of 4.5-12.6V, provided it is at least **2V higher** than the input voltage (less gap may result in a higher-than-expected output voltage).
-
-If you need an output voltage other than 5, 9, or 12V (for which solder pads exist), then leave all three solder pads `5V`, `9V`, `12V` unbridged, and instead solder a resistor (or potentiometer for variable voltage output) to the solder pad `ADJ`.
-
-#### Output Voltage Configuration
-The desired output voltage is set by a resistor divider. One resistor is fixed at 56 kΩ. The other one is set by one of the solder bridges (`5V` 182 kΩ, `9V` 360 kΩ, `12V` 504 kΩ), and when you leave them all open, you can solder your own resistor to `ADJ`.
-
-The resistor value is calculated by this formula:
-
-*R = (Vout − Vref) × 56000 / Vref    
-Vref =  1.212 V (PFM), 1.186-1.222 V (PWM)*
-
-For example, to produce an output voltage of 6V, here is the formula:
-
-*(**6V** - 1.212V) x 56000Ω / 1.212V =* **221 kΩ**
-
-
-
-### PWM vs. PFM Mode
-TPS61088 supports both *PWM* (pulse width modulation) and *PFM* (pulse frequency modulation):
-
-* **PWM:**   
-  Same beat, wider or narrower pulses to deliver more or less energy; great for predictable noise and clean filtering.    
-
-  PWM’s fixed frequency is predictable and easier to filter; PFM’s variable frequency can create irregular ripple and even audible whine if it dips below ~20 kHz.
-
-  Use PWM for stable frequency needs (audio/RF/precision ADCs) because ripple and EMI are easier to manage and won’t drift into the audible band.   
-* **PFM:**    
-  Same pulse size, but pulses come more or less often; great for saving power at light loads by skipping pulses or lowering frequency.   
-
-  PWM can waste more at very light loads due to fixed-frequency switching losses. PFM improves light-load efficiency because it simply reduces pulse rate.       
-
-  Use PFM for batteries and improved light-load efficiency since fewer switch events cut switching loss and quiescent current, extending runtime.
-
-By default, the board comes with an open `PWM` solder bridge. That leaves the TPS61088 `MODE` pin floating: TPS61088 automatically selects *PFM* for light loads, and *PWM* for moderate-to-heavy loads.
-
+For a lightly loaded battery project, letting the board switch less often can reduce losses. If switching noise matters, a fixed switching pattern makes the noise easier to characterize and filter.
 
 <img src="images/tps61088_pfmpwm.webp" width="100%" height="100%" />
 
-
-Closing the pad `PWM` grounds `MODE`, forcing *PWM* regardless of load.
-
-| `PWM` Solder Pad| TPS61088 `MODE` pin | Behavior | Remarks |
-| --- | --- | --- | --- |
-| open | floating | PFM at light load, PWM when load increases | best battery life with light loads |
-| closed | grounded | always PWM | avoid low‑frequency ripple or audible whine into inductors/caps
-
-
-
-
-
+When `MODE` is left open, the TPS61088 can switch between light-load `PFM` operation and `PWM` as the load rises. Pulling `MODE` low forces PWM. Confirm how the pad on your specific board connects before modifying it.
 
 > Tags: Boost, Voltage, Regulator, Constant Voltage, Constant Current, CV, CC, DC-DC, Whine, Coil Whine
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/boost/tps61088?385649111716250802) - created 2025-11-15 - last edited 2025-11-15
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/boost/tps61088?385649111716250802) - created 2025-11-15 - last edited 2026-12-19

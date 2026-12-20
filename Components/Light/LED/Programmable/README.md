@@ -2,254 +2,99 @@
  
 # Programmable LED
 
-> Built-In Chip Controls Colors, Handles Currents, And Can Be Daisy-Chained To More Programmable LEDs. That Saves Effort And Wires.
+> Set colors for individual pixels on a strip or display
 
+When you want different lights on a strip to show different colors, look for addressable LEDs. You tell each **pixel** what color to show, and its driver keeps it lit for you.
 
-Programmable LED incorporate all the driver electronics and make them much easier to use, especially with RGB LED. 
+A pixel is one light or a group of lights that always change together. If three LEDs share one pixel, count them as one when setting up your software.
 
-Previously, you had to design an appropriate driver circuit that would supply appropriate currents to all three basic LEDs inside a RGB LED, each color requiring a different current. Changing the brightness (without changing the color) further complicated matters.
+<img src="images/led-pixel-grouping.svg" width="100%" height="100%" />
 
-Programmable LED take care of all of this for you. They require just a stable voltage (typically *5V*, but *12V* and other versions exist). The internal electronics takes care of supplying the correct current to each internal LED and can mix colors and adjust brightness.
+## Choose The Interface
 
-## Overview
-Operating a simple RGB LED used to be fairly complex: you had to treat it like three individual LEDs (red, green, blue), and each color has its own current requirements. This meant that even for a *single* RGB LED, there was substantial overhead, not to think about LED strips or LED matrices with hundreds or thousands of LEDs. That's why the first LED strips were just single-color LEDs.
-
-Programmable LEDs embed all the driver electronics, so each programmable RGB LED resembles really a full-blown driver circuit with three connected LED.
-
-They typically have four pins:
-
-| Pin | Description |
+| Need | Look For |
 | --- | --- |
-| V+ | positive voltage, i.e. *5V* for *WS2812B* |
-| GND | Ground |
-| DIN | Data from microcontroller or *previous* LED in daisy-chain |
-| DOUT | Data to *next* LED in daisy-chain |
+| Simple data wiring | A timed single-data-line part such as [WS2812B](https://done.land/components/light/led/programmable/ws2812/) |
+| A dedicated white emitter | An RGBW variant such as [SK6812 RGBW](https://done.land/components/light/led/programmable/sk6812/), with a matching software setting |
+| A separate clock and higher update rates | A clocked device such as [APA102](https://done.land/components/light/led/programmable/apa102/) |
+| A backup data path | [WS2813](https://done.land/components/light/led/programmable/ws2813/) or a device with a documented equivalent behavior |
+| Separate LEDs or grouped pixels | [WS2811](https://done.land/components/light/led/programmable/ws2811/) external driver, or an [APA106](https://done.land/components/light/led/programmable/apa106/) through-hole pixel for a single indicator |
 
+## Wiring And Power
 
-This made it simple to design LED strips, LED matrices, and LED signals and signs since now each LED is individually controllable.
+Check what voltage goes to the strip and what the first LED expects on its data pin. A 3.3 V data signal can seem to work on a 5 V strip and still be too low for reliable use.
 
-> [!TIP]
-> One of the most common errors is to mix up **DIN** and **DOUT**. When you accidentally connect your microcontroller data pin to **DOUT** of a programmable LED (stip/matrix/etc), it will remain dark.
+Check the guaranteed levels on both devices and use a suitable level shifter if needed. In the software, choose the right color order, number of bits per pixel and pause between updates for your LEDs.
 
+Start at the end where the arrows point into the strip. That’s where the microcontroller’s data wire goes, on the pad marked **DIN**.
 
-### Digital Control
-Obviously, it would be unfeasable to connect a separate control wire to each LED, let alone spending one GPIO per LED. That's why programmable LEDs typically use a *one-wire protocol* where the LEDs are *daisy-chained*.
+Connect the grounds together. Add a clock wire if the strip has a separate clock input.
 
-Many different protocols exist, although they all work similarly. The most popular *WS2812 LED* use a one-wire, time-based communication protocol that works like this:
+Check the diagram for your board or LED before wiring it. Four legs alone don’t tell you which ones take power and which ones carry data.
 
-* **Wiring:**    
-  Each WS2812 LED has four connectors. Two receive *5V power* (*V+* and *GND*). Then there is *DATA IN* (receiving the control data), and *DATA OUT* (passing the control data to the next daisy-chained WS2812 LED).
-* **Protocol:**   
-    The protocol distinguishes between `0` and `1` using pulse-width modulation (PWM) at an 800 kHz data rate (1.25 µs per bit):
+<img src="images/led-addressable-data-chain.svg" width="100%" height="100%" />
 
-    | Bit Value	 | High Time	| Low Time	| Total Period |
-    | --- | --- | --- | --- |
-    | 0	| ~0.4 µs	| ~0.85 µs	| 1.25 µs |
-    | 1	 |~0.8 µs| 	~0.45 µs|	1.25 µs|
+<details><summary>How can the controller keep the pulses on time?</summary><br/>
 
-    So `1` has a longer high pulse than `0`.
+Some libraries use a hardware feature such as the ESP32’s RMT peripheral to send pulses at precise times. Check that your library supports the chip and peripheral you have.
 
-    Each LED requires *24 bits* (3 bytes), one byte per color, and the data is sent *MSB first* (most significant bit first). After all data has been sent, a *reset code* latches the colors (pulling the data line low for 50 µs or more).
+</details>
 
-* **Daisy-Chaining:**    
-    The first LED receives the full data stream, keeps the first 24 bits, and shifts the remaining data to the next LED. The next LED repeats the process. This continues for all LEDs in the chain.   
+Choose the power supply and wiring for the brightest pattern you plan to use. Find out how much current that pattern draws from the strip’s documentation or by measuring a sample. Use that figure to choose the wires, connectors and protection as well.
 
-* **Data Stream:**
-    Even though each LED in a chain or strip of LEDs is *individually addressable*, there are no LED addresses or "packet counters". For every change, the complete bit stream for *all LEDs* needs to be sent. So if you operate a LED strip with 144 LEDs, and you wanted to change the color for the last LED, you would have to send a data stream of *144 x 24bits* (432 bytes).
-    
-    The LEDs in the chain do not "keep track" of how many LEDs are in the chain. They just latch their own 24 bits and shift the rest, letting the chain pass the remaining bits along.
-  
-Thanks to this simple daisy-chain protocol, wiring *WS2812 programmable LED* (like all other types that share the basic concept) is simple, and programmable LEDs do not need unique addresses.
+If the far end changes color or starts resetting, measure the voltage at the first and last pixel while the strip is lit. A drop along the strip is a common reason for those symptoms.
 
-The challenge is the *precise timing* that is required since this protocol does not use a *clock*. The microcontroller that is sending the data must strictly adhere to the agreed timing.
+<img src="images/led-strip-voltage-check.svg" width="100%" height="100%" />
 
-> [!NOTE]
-> [ESP32](https://done.land/components/microcontroller/families/esp/esp32/) microcontrollers are an ideal choice for controlling programmable LEDs: they have a dedicated **RMT peripheral** that can generate precise signals without CPU involvement. **RMT** (*Remote Control Transceiver*) was originally used to send and receive infrared remote control signals, yet due to its flexibility, RMT can also be used to generate or receive many other types of high frequency signals. Microcontrollers without such capabilities may have to disable interrupts and stop all other tasks while controlling programmable LED.   
+If you add power feeds along the strip, size and protect each feed. Only connect the positive outputs of independent power supplies together if they’re designed for it.
 
+## Strips, Matrices And Individual Pixels
 
-## LED Controllers
-Programmable LEDs *internalize* their drivers. This was a gradual development: 
+* **Strips** — cut them only at the marks. If the LEDs are packed closer together, the strip can use more current and get hotter per metre.
 
-* **WS2811:** *(2011)*  
-  uses a dedicated *external IC* designed to drive three LED channels (*Red, Green, Blue*) using a simple one-wire communication protocol. Available in *5V* and *12V*.
-* **WS2812:**  *(2013)*  
-  Controller is *fully integrated* into each individual LED which reduces the number of external components. Requires *5V*. 
-* **WS2812B:** *(2014, aka *NeoPixel*)*    
-  Fixed initial problems, reduced pins from 6 to 4 to simplify internal wiring, added an internal capacitor for improved stability, improved heat dissipation and reduced power consumption. Up to the present time, *WS2812B* is the most popular and widely available programmable LED.
+  Try the actual strip with your diffuser to see how closely the LEDs need to be spaced.
+* **Matrices:** Verify the data start corner and row order. On many matrices the data snakes across one row and back across the next.
 
-### Improvements 
-Once the fundamental design with the *WS2812B* had matured, new challenges arose:
+<img src="images/led_matrix_overview_t-d16d5a9465-427w.webp" width="50%" height="50%" />
 
-* **Voltage:**  *WS2812B* is limited to *5V* which produces high currents and unwanted voltage drops for long LED strips. Newer controllers support higher voltages.
-* **RGBW:** Newer LEDs have additional channels (like dedicated *cold white* (**CW**), *warm white* (**WW**), *natural white* (**NW**), or combinations). Newer controllers extended the *one-wire* protocol from *24bit* to *32bit* and *40bit* while maintaining backwards compatibility.
-* **Frame Rate:**    
-  for very large installations, and/or very fast frame rates (changes of LED configurations), some drivers completely redesigned the protocol to allow for a separate *clock* line and higher data transmission rates. 
-* **Robustness:**    
-  while a single data line simplifies wiring, it poses a reliability risk: if just *one* controller fails, all subsequent **LEDs** in the string stop receiving data and fail as well - similar to the old christmas tree light bulbs that were connected in series.
+* **Individual pixels:** Use a small breakout, a cut segment that retains its needed components, or an addressable through-hole LED with a verified pinout.
 
-  That's why controllers like *WS2813* and *WS2815* feature *two* data lines, allowing the signal to bypass *one* failed controller (but not *two* or more). Such controllers may be worth the investment when the light strip is integrated into furniture or other places where it is later hard to access (and repair).  
+<img src="images/led_ws8212_single_back_t-de3a2e13e4-427w.webp" width="50%" height="50%" />
 
-This led to a new generation of controllers. They were mostly built around the same *one-wire* protocol and maintain backwards compatibility:
-
-| Controller | LED Package(s)         | Colors   | Voltage | Data Frequency (kHz) | PWM Refresh (Hz) | Power Consumption (mA per LED) | Features |
-|------------|------------------------|---------|---------|--------------------|----------------|------------------------|----------|
-| WS2811    | *any* (external driver IC) | RGB     | 5/12/24V | 800                | 400-2000       | ~18.5mA (per channel, external LED-dependent) | External IC, can control multiple LEDs |
-| WS2812    | 5050 / 3535 / 2020       | RGB     | 5V      | 800                | 400-2000       | ~18.5mA per color (~55mA total at full white) | Integrated controller |
-| WS2813    | 5050 / 3535 / 2020       | RGB     | 5V      | 800                | 2000           | ~18.5mA per color (~55mA total at full white) | Backup data line for fault tolerance |
-| WS2815    | 5050 / 3535 / 2020       | RGB     | 12V     | 800                | 4000           | ~12mA per color (~36mA total at full white) | Higher voltage reduces power drop |
-| SK6812    | 5050 / 3535 / 2020       | RGBW    | 5V      | 800                | 1200           | ~18.5mA per color (~74mA total at full white) | Adds white channel (32-bit) |
-| SK6812    | 5050 / 3535 / 2020       | RGBWW   | 5V      | 800                | 1200           | ~18.5mA per color (~92mA total at full white) | Adds warm and cool white channels (40-bit) |
-| APA106    | 5mm / 8mm / 5050 / 3535  | RGB     | 5V      | 800                | 2000           | ~18.5mA per color (~55mA total at full white) | Single **LED** package, ideal for indicators |
-
-
-
-## Brightness and Color Quality
-It is important to understand that although programmable LED incorporate the driver electronics, they still consist of individual components that may differ between vendors, makes, and models.
-
-The *brightness* and *color quality* entirely depends on the *LED* that was used for a particular programmable LED, not the driver IC. So a *WS2812B* light strip, for example, is not always the same thing. 
-
-* **Physical LED Size:**   
-  The physical size of the LED package is one indicator for brightness: a *5050* package (5x5 mm) has more surface area to emit light than a *3535* (3.5x3.5mm) or *2020* package (2x2 mm).
-
-* **LED Quality:**    
-  The quality of the LED substrates and the LED design affects achievable brightness considerably. Affordable entry-level LED strips may use inferior LEDs with a lower achievable brightness than higher-priced items. 
-
-* **Pixel Density:**     
-  LED strips and matrices use different LED spacings. The more LEDs per meter, the more brightness. Typical LEDs per meter (LED/m) are 30, 60, 72, 96, 144.
-  
-  There are also **dual and triple-row** LED strips with even more brightness.
-
-  | LED/m | Use Case |
-  | --- | --- |
-  | 30 | accent lighting |
-  | 60 | balances brightness and power efficiency, indirect (diffused) lighting |
-  | 72-96 | Smooth lighting, short strips, directly visible |
-  | 144 | Very bright, professional installations, may require high currents and heat sinks |
-
-  Keep in mind that high pixel density (and brightness) LED strips are not just expensive. They can quickly draw enormous **currents**, easily reaching **10-20A** or more. Installations requires special wiring, high-end power supplies, and heat sinks, or else you risk a fire hazard. Before you take this effort you may want to question whether you actually *need* these brightness levels.
-
-* **Color Changes / Voltage Drop:**  
-  With long LED strips operated at lower voltages (like *5V*), *color fidelity* may deteriorate due to *voltage drops* along the strip. When the colors change towards the end of the strip, *voltage injection* is needed, meaning you need to connect the power supply to additional points of your LED strip, i.e. add power somewhere in the middle, and at the end of the strip instead just at the start of the strip.
-
-
-
-
-## Form Factors
-Many different form factors exist that all use programmable LED:
-
-* **LED Strip:**    
-  daisy-chained programmable LED on a PCB or thin metal layer. Can be cut at regular intervals, i.e. to shorten, or to implement curves or sections. Parts of the strip that you cut off (at **marked** locations) can be reused elsewhere.
-* **LED Matrix:**
-  LED strip that is organized in a *serpentine* way to create a two-dimensional area.    
-  <img src="images/led_matrix_overview_t.png" width="50%" height="50%" />
-
-* **Individual LEDs:**
-  Single LED versions can be used for spot lights or to implement programmable indicator LEDs.   
-  
-  <img src="images/led_ws8212_single_back_t.png" width="50%" height="50%" />
-
-
-
-### Single programmable LEDs
-
-Even though *single programmable* **through-hole** *LEDs* aren't as common as PCB-mounted versions, they exist and can be very useful:
-
-<img src="images/led_ws8212_single_front_t.png" width="50%" height="50%" />
-
-Typically, they do not use *WS2812B* but instead *APA106* or similar controllers. These work basically the same.
-
-
-Individual programmable LED have four legs with different length. Some have two shorter and two longer legs, while others have legs with distinct lengths, so each leg has a different length.
-
-The two **inner** legs connect to the **5V** power supply:  
-- The *longer* inner leg is **GND**.  
-- The *shorter* inner leg is **+5V**.  
-
-The two **outer** legs handle digital signals:  
-- The leg next to **V+** (*shorter* pin) is **DIN** (data input).  
-- The leg on the opposite side (*longer* pin) is **DOUT** (data output).  
-
-Connect **DIN** to your microcontroller's GPIO output. Connect **DOUT** to the **DIN** of the next **LED** in the chain.  
-
-Single programmable LEDs can be daisy-chained just like LED strips or matrix displays, allowing control via a *single* GPIO pin, making them ideal for *DIY microcontroller projects* requiring multiple indicator **LEDs**, as it minimizes wiring and reduces GPIO usage.
-
-
-> [!TIP]
-> If you need individual programmable LEDs, you can also purchase *single PCB-mounted WS2812B LED*. These are essentially *LED strips* with just one LED. A much cheaper way is to cut a suitable LED strip into pieces with individual WS2812B LEDs on each piece.
+<img src="images/led_ws8212_single_front_t-0a9d8c3348-427w.webp" width="50%" height="50%" />
 
 ## Frame Rate Considerations
-For most scenarios, the frame rate (color/brightness changes per second) are not important: 
 
-If you plan to add ambient lighting, or use programmable LEDs as indicator LEDs in a dashboard, you don't care much about how often each LED can be changed **per second**. It's sufficient that you can change them in a blink of an eye.
+If you want smooth animation, check how quickly you can send a new set of colors to the whole strip. The more pixels on one wire, the longer each update takes.
 
-This is different once you create sophisticated light effects, TV/Gaming Ambilight, or even build a video screen: now it does matter how often the LED strip can be updated because it distinguishes annoying *flicker* from elegant *smoothness*.
+Add the pause required by your LEDs after all the colors have been sent. If updates get missed, check the pause and pulse timing against the datasheet for the part you have.
 
-Here are the details about determining maximum frame rates.
+<details><summary>What tells an LED when a new frame starts?</summary><br/>
 
-### Factors Affecting Frame Rate
+A one-wire pixel reads the bits from the length of the high pulses. A longer low interval marks the end of the data and tells the LEDs to use their new colors.
 
-The maximum frame rate (updates to the LED strip per second) depends on a number of factors:
+</details>
 
-* **Number and Type of LED:**     
-  Each update requires sending a data stream covering *all connected LEDs*, even if you just want to update a single LED. The total number of LEDs is therefore directly proportional to the amount of data. Classic RGB LED require 3 bytes, more sophisticated RGBW or RGBWW LED require 4 or 5 bytes. 
-  
-  Since most LED controllers use a *800kHz* data rate, meaning the LED controllers expect a data stream of 800 thousand bits per second, the number of LEDs directly influences the frame rate. With more LEDs, you can send the update commands less often.
+<details><summary>How do I estimate the update rate?</summary><br/>
 
-* **Microcontroller:**    
- *ESP32* can calculate roughly *65k-85k* **LED** per second. At 1000 **LED** this is a *70Hz* frame rate, dropping to *35Hz* at 2000 **LED**. Weaker microcontrollers like *ESP8266* or *Arduino Nano* support much lower frame rates. So even if the *one-wire protocol* speed at *800kHz* would allow for higher frame rates, the microcontroller may be the bottleneck.
-* **Reset Time:**  
-  The **LED** controller sends a *reset time* after each data package  before it processes the next. This improves *robustness* because it clearly *distinguishes* one data package from the next, and most controllers today use significantly *longer reset times* than initially. Even the popular *WS2812B* today uses a *reset time* of *280us* while the initial batch used *50us*.
+For 24-bit RGB at 800,000 bit/s, sending the color for one pixel takes 30 µs.
 
-  Since the *reset time* is added only at the end of each *data stream*, and since it accounts for only a few hundred microseconds, its influence on the maximum possible *frame rate* (updates per second) is neglectible.   
+`Frame time (s) = pixels × bits_per_pixel / bit_rate + reset_time_s`
 
+| Example | Wire Time At 800 kbit/s, Including An Illustrative 300 µs Reset | Wire-Limited Rate |
+| --- | ---: | ---: |
+| 1 m at 144 RGB pixels/m | 4.62 ms | About 216 frames/s |
+| 20 m at 90 RGB pixels/m | 54.30 ms | About 18.4 frames/s |
 
-> [!TIP]
-> Make sure the libraries and the code you use account for *reset times* **>280us** to be compatible with *any* **LED** controller.
+Use 32 bits in the calculation for the usual RGBW format. Check the datasheet for other formats.
 
+</details>
 
+Your controller may update the strip more slowly than the calculation suggests. It also has to prepare the colors, handle any network data, and run the code that sends the frame.
 
+If you’ll film the strip or use it for persistence-of-vision effects, check its **internal PWM frequency** too. That’s how fast the LEDs blink to change brightness, separate from how often you send new colors.
 
-### Calculating Frame Rates
-The maximum possible *frame rate* supported by the *one-wire* protocol can be calculated by putting the values from above into this formula, and adding the *reset time* that signals the end of each data stream:
-
-`framerate = 1 / (( (24*[total LED])/800.000) + [Reset Time] )`
-
-For **RGBW LED**, replace *24* with *32*, for **RGBWW LED** replace with *40*.
-
-#### 1m @ 144LED/m (144 LED)
-For a *WS2812B* **LED strip** with *144 **RGB LED**/m and a length of *1m*, the values add up to:
-
-`framerate = 1 / (((24*144)/800000) + 0.00028) = 217.4 frames/sec`
-
-So with a **1m 144LED/m RGB strip**, you can achieve a maximum frame rate of *217 frames/sec*.
-
-
-Your microcontroller needs to be capable of sending the control data fast enough. In the example above, with a **1m 144LED/m RGB strip**, you need to control a total of 144 LEDs. 
-
-A dual-core *ESP32* can calculate roughly *65k-85k* **LED** per second. Less performant microcontrollers like *ESP8266* perform considerably worse.
-
-At *70.000 LED calculations/sec*, a *ESP32* can therefore deliver data at this frame rate:
-
-`framerate = 70000 / [total LED]`    
-`70000 / 144 = 590Hz`
-
-Since the *ESP32* can easily handle framerates of up to *486* for the LED strip, you can leverage the maximum framerate *one-wire* allows at *800kHz*: *217Hz*. 
-
-#### 20m @ 90 LED/m (1800 LED)
-Once your LED strip grows longer, lesser-capable microcontrollers can quickly become a bottleneck. Not so much with powerful *ESP32*:  a strip with 1800 LEDs would reduce the framerate at which an *ESP32* can deliver data to *35Hz*:
-
-`70000 / 1800 = 39Hz`
-
-However, the *one-wire* hard limit for 1800 LEDs would be *18.4Hz*, so the *ESP32* would still outperform the *one-wire protocol*:
-
-`framerate = 1 / (( (24*1800)/800000) + 0.00028) = 18.4 frames/sec`
-
-### Frame Rate Calculator
-
-Here is a **PowerShell** script that you can use to calculate frame rates for **LED strips**:
-
-<details><summary>PowerShell Framerate Calculator</summary><br/>
-
+<details><summary>PowerShell frame-rate calculator</summary><br/>
 
 Run this script in a **PowerShell** shell to define the new command `Get-LedStripDetail`:
 
@@ -260,6 +105,7 @@ function Get-LedStripDetail
   param
   (
     [Parameter(ParameterSetName='framerate', Mandatory)]
+    [ValidateRange(1,1000000)]
     [int]
     $Framerate,
     
@@ -268,8 +114,9 @@ function Get-LedStripDetail
     [int]
     $LedPerMeter,
     
+    [ValidateRange(0,1000000)]
     [int]
-    $ResetTimeMicroSec=280,
+    $ResetTimeMicroSec=300,
     
     [switch]
     $IncludeWhiteLed,
@@ -283,17 +130,23 @@ function Get-LedStripDetail
     $StripLengthCm,
     
     [Parameter(ParameterSetName='totalled', Mandatory)]
+    [ValidateRange(1,1000000)]
     [int]
     $TotalLedCount
   )
   
   process
   {
-    if ($PSBoundParameters.ContainsKey('ledpermeter'))
+    if ($PSCmdlet.ParameterSetName -eq 'ledpermeter')
     {
-      $TotalLedCount = $LedPerMeter * $StripLengthCm / 100
+      $TotalLedCount = [int][Math]::Floor($LedPerMeter * $StripLengthCm / 100)
     }
     
+    if ($PSCmdlet.ParameterSetName -ne 'framerate' -and $TotalLedCount -lt 1)
+    {
+      throw 'The specified strip length and density must yield at least one pixel.'
+    }
+
     $bits = if ($IncludeWhiteLed)
     { 
       32 
@@ -312,7 +165,7 @@ function Get-LedStripDetail
       $resetTime = $ResetTimeMicroSec / 1000000
       $datarate = $DataRateKhz * 1000
       
-      [int]$totalLed = $datarate * (1/$framerate-$resetTime)/$bits
+      [int]$totalLed = [Math]::Max(0, [Math]::Floor($datarate * (1/$framerate-$resetTime)/$bits))
       
       
       if ($PSBoundParameters.ContainsKey('ledpermeter'))
@@ -340,13 +193,13 @@ function Get-LedStripDetail
       $timeForPackage = $timeforSinglePackage * $TotalLedCount
       $totalPackageTime = $timeForPackage + ($ResetTimeMicroSec/1000000)
     
-      $frameRate = 1 / $totalPackageTime
+      $wire_frames_per_s = 1 / $totalPackageTime
     
       [PSCustomObject]@{
         LedCount = $TotalLedCount
         Type = $type
-        Framerate = [Math]::Round($frameRate,1)
-        'DataTime (us)' = $totalPackageTime
+        Framerate = [Math]::Round($wire_frames_per_s, 1)
+        'FrameTime (µs)' = [Math]::Round($totalPackageTime * 1000000, 1)
       }
     }
   }
@@ -355,72 +208,21 @@ function Get-LedStripDetail
 
 
 
-#### Calculating Framerate Based on LED Count
+For a known number of RGB pixels, use the data rate and reset interval from your part's datasheet. The calculator reports the wire-time limit in frames per second and total frame time in microseconds.
 
-When you know the number of **LED** (either absolute or as a combination out of **LED**/*meter* and *length of the strip*), you can calculate the maximum possible *framerate*:
+```powershell
+Get-LedStripDetail -TotalLedCount 144 -DataRateKhz 800 -ResetTimeMicroSec 300
+60,144 | Get-LedStripDetail -StripLengthCm 100 -DataRateKhz 800 -ResetTimeMicroSec 300
+Get-LedStripDetail -Framerate 60 -LedPerMeter 60 -IncludeWhiteLed -ResetTimeMicroSec 300
+```
 
-````
-PS> Get-LedStripDetail -TotalLedCount 100 
-
-LedCount Type Framerate DataTime (us)
--------- ---- --------- -------------
-     100 RGB        305       0.00328
-
-
-
-PS> Get-LedStripDetail -LedPerMeter 144 -StripLengthCm 150
-
-LedCount Type Framerate DataTime (us)
--------- ---- --------- -------------
-     216 RGB        148       0.00676
-
-
-# submitting a list of LED/m values:
-PS> 60,90,120,144 | Get-LedStripDetail -StripLengthCm 150
-
-LedCount Type Framerate DataTime (us)
--------- ---- --------- -------------
-      90 RGB        336       0.00298
-     135 RGB        231       0.00433
-     180 RGB        176       0.00568
-     216 RGB        148       0.00676
-````
-
-Likewise, when you know the *desired framerate*, you can calculate the number of **LED** you can drive at this framerate:
-
-````
-PS> Get-LedStripDetail -Framerate 305
-
-LedCount Type StripType StripLengthCm
--------- ---- --------- -------------
-     100 RGB  n/a       n/a          
-
-
-
-PS> Get-LedStripDetail -Framerate 148 -LedPerMeter 144
-
-LedCount Type StripType StripLengthCm
--------- ---- --------- -------------
-     216 RGB  144LED/m            150
-
-# submitting a list of desired framerates:
-PS> 336,231,231,176,148 | Get-LedStripDetail -LedPerMeter 144
-
-LedCount Type StripType StripLengthCm
--------- ---- --------- -------------
-      90 RGB  144LED/m           62.5
-     135 RGB  144LED/m           93.8
-     135 RGB  144LED/m           93.8
-     180 RGB  144LED/m            125
-     216 RGB  144LED/m            150
-````
-
+In the first example, the result is 216.5 frames/s and 4,620 µs. The last example gives up to 409 RGBW pixels at 60 frames/s on one chain under those timing assumptions.
 
 </details>
 
+* [Worldsemi: WS2812B-V5/W timing and electrical specifications](https://www.world-semi.com/web/userfiles/productfile/WS2812B_V5WDatasheet_V6.1_EN.pdf)
+* [WLED: Compatible LED strips and controller choices](https://kno.wled.ge/basics/compatible-led-strips/)
 
+> Tags: Addressable LED, Pixel Protocol, RGBW, Data Level Shifting, LED Power Injection, LED Frame Rate, Pixel Density
 
-
-> Tags: LED, Light, Anode, Cathode, RGB, Neopixel, WS2812, Programmable LED
-
-[Visit Page on Website](https://done.land/components/light/led/programmable?668154031318243445) - created 2024-03-10 - last edited 2025-03-09
+[Visit Page on Website](https://done.land/components/light/led/programmable?668154031318243445) - created 2024-03-10 - last edited 2026-12-19

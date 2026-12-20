@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206" role="img" aria-labelledby="title desc">
+  <title id="title">What happens after you turn it off?</title>
+  <desc id="desc">Check separately whether the input can still feed the output, whether the output capacitor stays charged, and whether an externally powered output can feed back toward input.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="204" rx="16" fill="#f5f9fa" stroke="#c2d7df"/>
+  <text x="24" y="42" font-size="29" fill="#172d38" text-anchor="start" font-weight="700">What happens after you turn it off?</text>
+  <rect x="24" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="120" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Input to output</text>
+  <text x="120" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">Can the source</text>
+  <text x="120" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">still feed the load?</text>
+  <rect x="224" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="320" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Stored charge</text>
+  <text x="320" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">Does the output</text>
+  <text x="320" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">stay charged?</text>
+  <rect x="424" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="520" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Backfeed</text>
+  <text x="520" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">Can power flow</text>
+  <text x="520" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">back to the input?</text>
+</svg>

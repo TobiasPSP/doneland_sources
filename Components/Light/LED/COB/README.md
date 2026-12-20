@@ -2,25 +2,28 @@
  
 # COB LED (Chip On Board)
 
-> Large Surface, High Light Output And Ready-To-Use For Various Voltages
+> How COB LEDs Are Built, Driven, And Mounted
 
+A *chip-on-board* LED puts several little LEDs together on one base. A coating or optical layer can make them look like one broad, even light.
 
+Check whether the board came with a circuit that controls current. That tells you whether to look for a rated voltage or a separate LED driver.
 
-*COB* (*Chip On Board*) **LED** have an exceptionally large *light emitting surface*: *multiple LED chips* are mounted directly onto a substrate or circuit board.
+<img src="images/led_panel_collection_angle_t-26f25cbc89-427w.webp" width="50%" height="50%" />
 
-<img src="images/led_panel_collection_angle_t.png" width="50%" height="50%" />
+<img src="images/led_panel_narrow_top_t-484a5567f3-427w.webp" width="50%" height="50%" />
 
-These **LED** chips are arranged closely together and covered with a phosphor coating or resin to enhance light output and color uniformity. They typically come on aluminum modules.
+## Identify The Electrical Load
 
-*COB* **LED** are simpler to manufacture and cheaper. The close proximity of multiple **LED** on a common substrate yields a high and uniform *light output*, allows for various shapes and forms and provides good *heat dissipation*.
+* **Bare COB emitter:** Look for a rated drive current and a forward-voltage range. Match both to a [constant-current driver](https://done.land/components/light/led/current/).
+* **Constant-voltage module or strip:** Apply its rated voltage only after confirming that the module includes current-limiting components or an onboard driver.
+* **Unknown or salvaged board:** Identify it before powering it. Look up which voltage it takes, what each connector pin does and whether the board is electrically isolated.
 
-<img src="images/led_panel_narrow_top_t.png" width="50%" height="50%" />
+## Mounting And Heat
 
-> [!NOTE]
-> The many different **LED** on a *COB* are partially connected in series and partially connected in parallel to design a particular desired *total forward voltage*.
-They often can be connected directly to voltages like **12-13V** without the need of *series resistors* or *constant voltage*/*constant current* power supplies.
+An aluminum base spreads heat across the board. The heatsink gives that heat a way to escape. Mount the LED to a suitable heatsink using the thermal interface specified for your part.
 
+Check how the part should be fastened, where to measure its temperature, and how hot it can safely get. The [high-performance LEDs guide](https://done.land/components/light/led/highperformance/) shows what to look for.
 
-> Tags: LED, Light, Anode, Cathode, COB
+> Tags: COB LED, Chip On Board, Constant Current Driver, Thermal Mounting
 
-[Visit Page on Website](https://done.land/components/light/led/cob?508661031318243445) - created 2024-03-23 - last edited 2024-03-23
+[Visit Page on Website](https://done.land/components/light/led/cob?508661031318243445) - created 2024-03-23 - last edited 2026-12-19

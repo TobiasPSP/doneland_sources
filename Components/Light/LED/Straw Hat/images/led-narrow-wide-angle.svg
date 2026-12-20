@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 640 235" role="img" aria-labelledby="title desc">
+  <title id="title">Where can you see the light?</title>
+  <desc id="desc">Conceptual light patterns from two LEDs. The narrow lens directs light mainly forward. The wider lens spreads light farther to the side. The shapes are illustrative rather than measured angles.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="233" rx="15" fill="#f4f8f8" stroke="#c5d8dc"/>
+  <text x="24" y="40" font-size="29" fill="#172b35" text-anchor="start" font-weight="700">Where can you see the light?</text>
+  <rect x="23" y="60" width="289" height="119" rx="8" fill="#20333e"/>
+  <rect x="328" y="60" width="289" height="119" rx="8" fill="#20333e"/>
+  <path d="M58 120L287 99V141Z" fill="#ff5146"/>
+  <path d="M363 120L585 74V164Z" fill="#ff5146"/>
+  <circle cx="58" cy="120" r="13" fill="#ffe5cc"/>
+  <circle cx="363" cy="120" r="13" fill="#ffe5cc"/>
+  <text x="168" y="212" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">Narrow spread</text>
+  <text x="473" y="212" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">Wide spread</text>
+</svg>

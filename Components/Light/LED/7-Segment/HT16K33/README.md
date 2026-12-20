@@ -2,54 +2,41 @@
  
 # HT16K33
 
-> Controls Up To Sixteen 7-Segment LED Displays Or 128 Individual LED Via I2C Interface
+> Control a numeric display or grid of LEDs over two shared wires
 
-The *HT16K33* is a sophisticated **LED** *controller* primarily designed to drive *7-segment* displays. It can however be used to drive *any* type of **LED**.
+If you want to add a readout or a grid of LEDs, a board with an HT16K33 driver handles the lighting for you. Your program tells it what to show over a shared two-wire connection called I²C. Some boards also let the chip read buttons.
 
-<img src="images/led_matrix_ht16k33_angle_t.png" width="50%" height="50%" />
+<img src="images/led_matrix_ht16k33_angle_t-9a078c60b3-427w.webp" width="50%" height="50%" />
 
-## Key Aspects
+## Display Capacity
 
-Here is what sets the *HT16K33* apart from other *7-segment* display *controllers*:
+When buying a ready-made board, check how many digits or dots it gives you. The full-size **HT16K33A** can control up to 128 lights in a 16 × 8 grid.
 
-* **I2C:** You can use the *I2C* two-wire protocol to control the chip
-* **128 LED:** You can control up to *128* individual segments/**LED** which is sufficient for displaying up to *16 digits*
-* **Blinking:** Supports built-in **LED** *blinking* (on, off, 2Hz, 1Hz, 0.5Hz)
-* **Key Scan:** has built-in *key scan* support for connecting a keyboard or series of *input buttons* 
+How many digits you can use depends on how the board connects them to the chip. A smaller chip package or breakout board may give you fewer connections.
 
-In contrast to other controllers such as the *MAX7219*, this controller *does not provide a constant current*. It provides the *operating voltage* at its outputs, and it is up to you to choose the appropriate *series resistor* to provide the required *forward voltage* for your **LED**.
+Brightness uses 16 digital levels. The chip also supports hardware blink at 0.5 Hz, 1 Hz or 2 Hz.
 
+For a bare chip, follow Holtek's display connection example and output-current limits, and check the LED ratings for the resulting scan duty.
 
-## LED Driver
+## Connect A Breakout Board
 
-*HT16K33* lets you flexibly control the connected **LED**:
+<img src="images/led_matrix_ht16k33_top_t-427w.webp" width="50%" height="50%" />
 
-| Item | Description |
-| --- | --- |
-| Brightness | digital and analog brightness control |
-| Segment Control | individual **LED** segment control: each **LED** can be controlled individually |
-| Blink Mode | 0.5Hz, 1Hz, 2Hz |
-| Digits | Can be set to control between 1 (8 **LED**) and 16 (128 **LED**) 7-segment displays. |
+If your microcontroller uses 3.3 V, check the breakout before wiring it. Find out which voltage the board pulls the I²C lines up to and whether it already converts between the two signal voltages.
 
-### Brightness Control
+<details><summary>Why can a 5 V HT16K33A need a level shifter?</summary><br/>
 
-**LED** brightness can be controlled *digitally* in *16 steps*.
+The HT16K33A is specified for 4.5–5.5 V operation. At 5 V, its inputs need at least 0.7 × VDD, or 3.5 V, to guarantee a high reading.
 
+A breakout with built-in level shifting may work with a 3.3 V microcontroller. Check the breakout’s own instructions.
 
-## Interface
+</details>
 
-*HT16K33* supports *I2C* interface (two-wire). 
+Check the board’s address jumpers and scan for the address it uses. If it responds and the screen stays dark, check that the chip’s timing circuit and display are enabled. Then turn on one light from your program to see where it appears.
 
-## Breakout Boards
+* [Holtek HT16K33A datasheet](materials/ht16k33_datasheet.pdf)
+* [Holtek application example](https://www.holtek.com/webapi/116745/an0363env110.pdf)
 
-Typically, the *HT16K33* comes ready-to-use with *7-segment* and *14-segment* displays but is also available as separate *controller board* without **LED**:
+> Tags: HT16K33, I2C LED Driver, Display RAM, LED Key Scan, 14-Segment Display
 
-<img src="images/led_matrix_ht16k33_top_t.png" width="50%" height="50%" />
-
-## Data Sheet
-
-[Data Sheet](materials/ht16k33_datasheet)
-
-> Tags: LED, 7-Segment, Matrix, Controller, HT16K33, 5V, I2C
-
-[Visit Page on Website](https://done.land/components/light/led/7-segment/ht16k33?243188030026242123) - created 2024-03-28 - last edited 2024-03-28
+[Visit Page on Website](https://done.land/components/light/led/7-segment/ht16k33?243188030026242123) - created 2024-03-28 - last edited 2026-12-19

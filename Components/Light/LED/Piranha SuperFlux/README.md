@@ -2,43 +2,28 @@
  
 # Piranha / SuperFlux
 
-> Rugged, Square And Very Bright: These LED Serve In Break Lights And Other Places Where Visibility Matters
+> A Four-Lead Through-Hole Package For Wide-Angle LEDs
 
+A Piranha or SuperFlux LED has a square body with four legs to hold it steady on a board. Some come with a wide lens, useful when people need to see the light from the side.
 
+## Identify The Terminals
 
-*Piranha* **LED** are small and compact *square* **LED** with a relatively large *light output* with *four* pins (instead of *two*). They are also known as *SuperFlux*.
+<img src="images/led_piranha_edge_t-a8cb78d98a-427w.webp" width="50%" height="50%" />
 
-Similar to *Straw Hat* **LED**, they have a *built-in lens* for a *wide viewing angle* but are even *brighter* than the latter. There are even *high performance piranha* **LED** available that internally use two light emitting chips.
+Find the bevel or molded mark, then match it to the drawing for your LED. Depending on the part, two legs may already be joined together inside. Some packages have separate LEDs inside, and some legs may have no connection.
 
-## Anode and Cathode
+Only check for continuity between pins the datasheet says are connected. If the package has separate LEDs inside, each needs its own correctly limited current.
 
-To identify *anode* and *cathode*, closely examine the *piranha* **LED**. Use a *magnifying glass* if at hand.
+## Choose The Optics And Footprint
 
-* **Anodes:** On one side you can identify two *holes*. The pins on this side are the *anodes* (**+**).
-* **Cathodes:** One *edge* is *rounded*. When you look at the **LED** from the top and place the *rounded edge* to the *lower right* side, then the *bottom pins* are the *cathodes*
+<img src="images/led_piranha_top_angle_t-b3ffd8cb20-427w.webp" width="50%" height="50%" />
 
-The picture shows both the *rounded edge* and the two *cathode* pins from a different angle. The *rounded edge* is positioned at the *lower right*, so the two pins seen in the picture are the *cathodes*.
+<img src="images/led_piranha_pile_top_t-475b3c67a2-427w.webp" width="50%" height="50%" />
 
-<img src="images/led_piranha_edge_t.png" width="50%" height="50%" />
+If the light needs to be seen from the side, compare the viewing angle and brightness at the same current. Check the hole spacing and which way the part fits before making a board.
 
+Brake lights are one example of a wide-angle application. For use on an actual vehicle, choose an assembly rated for the job.
 
-> [!TIP]
-> Typically, both *anodes* and both *cathodes* are internally connected. You need to connect only *one* *anode* and *cathode*, and use only *one series resistor*.
-> With the *high performance multi-chip piranha* **LED**, all pins must be wired.
+> Tags: Piranha LED, SuperFlux LED, Four-Lead Package, LED Viewing Angle
 
-## Intended Use
-
-*Piranha* **LED** are often used in *automotive* use cases where a *robust* and *very bright* light with a *wide viewing angle* is needed, i.e. in *brake lights*.
-
-<img src="images/led_piranha_top_angle_t.png" width="50%" height="50%" />
-
-Even though not required with the *regular* types, for added robustness you can connect *anode* and *cathode* with two separate wires each.
-
-Here you can see the *built-in lens* on to of the housing that is designed to emit the light in almost all directions (wide viewing angle):
-
-<img src="images/led_piranha_pile_top_t.png" width="50%" height="50%" />
-
-
-> Tags: LED, Light, Anode, Cathode, Piranha, Superflux
-
-[Visit Page on Website](https://done.land/components/light/led/piranhasuperflux?634085031318243445) - created 2024-02-26 - last edited 2024-03-18
+[Visit Page on Website](https://done.land/components/light/led/piranhasuperflux?634085031318243445) - created 2024-02-26 - last edited 2026-12-19

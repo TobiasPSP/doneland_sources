@@ -2,40 +2,28 @@
  
 # SK6812
 
-> WS2812B Clone With Four Instead of Three Channels To Control RGBW
+> Choosing And Wiring the RGB And RGBW SK6812 Variants
 
-The *SK6812* is very similar to the popular *WS2812B* but can control *four* instead of *three* channels.
+If you want your strip to have a separate white light at each pixel, look for an SK6812 strip sold as RGBW. Once you know which version you have, choose the matching setting and color order in your software.
 
-Whenever you want to control **RGBW LED** instead of **RGB LED**, the *SK6812* is the most commonly chosen controller.
+## RGB And RGBW Wiring
 
+Connect the data wire to `DIN` on the first LED. `DOUT` carries the signal to the next one.
 
+Check the voltage the strip needs, and make sure the data signal from your microcontroller is high enough. Use the documentation for your exact RGB or RGBW strip.
 
-It is a *clone* with all the risks and benefits. You get **RGBW** support for the price of a *WS2812B*, and due to a higher voltage range, you may be less subject to the effects of *voltage drop*.
+<details><summary>What does the bundled SK6812 datasheet cover?</summary><br/>
 
+It describes a 24-bit **RGB** part and lists a typical input switching threshold of 3.4 V when powered at 5 V. That typical value gives no guarantee that a 3.3 V data signal will work.
 
-## When To Use
+For RGBW, use the matching part or board documentation to choose the wiring, any level shifter and the software settings.
 
-Here are the most important advantages over the *WS2182B*:
+</details>
 
-* **RGBW Support:** You want to control **RGBW LED** instead of **RGB LED**
-* **3.3V Support:** While the *WS2812B* can be controlled using **3.3V**, this is outside the specs, and when the physical distance between microcontroller and *first* **LED** is longer than a few centimeters, you may have to use a *level shifter*. The *SK6812* has a *wider voltage range* and works reliably with **3.3V**.
-* **Long Strips:** due to the *wider voltage range*, a *voltage drop* seems to have less negative effects. This can be a benefit when using **LED strips** longer than *2.5m* unless you use *voltage injection* anyway.
+Test red, green and blue separately, and test white too if your strip includes it. If colors go wrong farther down the strip, check the selected pixel format and measure the voltage along the lit strip before changing the color order.
 
-## When To Not Use
+* [LEDCOLOR SK6812 RGB datasheet](materials/sk6812_datasheet.pdf)
 
-There have been reports that *protocol timing* may be different from *WS2812B*. Typically, *SK6812* are *compatible* but they are *clones* with slight variations.
-There have also been reports that some *SK6812* use **LED** with smaller *dies* (lower brightness). If in doubt, check the data sheet of the particular *SK6812* you are planning to purchase.
+> Tags: SK6812, RGBW, White Channel, RGBW Pixel Format
 
-If you want to control **RGB LED** (and do not need the additional channel for **RGBW**), then probably the safest approach is to use the proven *WS2182B*. Often there are no significant price differences.
-
-
-## Datasheet
-
-[SK6812 Datasheet](materials/sk6812_datasheet.pdf)
-
-
-
-
-> Tags: SK6812, WS2812B, LED, RGB, Controller, 5V, Clone
-
-[Visit Page on Website](https://done.land/components/light/led/programmable/sk6812?415038031819243633) - created 2024-03-06 - last edited 2024-03-19
+[Visit Page on Website](https://done.land/components/light/led/programmable/sk6812?415038031819243633) - created 2024-03-06 - last edited 2026-12-19

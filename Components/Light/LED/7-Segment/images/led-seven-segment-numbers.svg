@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="306" viewBox="0 0 640 306" role="img" aria-labelledby="title description">
+  <title id="title">What one digit can show</title>
+  <desc id="description">The digits 0 through 9 use different combinations of the same seven bars. The decimal point is lit next to the 9.</desc>
+  <style>
+    text { font-family: system-ui, 'Segoe UI', sans-serif; }
+    .title { fill: #302326; font-size: 28px; font-weight: 700; }
+    .label { fill: #674b50; font-size: 24px; font-weight: 600; }
+    .panel { fill: #291d20; }
+    .panel-label { fill: #fae8e5; font-size: 24px; font-weight: 600; }
+    .lit { color: #ff5146; }
+    .unlit { color: #4c3b42; }
+    .seven { fill: currentColor; }
+    .sixteen { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+  </style>
+  <rect x="1" y="1" width="638" height="304" rx="17" fill="#fcf7f5" stroke="#e6d3d0"/>
+  <text class="title" x="24" y="40">What one digit can show</text>
+  <rect class="panel" x="24" y="61" width="108" height="92" rx="9"/>
+  <g data-digit="0" transform="translate(53 70) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven lit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven lit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven unlit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="145" y="61" width="108" height="92" rx="9"/>
+  <g data-digit="1" transform="translate(174 70) scale(.9)">
+      <path data-segment="a" class="seven unlit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven unlit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven unlit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven unlit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven unlit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="266" y="61" width="108" height="92" rx="9"/>
+  <g data-digit="2" transform="translate(295 70) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven unlit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven lit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven unlit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="387" y="61" width="108" height="92" rx="9"/>
+  <g data-digit="3" transform="translate(416 70) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven unlit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven unlit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="508" y="61" width="108" height="92" rx="9"/>
+  <g data-digit="4" transform="translate(537 70) scale(.9)">
+      <path data-segment="a" class="seven unlit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven unlit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven unlit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven lit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="24" y="165" width="108" height="92" rx="9"/>
+  <g data-digit="5" transform="translate(53 174) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven unlit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven unlit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven lit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="145" y="165" width="108" height="92" rx="9"/>
+  <g data-digit="6" transform="translate(174 174) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven unlit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven lit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven lit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="266" y="165" width="108" height="92" rx="9"/>
+  <g data-digit="7" transform="translate(295 174) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven unlit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven unlit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven unlit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven unlit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="387" y="165" width="108" height="92" rx="9"/>
+  <g data-digit="8" transform="translate(416 174) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven lit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven lit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven unlit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <rect class="panel" x="508" y="165" width="108" height="92" rx="9"/>
+  <g data-digit="9" transform="translate(537 174) scale(.9)">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven lit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven lit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven unlit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven lit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+    <circle class="seven lit" data-segment="decimal" cx="60" cy="78" r="4.7"/>
+  </g>
+  <path d="M591 251v29h-13" fill="none" stroke="#a16f75" stroke-width="2"/>
+  <text class="label" x="566" y="287" text-anchor="end">Decimal point</text>
+</svg>

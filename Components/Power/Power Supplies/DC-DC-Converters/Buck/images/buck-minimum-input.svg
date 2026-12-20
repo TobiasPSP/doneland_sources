@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="226" viewBox="0 0 640 226" role="img" aria-labelledby="title desc">
+  <title id="title">Is the input high enough?</title>
+  <desc id="desc">The lowest input under load must be above the required output plus the headroom the buck converter needs. The shaded band indicates required headroom and is not to scale.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="224" rx="16" fill="#f5f9fa" stroke="#c2d7df"/>
+  <text x="24" y="42" font-size="29" fill="#172d38" text-anchor="start" font-weight="700">Is the input high enough?</text>
+  <rect x="52" y="97" width="537" height="30" rx="3" fill="#e0eeee"/>
+  <rect x="200" y="97" width="140" height="30" rx="3" fill="#ffcb68"/>
+  <path d="M52 112H589M579 103l10 9-10 9" fill="none" stroke="#213b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 84v56M340 84v56M500 84v56" fill="none" stroke="#213b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270" y="75" font-size="24" fill="#172d38" text-anchor="middle" font-weight="600">Headroom</text>
+  <text x="200" y="164" font-size="22" fill="#172d38" text-anchor="middle" font-weight="600">Target output</text>
+  <text x="340" y="199" font-size="22" fill="#172d38" text-anchor="middle" font-weight="600">Minimum input</text>
+  <text x="500" y="164" font-size="22" fill="#172d38" text-anchor="middle" font-weight="600">Your lowest input</text>
+  <text x="500" y="193" font-size="22" fill="#172d38" text-anchor="middle" font-weight="600">under load</text>
+</svg>

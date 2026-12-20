@@ -2,20 +2,22 @@
 
 # Haensch High Performance LEDs 
 
-> Overview of Commercial Hänsch High Performance LED Lights for Emergency Services 
+> Identify and compare the LEDs in second-hand Hänsch warning lights
 
 
-The German company *Hänsch* has developed optical and acoustic vehicle warning systems since 1984. 
+Second-hand Hänsch vehicle warning lights can give you a set of high-power LEDs with their original optics and mounting. This article shows what you may find inside and how to compare used lamps.
 
-<img src="images/dbs4000_complete_color.png" width="100%" height="100%" />
+<img src="images/dbs4000_complete_color-625w.webp" width="100%" height="100%" />
 
-Hänsch started using high-performance LEDs in the early 2000s and is one of the top sellers, so today older Hänsch emergency lights are readily available on *Ebay* for little money. That makes them particularly interesting for DIY projects.
+The German company Hänsch has developed vehicle warning systems since 1984 and began using high-performance LEDs in the early 2000s. Older units sometimes turn up second-hand for DIY projects.
 
 ## Overview
 
-In this article, I cover *older* Hänsch equipment only that today is readily available on the second-hand market. During this time, Hänsch used predominantly four *Cree* LED types: `XR`, `XR-E`, `XP-E`, `XP-E2`. These types illustrate the advances *Cree* made, so these LED types are increasingly brighter and more efficient, or put differently, if you can get `XP-E2`, this is better than `XR`. 
+I’m looking at older Hänsch lights that turn up second-hand. The table shows where you might find Cree’s `XR`, `XR-E`, `XP-E` and `XP-E2` LEDs.
 
-<img src="images/dbs975_extraflash.png" width="30%" height="30%" />
+Use the table as a starting point, then check the markings on your lamp and board. To compare brightness, look at the readings for the same color, output grade, current and temperature.
+
+<img src="images/dbs975_extraflash-256w.webp" width="30%" height="30%" />
 
 
 | Introduced | Cree LED         | Product          | 
@@ -29,117 +31,94 @@ In this article, I cover *older* Hänsch equipment only that today is readily av
 
 ### Why Bother Using Second-Hand Equipment?
 
-You can of course buy brand new Cree LEDs and not bother about used emergency equipment. However, used Hänsch has these advantages:
+A used Hänsch lamp can save you the work of mounting tiny LEDs and finding optics that fit. Check what the original unit includes before buying a replacement part.
 
-<img src="images/dbs2000_main_lamp.png" width="30%" height="30%" />
+<img src="images/dbs2000_main_lamp-256w.webp" width="30%" height="30%" />
 
-* **Binning:**    
-  Hänsch used the highest-quality LED bins, so you get the brightest and most efficient variants.   
-* **Optics:**   
-  Come with diffusor optics. The LED by itself isn't typically useful, you need a way to spread the high intensity light.   
-* **PCB:**    
-  The LEDs are already pre-mounted on a heavy-duty PCB. Manually soldering these LEDs requires reflow soldering and specific PCB designs.    
-* **Heat Sink:**   
-  You get the LEDs mounted in a fixture that is designed for continuous operation and has the capability to sink the enormous heat that these high-performance LEDs can emit.   
+* **Matched parts:** The original LEDs, optics and board were designed to work together. The exact output grade, or bin, may be hard to identify on a used board.
+* **Optics:** The lamp already has a diffuser or lens to spread the light.
+* **Board:** The LEDs are already soldered to the board. A bare replacement may need a board designed for it and reflow soldering.
+* **Cooling:** The original mount gives you a starting point for getting heat out. Before running it continuously, check whether the lamp was designed to be on only in bursts.
 
-
-<img src="images/dbs2000_upgradekit.png" width="50%" height="50%" />
+<img src="images/dbs2000_upgradekit-427w.webp" width="50%" height="50%" />
 
 ## Aging and Lifespan
 
-For a well-designed beacon, aging and wear is usually much smaller than expected. 
+If you’re deciding whether a used beacon is worth keeping, the years on the label tell you only part of its story.
 
-<img src="images/dbs4000_main_lamp.png" width="40%" height="40%" />
+<img src="images/dbs4000_main_lamp-342w.webp" width="40%" height="40%" />
+
+[View full-size image](images/dbs4000_main_lamp.png)
 
 
-### Calendar Age
-In an old emergency beacon, you should worry about optics, PCB, driver electronics, seals and connectors. Calendar age does not affect the Cree die much. Put differently, *shelf life* is almost unlimited.
+### Calendar Age And Operating Time
 
-### Operating Time
+Inspect the optics, seals, connectors, driver and board separately. Calendar age alone cannot tell you the powered hours or the condition of a particular lamp.
 
-Actual *operating time* is what matters, dominated by temperature and drive current. 
+The LED itself can gradually lose output or shift in color. Other parts of the assembly can fail abruptly.
 
-A Hänsch lamp might have been installed on a vehicle for 15 years, but that obviously does not mean the LEDs have 15 years of operating time. So it matters where you got the equipment from. 
+**L70** is the time it takes for an LED to reach 70% of its initial light output under stated conditions. Check which LED, current and temperature Cree’s published LM-80 results refer to.
 
-Roughly, operating hours rise in this order: fire with the least hours, then police, and ambulance with the highest hours. Obviously, this is just a rule of thumb, and there may be ambulances that were not used for actual emergency service that have very low operating time.
+You need the condition and operating history of a used fixture to estimate how much life it has left.
 
-### Effects
-
-High operating time does not increase the risk of sudden failure. Instead, over time the LED brightness decreases. 
-
-`XP-E` LEDs, for example, are designed to run on *700 mA* in emergency lights. Hänsch projects 61.000 hours at this current before the LED brightness is reduced to 70%:
-
-| XP-E current | Projected time to 70% output |
-| -----------: | ---------------------------: |
-|       350 mA |                    ~96,000 h |
-|       400 mA |                    ~90,000 h |
-|       500 mA |                    ~79,000 h |
-|       600 mA |                    ~70,000 h |
-|       700 mA |                    ~61,000 h |
-
-And since the duty cycle in flashing lights is just around 40%, if an emergency vehicle was in service for 10 years with an average of 3 hours of emergency lights each single day, then this would be:
-
-**10 years x 365 days x 3 hours x 0.4 duty cycle = 4.380 LED hours**
-
-That's small compared with the tens of thousands of continuous hours for which these emitters were designed.
+Say a beacon ran for three hours a day for ten years and its LEDs were lit for 40% of each run. That works out to about 4,380 hours with the LEDs on. To estimate wear in a real unit, you’d also need its actual operating history and temperature.
 
 <img src="images/comet_haensch_emergency_torch_t.webp" width="30%" height="30%" />
 
 ### What to Expect
-You don't need to fear that a 2009 `XP-E` taken from an emergency light now produces only 70–80% output just because it's 15+ years old. That would confuse calendar age with powered aging.
+To compare two used lights, run matching LEDs at the same documented current and at a similar temperature. Keep the fixture, diffuser and distance the same.
 
-In fact, a genuine 2009 Cree that spent most of those years switched off could plausibly be closer to its original specification today than a cheap new high-power LED from an unknown manufacturer.
+A comparison like this can show you which lamp is an outlier. You’d need original measurements to estimate how much light it has lost.
 
 #### Blue LEDs
-Blue LEDs have a significant advantage: emergency-blue Cree devices are direct-emission InGaN LEDs. There is no phosphor conversion layer as there is with a white LED, so phosphor/binder changes and the associated color shift won't occur.   
+The blue Cree LEDs discussed here emit blue light directly. They avoid color changes from aging in a phosphor coating, which is an extra source of color shift in some other LED types.
 
 <img src="images/haensch4s_new2_t.webp" width="30%" height="30%" />
 
 #### Amber
-While there are direct Amber LEDs with no phosphor conversion, in emergency equipment you often find *PC Amber* LEDs. These are essentially blue LEDs with a conversion to make them emit amber light.
+Some amber LEDs make amber light directly. Others use a blue LED with a coating that changes its light to amber. These are called **phosphor-converted amber**, or **PC Amber**.
 
-The reason for this is often simplicity: Blue and PC Amber LEDs share the same voltages and can use the same electronics, which is especially convenient in dual-color lights.   
-
+Check the electrical and temperature ratings of the exact part, even if the two kinds of amber LED come on the same board layout.
 
 <img src="images/comet_haensch_emergency_wireless_t.webp" width="30%" height="30%" />
 
 
-So if you deal with **PC Amber** instead of **Amber** LEDs, the emitted color may move away from saturated amber toward a paler/yellower appearance, potentially with a slight greenish or whitish component depending on the phosphor spectrum.
+Some PC Amber LEDs can shift toward a paler shade as they age. The direction of that shift depends on the coating in the LED.
 
-For a well-designed fixture, however, the first practically measurable symptom will still be flux loss before an obvious color change.
+Flux loss and chromaticity shift can occur at different rates. Record both where color matters.
 
 ## Testing LED Quality
-Here are a few approaches that may help you judge the quality of used high-power LEDs. 
 
-The objective is to test *different* used LED **lights** against each other, not so much individual **LEDs** *inside the same* light. The latter would be all of same age and exposed to the same operating times, anyway. 
+For bench testing, find the pinout first and use a low-voltage bench power supply with a current limit. Keep the LED on its original heatsink or mount it on a suitable one.
 
-Put differently, without precise test equipment you can very easily compare **relative** difference, not so much **absolute** values.
+Keep bright emitters out of direct view and do the testing indoors, away from public traffic.
+
+Pick two matching lamps and compare them under the same conditions. Simple tools can help you spot a lamp that behaves differently from the others.
 
 ### Brightness
-★★★★★
+Brightness is a good first check on two matching lamps. Use the same diffuser, distance and angle for both readings. Run a lamp continuously only if it is rated for it.
 
-Cheap digital lux meters can work surprisingly well: run the light continuously (if possible) through a diffusor, and measure the brightness always at the same distance and angle. The absolute value is irrelevant. What matters are **relative** differences between entire lamps **of identical design**.
+A basic lux meter can show which lamp gives less light under those same conditions.
 
-If you are able to use a photodiode like *BPW34* or *TEMT6000*, you can even build a shielded test device small enough to measure individual LEDs against each other while they remain in place inside a lamp. This helps evaluating lamps **of different designs** against each other.
+A small light sensor such as the BPW34 or TEMT6000 can let you compare individual LEDs in place. If you compare lamps of different designs, keep the sensor position and diffuser the same and use the readings to look for outliers.
 
 > [!TIP]
-> Always put something between LED and sensor, i.e. opal acrylic PTFE sheet, frosted plastic or several layers of white paper. Even a crude white enclosure dramatically improves repeatability.
+> Use the same diffuser between the LED and sensor every time, such as opal acrylic, a PTFE sheet or frosted plastic. A simple white enclosure can help you get more consistent readings.
+
+<img src="images/led-used-lamp-comparison.svg" width="100%" height="100%" />
 
 ### Color
-★★★★★ (for PC Amber)    
-★★☆☆☆ (for Blue)
-
-Whether or not an LED has shifted color over time can be tested in a number of ways. It is revealing for PC Amber LEDs while it provides not much extra value for Blue LEDs.
+Comparing hue is particularly useful for PC Amber lamps. It is often less revealing for the direct blue LEDs discussed here.
 
 #### Human Eye
-Place two LEDs side by side behind the same diffuser and drive them at identical current. Your eye is extremely good at detecting:
+Place the two lamps side by side and run matching LEDs at the same documented current. Use the same diffuser and keep the bare emitters out of direct view. Look for:
 
 * amber vs yellow
 * saturated vs washed-out amber
 * orange shift
 * uneven hue
 
-Do not compare them sequentially. Illuminate them simultaneously.
+Turn both lamps on for the comparison so you can see the differences side by side.
 
 #### Smart Phone
 
@@ -152,23 +131,30 @@ You can extract average RGB values, for example:
 | Amber B | 239 | 116 | 14 |      2.06 |
 | Amber C | 224 | 137 | 22 |      1.64 |
 
-Absolute RGB values are meaningless, but relative differences under fixed camera settings can be very useful. In this example, lamp C clearly differs spectrally. 
+Keep the camera settings fixed so you can compare the readings. In this example, lamp C has a noticeably lower red-to-green ratio, which makes it worth a closer look.
+
+<img src="images/led-amber-camera-ratios.svg" width="100%" height="100%" />
 
 #### Color Sensor
-The `AS7341` color sensor chip is particularly interesting because it provides several spectral channels rather than just RGB. It is probably the sweet spot between "affordable" and "actually useful".
+An `AS7341` color sensor reads several narrow bands of light. It can help you see which readings changed when a photo shows that two lamps differ in color.
 
 
 
 ### Thermal Behavior
-★★★☆☆   
+A thermal camera can help you spot a part that warms up faster than the others. Compare matching lamps with the same current, mounting and run time. A warmer spot is a reason to check the LED and how it transfers heat to the board.
 
-If you own a IR thermal camera, run all LEDs at the same current on the same type of heatsink/MCPCB/lamp type for the same duration, and compare temperature. LEDs that get hotter than the rest are suspicious.
+<img src="images/led-thermal-outlier.svg" width="100%" height="100%" />
 
 ### Forward Voltage
-★★☆☆☆
+Compare the voltage across each LED at the same documented current and temperature. Start at a low current for identification, and confirm the emitter and cooling before increasing it.
 
-Test each individual LED with a realistic current (i.e. 700 mA), and record the forward voltage after 1-2 seconds.
+Matching LEDs in one lamp often have similar forward voltages. If a lamp differs from another, check the board revision, LED binning, contacts and temperature before drawing conclusions.
 
-For a batch of identical LEDs, the population will naturally cluster. Outliers are worth investigating, but typically, the recorded forward voltage of all LEDs should be very similar **for one lamp**. The interesting part is comparing the forward voltages between lamps. This can differentiate lamps with high operating time from rarely used lamps.
+Treat unusual readings as clues about what to inspect next.
 
-[Visit Page on Website](https://done.land/components/light/led/highperformance/emergencylights?492176091123265739) - created 2026-09-22 - last edited 2026-09-22
+* [Cree LED: XP-E ratings and thermal derating](https://downloads.cree-led.com/files/ds/x/XLamp-XPE.pdf)
+* [Cree LED: LM-80 component test results](https://downloads.cree-led.com/files/da/x/LM-80_Results.pdf)
+
+> Tags: Hänsch, Cree XP-E, Cree XP-E2, LED Lumen Maintenance, Phosphor-Converted Amber, Used LED Testing
+
+[Visit Page on Website](https://done.land/components/light/led/highperformance/emergencylights?492176091123265739) - created 2026-09-22 - last edited 2026-12-19

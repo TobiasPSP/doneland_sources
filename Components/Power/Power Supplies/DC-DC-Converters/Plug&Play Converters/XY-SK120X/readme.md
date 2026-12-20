@@ -3,33 +3,96 @@
 
 # XY-SK120X
 
-> Powerful and Versatile DC-DC Converter Module with Large Screen and Extensive Configuration Options
+> Set up an XY-SK120X as an adjustable bench output
 
-The *XY-SK120X* is one of the most affordable and feature-packed **integrated DC-DC converter modules** on the market. This module is a *120W 6A buck-boost converter* supporting input voltages from *6.0-36.0V* and output voltages ranging from *0-36.0V*.
+Use an XY-SK120X when you want to set and read the voltage and current from a bench supply’s front panel. The module comes with a screen, buttons and a control knob. Check the limits of your version and the source that will power it.
 
 <img src="images/powersupply_xy_sk120x_display1_t.png" width="60%" height="60%" />
 
-It is priced competitively, often available for under *€10.00* (though typical prices are closer to *€15.00*). At this price, it cannot compete with premium brands (which may cost five times as much), but it offers excellent value for hobbyists and light-duty applications.
+## What to check before connecting a load
+
+- **Slow Current Feedback:** The constant current feedback mechanism can be slow, resulting in temporary current spikes before regulation stabilizes. This may be unsuitable for very sensitive loads.
+
+    <img src="images/powersupply_xy_sk120x_back_t.png" width="60%" height="60%" />
+
+- **Thermal Management:** The integrated heat sink and fan are inadequate for prolonged operation at maximum ratings. For extended high-power use (e.g., battery charging), you will need to either upgrade cooling or reduce the load.
+
+    <img src="images/powersupply_xy_sk120x_backside_t.png" width="60%" height="60%" />
+
+## Setup
+
+Keep the power disconnected while wiring. Check the labels on the back of your module before connecting its input or output.
+
+| Terminal | Description |
+| --- | --- |
+| VIN+ | *6-36V* input |
+| VIN- | *ground* |
+| OUT- | *ground* |
+| OUT+ | *0-36V* output |
+
+<img src="images/powersupply_xy_sk120x_connectors_t.png" width="60%" height="60%" />
+
+For a bench supply, connect a suitable DC source to **VIN+** and **VIN−**. Check the ratings for your module version and choose a source that can supply the needed power after allowing for conversion losses.
+
+> [!TIP]
+> Choose an input voltage that stays within the module’s range and gives you the output you need. Check the efficiency and cooling under that load before relying on a high-power setting.
+
+Check the polarity at **OUT+** and **OUT−**. Set up and measure the output before connecting your project, and use terminals and wires rated for the current you need.
+
+<img src="images/powersupply_xy_sk120x_wiring1_t.png" width="80%" height="80%" />
+
+## Basic Operation
+
+The steps below use **ON/OFF**, **V-SET** and **I-SET** on the version pictured. Check the startup setting on your firmware with your project disconnected.
+
+<details><summary>What do the other button presses do?</summary><br/>
+
+| Button  | Purpose |
+| --- | --- |
+| ON/OFF | *Off (pulsating red):* Short press wakes the unit.<br>*On (solid red):* Short press toggles power output (*on/off*).<br>Long press resets *Ah/Wh metering*.<br>*Off:* Long press sends the unit to sleep mode. |
+| Rotary Encoder | Turn to adjust settings.<br>*Not in a setting:* Short press cycles displayed unit.<br>*In a setting:* Short press confirms input.<br>Long press toggles key lock. |
+| SW | Short press toggles between input and output voltage.<br>Long press enters/exits system menu. |
+| V-SET | *Not in system menu:* Short press enters/exits CV (voltage) settings.<br>*In system menu:* Advances to next setting.<br>Long press enters/exits data group menu. |
+| I-SET | *Not in system menu:* Short press enters/exits CC (current) settings.<br>*In system menu:* Returns to previous setting.<br>Long press enters/exits data group menu. |
+
+</details>
+
+### Waking the Module
+
+On the version shown, a pulsing red light means the module is asleep. Press **ON/OFF** to wake it.
+
+> [!TIP]
+> The system settings allow you to configure whether the unit powers on or remains off after receiving input power.
+
+When activated, the button's light changes to *solid red*, and the screen powers on. The power output remains off until explicitly enabled. The display shows the current settings for *voltage* and *current* (*CV* and *CC*).
+
+<img src="images/xy-sk120x-output-states.svg" width="100%" height="100%" />
+
+### Setting Voltage and Current
+
+With the output off, press **V-SET** to set the voltage or **I-SET** to set the current limit. Turn the knob to change the value and press the knob to move between digits. Press the same setting button again to confirm.
+
+Check the output with a meter before connecting your project, and verify the current setting with a rated test load if the limit matters to the device.
+
+### Turning Output Power On or Off
+
+Press **ON/OFF** to enable the output using the displayed settings. The button turns green. Press **ON/OFF** again to disable the output, and the button turns steady red.
+
+On the version shown, hold **ON/OFF** for more than five seconds to put the module to sleep. The screen goes dark and the button pulses red.
 
 ## Overview
 
-The *XY-SK120X* has been iteratively improved over time and is now in its **third generation**, reflecting ongoing product support and firmware maturity. 
-
-Notable features include:
-- Backlit silicone buttons
-- A rotary encoder
-- A bright *1.8"* color display, which uses a monochrome LCD with three colored zones layered with transparent foils
+Check the exact model and firmware before buying. The XY-SK120X shown here comes with backlit buttons, a rotary control and a 1.8-inch display.
 
 ### Key Features
 
-- **Powerful:** Despite its small size, the module includes a fan and supports up to *120W*/*6A* output.
-- **Connectivity:** Offers external control and data export via a *Modbus-compliant* serial interface. Optional extensions for WiFi and infrared remote control are available.
-- **External Temperature Monitoring:** Includes a connector for a *10K NTC 3905B* temperature probe to monitor external loads, such as batteries during charging.
-- **Specialized Features:** Supports advanced use cases, such as battery charging/discharging with *anti-backflow protection* and solar applications, including *MPPT*.
+The pictured module is sold as 120 W and 6 A. Check its continuous ratings for your setup.
+
+Some versions support serial control and offer optional Wi-Fi or infrared accessories. Consult the manual for your version before relying on an external sensor, serial commands or solar features.
 
 ### Accuracy
 
-The module displays voltage and current with high precision, offering a voltage resolution of *0.01V*. 
+The display shows hundredths of a volt. Use a meter when you need to verify its reading.
 
 <img src="images/powersupply_xy_sk120x_accuracy_t.png" width="60%" height="60%" />
 
@@ -42,7 +105,7 @@ Both voltage and current can be calibrated through the system menu for improved 
 
 The *XY-SK120X* modules currently on the market use a third-generation motherboard with **gold plating** for improved reliability and performance. Build quality is generally good.
 
-There is also a variant called *XY-SK120* (without the **X**), which is slightly cheaper but uses an older board design. 
+The similarly named *XY-SK120* uses an older board design.
 
 <img src="images/powersupply_xy_sk120_front_t.png" width="60%" height="60%" />
 
@@ -54,6 +117,8 @@ The *XY-SK120* lacks backlit buttons and uses basic foil buttons instead.
 > Avoid the older *XY-SK120* model. Ensure you order the *XY-SK120X* variant for the updated features and better design.
 
 ### Dimensions
+
+<details><summary>What size opening and space does the module need?</summary><br/>
 
 Dimensions for the *XY-SK120X* module are as follows:
 
@@ -68,100 +133,19 @@ Dimensions for the *XY-SK120X* module are as follows:
 | Buzzer                      | Yes, configurable           |
 | Fan                         | Yes, activates at *1A* load |
 
-### Limitations
-
-- **Slow Current Feedback:** The constant current feedback mechanism can be slow, resulting in temporary current spikes before regulation stabilizes. This may be unsuitable for very sensitive loads.
-  
-    <img src="images/powersupply_xy_sk120x_back_t.png" width="60%" height="60%" />
-
-- **Thermal Management:** The integrated heat sink and fan are inadequate for prolonged operation at maximum ratings. For extended high-power use (e.g., battery charging), you will need to either upgrade cooling or reduce the load.
-
-    <img src="images/powersupply_xy_sk120x_backside_t.png" width="60%" height="60%" />
-
-### Conclusion
-
-The *XY-SK120X* is an impressive module given its price and capabilities. Its compact design, backlit silicone buttons, and extensive configuration options make it ideal for hobbyists seeking an affordable solution.
-
-Primary use cases include converting generic power supplies into small lab bench power supplies. While it is rated for *120W*, this should be considered a peak rating; continuous operation at maximum output requires better cooling.
-
-The firmware is feature-rich, enabling configuration of nearly every aspect, though the menu system may feel unintuitive for first-time users.
-
-For light-duty applications or hobbyist projects, the *XY-SK120X* delivers exceptional value, provided its limitations are understood and respected.
-
-## Setup
-
-The unit includes four screw terminals on the back:
-
-| Terminal | Description |
-| --- | --- |
-| VIN+ | *6-36V* input |
-| VIN- | *ground* |
-| OUT- | *ground* |
-| OUT+ | *0-36V* output |
-
-<img src="images/powersupply_xy_sk120x_connectors_t.png" width="60%" height="60%" />
-
-To use the unit as a lab bench power supply, connect *VIN+* and *VIN-* to a power source such as an old *power brick* or other type of *AC adapter*. The power source should be capable of supplying at least *140W* to fully utilize the module's capabilities.
-
-> [!TIP]
-> Use an input power supply voltage close to your most commonly used output voltage. DC-DC converters operate most efficiently when the input and output voltages are similar.
-
-Connect *OUT+* and *OUT-* to the appropriate terminals (e.g., *banana plugs* or *XT60* connectors), or connect your load directly.
-
-<img src="images/powersupply_xy_sk120x_wiring1_t.png" width="80%" height="80%" />
-
-## Basic Operation
-
-Once input power is connected, the *ON/OFF* button pulsates red, indicating the unit is off. 
-
-The unit is controlled using four buttons. While operation is straightforward, it may not be intuitive at first. Here are the button functions:
-
-| Button  | Purpose |
-| --- | --- |
-| ON/OFF | *Off (pulsating red):* Short press wakes the unit.<br>*On (solid red):* Short press toggles power output (*on/off*).<br>Long press resets *Ah/Wh metering*.<br>*Off:* Long press sends the unit to sleep mode. |
-| Rotary Encoder | Turn to adjust settings.<br>*Not in a setting:* Short press cycles displayed unit.<br>*In a setting:* Short press confirms input.<br>Long press toggles key lock. |
-| SW | Short press toggles between input and output voltage.<br>Long press enters/exits system menu. |
-| V-SET | *Not in system menu:* Short press enters/exits CV (voltage) settings.<br>*In system menu:* Advances to next setting.<br>Long press enters/exits data group menu. |
-| I-SET | *Not in system menu:* Short press enters/exits CC (current) settings.<br>*In system menu:* Returns to previous setting.<br>Long press enters/exits data group menu. |
-
-### Waking the Module
-
-By default, the unit starts in an *off* state (pulsating red light). Press the *ON/OFF* button to activate it.
-
-> [!TIP]
-> The system settings allow you to configure whether the unit powers on or remains off after receiving input power.
-
-When activated, the button's light changes to *solid red*, and the screen powers on. The power output remains off until explicitly enabled. The display shows the current settings for *voltage* and *current* (*CV* and *CC*).
-
-### Setting Voltage and Current
-
-- **Output Voltage:**  
-  1. Press *V-SET* to enter voltage adjustment mode.  
-  2. Use the rotary encoder to change the voltage.  
-  3. Press the rotary encoder to shift between digits for finer or coarser adjustments.  
-  4. Press *V-SET* again to confirm the voltage.
-
-- **Maximum Current:**  
-  1. Press *I-SET* to enter current adjustment mode.  
-  2. Use the rotary encoder to adjust the current limit.  
-  3. Press the rotary encoder to shift between digits for finer or coarser adjustments.  
-  4. Press *I-SET* again to confirm the current limit.
-
-### Turning Output Power On or Off
-
-- **Enable/Disable Power Output:**  
-  Press the *ON/OFF* button to supply power to the output using the displayed settings. The button turns green when active. Pressing it again disables the output, and the button light reverts to solid red.
-
-- **Turning the Unit Off:**  
-  Long-press the *ON/OFF* button for *>5s* to put the unit into sleep mode. The screen turns off, and the button light resumes pulsating red.
+</details>
 
 ### Data Groups
+
+<details><summary>How do I recall a saved setting?</summary><br/>
 
 The module supports ten *data groups*, which allow you to store and quickly access different settings.
 
 1. Long-press *V-SET* to enter the data group menu. The current group displays as *Cd0* through *Cd9*.  
 2. Use the rotary encoder to select a data group. The settings for *voltage* and *current* appear on the screen.  
 3. Press the rotary encoder to activate the selected group.
+
+</details>
 
 ### Advanced Functions
 
@@ -172,6 +156,8 @@ The module supports *Constant Voltage (CV)*, *Constant Current (CC)*, and *Const
 > [!WARNING]
 > *Constant Power* mode adjusts the output voltage automatically to maintain the specified power. This may result in unexpected voltage levels that could damage connected devices.
 
+<details><summary>How do I enable constant-power mode on the pictured firmware?</summary><br/>
+
 To enable *Constant Power* mode:
 
 1. Long-press *SW* to enter the system menu.  
@@ -181,7 +167,11 @@ To enable *Constant Power* mode:
 
 When *CP* is active, a *CW* icon appears on the display. Adjust *constant power* settings by pressing *I-SET*.
 
+</details>
+
 ### System Menu Settings
+
+<details><summary>Where are the other firmware settings?</summary><br/>
 
 | Setting | Description |
 | --- | --- |
@@ -203,9 +193,13 @@ When *CP* is active, a *CW* icon appears on the display. Adjust *constant power*
 | RET | Restore factory settings. |
 | UER | Display firmware version. |
 
+</details>
+
 ## Protections
 
 The module supports the following protections, with user-configurable thresholds:
+
+<details><summary>Which adjustable protection settings does the module list?</summary><br/>
 
 | Protection | Supported |
 | --- | --- |
@@ -219,9 +213,11 @@ The module supports the following protections, with user-configurable thresholds
 | **Over-Energy Protection (OPH)** | Yes |
 | **Output Reverse Connection Protection** | No |
 
+</details>
+
 ### Missing Output Reverse Connection Protection
 
-*Output reverse connection protection* is absent. While this is usually unnecessary for loads that *consume* power, it is critical in scenarios such as using the module as a solar controller. **Ensure correct polarity** when connecting a battery to the output to prevent damage.
+The module lacks protection against a battery connected in reverse. Check polarity. For charging, use a [charger matched to the battery chemistry](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/).
 
 ### Latency
 
@@ -229,4 +225,4 @@ Certain protections have a significant latency, potentially causing temporary ov
 
 > Tags: Switching, Power Supply, Voltage, Current, Integrated, Module, Charging, Lab Bench
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/plug&playconverters/xy-sk120x?104296011717254359) - created 2025-01-16 - last edited 2025-01-16
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/plug&playconverters/xy-sk120x?104296011717254359) - created 2025-01-16 - last edited 2026-12-19

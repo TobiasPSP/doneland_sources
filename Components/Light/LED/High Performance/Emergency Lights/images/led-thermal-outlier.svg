@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="218" viewBox="0 0 640 218" role="img" aria-labelledby="title desc">
+  <title id="title">Look for a warmer spot</title>
+  <desc id="desc">Conceptual comparison of matching lamp boards. A warmer spot on the second board is a clue worth checking. Colors illustrate relative warmth and are not measurements.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="216" rx="15" fill="#f4f8f8" stroke="#c5d8dc"/>
+  <text x="24" y="40" font-size="29" fill="#172b35" text-anchor="start" font-weight="700">Look for a warmer spot</text>
+  <rect x="40" y="65" width="265" height="98" rx="8" fill="#20333e"/>
+  <rect x="335" y="65" width="265" height="98" rx="8" fill="#20333e"/>
+  <circle cx="87" cy="115" r="22" fill="#eab95f"/>
+  <circle cx="173" cy="115" r="22" fill="#eab95f"/>
+  <circle cx="257" cy="115" r="22" fill="#eab95f"/>
+  <circle cx="382" cy="115" r="22" fill="#eab95f"/>
+  <circle cx="552" cy="115" r="22" fill="#eab95f"/>
+  <circle cx="468" cy="115" r="32" fill="#773336"/>
+  <circle cx="468" cy="115" r="22" fill="#ff5146"/>
+  <text x="173" y="192" font-size="24" fill="#172b35" text-anchor="middle" font-weight="600">Lamp A</text>
+  <text x="468" y="192" font-size="24" fill="#172b35" text-anchor="middle" font-weight="600">Lamp B</text>
+</svg>

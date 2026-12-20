@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="239" viewBox="0 0 640 239" role="img" aria-labelledby="title desc">
+  <title id="title">Check both ends of a lit strip</title>
+  <desc id="desc">Measure voltage across power and ground at the first pixel and repeat at the last pixel. Keep the strip lit under the same conditions for both measurements.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="237" rx="15" fill="#f4f8f8" stroke="#c5d8dc"/>
+  <text x="24" y="40" font-size="29" fill="#172b35" text-anchor="start" font-weight="700">Check both ends of a lit strip</text>
+  <rect x="30" y="104" width="580" height="72" rx="8" fill="#20333e"/>
+  <path d="M48 120H592" fill="none" stroke="#fa8c82" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 160H592" fill="none" stroke="#deecfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="140" r="10" fill="#ffe29a"/>
+  <circle cx="190" cy="140" r="10" fill="#ffe29a"/>
+  <circle cx="276" cy="140" r="10" fill="#ffe29a"/>
+  <circle cx="362" cy="140" r="10" fill="#ffe29a"/>
+  <circle cx="448" cy="140" r="10" fill="#ffe29a"/>
+  <circle cx="534" cy="140" r="10" fill="#ffe29a"/>
+  <circle cx="51" cy="120" r="5" fill="#ffffff"/>
+  <circle cx="51" cy="160" r="5" fill="#ffffff"/>
+  <circle cx="590" cy="120" r="5" fill="#ffffff"/>
+  <circle cx="590" cy="160" r="5" fill="#ffffff"/>
+  <path d="M58 120H69V160H58" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M584 120H573V160H584" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M69 163v33h32" fill="none" stroke="#17666c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M573 163v33h-32" fill="none" stroke="#17666c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="204" font-size="24" fill="#172b35" text-anchor="start" font-weight="600">First pixel</text>
+  <text x="529" y="204" font-size="24" fill="#172b35" text-anchor="end" font-weight="600">Last pixel</text>
+  <text x="320" y="78" font-size="24" fill="#172b35" text-anchor="middle" font-weight="600">Measure across power and ground</text>
+</svg>

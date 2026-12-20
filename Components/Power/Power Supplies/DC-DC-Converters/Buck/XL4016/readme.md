@@ -2,46 +2,31 @@
 
 # XL4016 Buck Converter
 
-> Input 5-40V, Output 1.2-36V, Current 8A, CV, CC
+> Check the board’s voltage controls and continuous current before use
 
-
-The **XL4016** from *XLSEMI* is a popular step-down converter capable of outputting significant currents of up to *8A*. 
-
-The chip is sold separately and also embedded in a complete breakout, board ready-to-go, for EUR 6-10:
+A board built around the XL4016 can give your project a steady lower voltage. Check which adjustments are already fitted before choosing a board.
 
 <img src="images/XL4016_cv_w.png" width="70%" height="70%" />
 
-> [!IMPORTANT]  
-> Boards can *differ considerably*: not all boards support all **XL4016** features.
-> 
-> Some boards come with just *one* potentiometer to setup a *constant voltage* only (i.e. in above image). This is sufficient if you i.e. plan to use the converter to supply a constant voltage to a microprocessor from a 8-36V input range.
-> 
-> At practically same cost, different boards provide *two* potentiometers, so in addition to a *constant voltage*, you can also set a maximum *constant current*. This can be an important requirement, i.e. when you plan to use it for battery charging or to drive LEDs.
->
-> If you plan to stock your electronic lab, I recommend you choose boards with *two* potentiometers for maximum flexibility.
+> [!IMPORTANT]
+> Some boards come with a voltage adjustment only. If the listing offers adjustable output current, verify the controls and regulation with a rated test load.
 
-| Property | Value |
+## Check the chip and board ratings
+
+| Chip specification | Value |
 | --- | --- |
-| Input Voltage | 5-40V |
-| Output Voltage | 1.2-36V |
-| Max Output Current | 8A |
-| Efficiency | up to 96% |
-| Switching Frequency | 180kHz |
+| Input operating range | 8–36 V |
+| Adjustable output range | 1.25–32 V, with enough input headroom |
+| Switching frequency | 180 kHz |
 
-> [!TIP]
-> The maximum output current of **8A** requires to add a heat sink to the chip. While the **XL4016** is dependable and rugged, avoid exploting its maximum specs. Boards using **XL4016** run well for long-time output currents of **5A**.
->
-> Stable output current also depends on the voltage difference between input and output. The lower the difference, the less work needs to be done, and the more stable output current and less heat is produced.
+The current XLSEMI revision lists a recommended input range of 8–36 V. Earlier parts and finished modules may have different limits, so match the documentation to the chip marking and the board you bought.
 
-| Feature | Supported |
-| --- | --- |
-| Constant Current | yes |
-| Output Shortcut Protection | yes |
-| Over Voltage Protection | yes |
-| Thermal Protection | yes |
+Set and measure the output before connecting your project. If the board supports adjustable output current, use the [current-setting procedure with a rated test load](https://done.land/components/power/powersupplies/dc-dc-converters/#setting-the-current-limit). For battery charging, choose a [charger matched to the battery](https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/).
+
+* [XLSEMI current XL4016 datasheet](https://www.xlsemi.com/datasheet/XL4016-EN.pdf)
 
 [Data Sheet](materials/XL4016_datasheet.pdf)
 
 > Tags: Buck, CC, CV, 8A, 40V
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/xl4016?368014020426240854) - created 2024-02-27 - last edited 2024-02-27
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck/xl4016?368014020426240854) - created 2024-02-27 - last edited 2026-12-19

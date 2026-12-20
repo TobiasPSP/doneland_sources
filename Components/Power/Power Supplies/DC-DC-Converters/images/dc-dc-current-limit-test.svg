@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206" role="img" aria-labelledby="title desc">
+  <title id="title">Check the current limit on the bench</title>
+  <desc id="desc">A current-limited source powers the converter. A rated test load at the output lets you measure where the converter limits current before connecting your project.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="204" rx="16" fill="#f5f9fa" stroke="#c2d7df"/>
+  <text x="24" y="42" font-size="29" fill="#172d38" text-anchor="start" font-weight="700">Check the current limit on the bench</text>
+  <rect x="24" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="120" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Source</text>
+  <text x="120" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">Use a current</text>
+  <text x="120" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">limit here too</text>
+  <rect x="224" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="320" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Converter</text>
+  <text x="320" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">Measure voltage</text>
+  <text x="320" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">at the output</text>
+  <rect x="424" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="520" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Test load</text>
+  <text x="520" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">Measure the</text>
+  <text x="520" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">output current</text>
+</svg>

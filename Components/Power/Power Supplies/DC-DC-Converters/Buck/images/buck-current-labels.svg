@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206" role="img" aria-labelledby="title desc">
+  <title id="title">Which current does the rating mean?</title>
+  <desc id="desc">Input current is what the source supplies. Continuous output current is what the board can supply to the project. The switch limit describes the internal chip current, which is a separate rating.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="204" rx="16" fill="#f5f9fa" stroke="#c2d7df"/>
+  <text x="24" y="42" font-size="29" fill="#172d38" text-anchor="start" font-weight="700">Which current does the rating mean?</text>
+  <rect x="24" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="120" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Input current</text>
+  <text x="120" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">What the power</text>
+  <text x="120" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">source supplies</text>
+  <rect x="224" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="320" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Output current</text>
+  <text x="320" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">What your project</text>
+  <text x="320" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">can draw steadily</text>
+  <rect x="424" y="64" width="192" height="119" rx="8" fill="#213b49"/>
+  <text x="520" y="98" font-size="25" fill="#ffffff" text-anchor="middle" font-weight="600">Switch limit</text>
+  <text x="520" y="135" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">A limit inside</text>
+  <text x="520" y="160" font-size="22" fill="#d5eff3" text-anchor="middle" font-weight="600">the chip</text>
+</svg>

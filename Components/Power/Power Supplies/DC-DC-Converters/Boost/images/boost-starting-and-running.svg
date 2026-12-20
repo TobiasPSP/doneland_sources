@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 640 235" role="img" aria-labelledby="title desc">
+  <title id="title">Check starting and running separately</title>
+  <desc id="desc">Some boost converters keep running below the voltage they require to start. Compare the battery voltage under load with both limits. The positions are illustrative.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="233" rx="16" fill="#f5f9fa" stroke="#c2d7df"/>
+  <text x="24" y="42" font-size="29" fill="#172d38" text-anchor="start" font-weight="700">Check starting and running separately</text>
+  <text x="25" y="82" font-size="22" fill="#172d38" text-anchor="start" font-weight="600">Input voltage</text>
+  <path d="M33 115H607M598 107l9 8-9 8" fill="none" stroke="#17666c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="149" y="98" width="225" height="15" rx="2" fill="#ffcb68"/>
+  <rect x="374" y="98" width="224" height="15" rx="2" fill="#17666c"/>
+  <path d="M149 91v49M374 91v49" fill="none" stroke="#213b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="149" y="167" font-size="24" fill="#172d38" text-anchor="middle" font-weight="600">Keeps running</text>
+  <text x="374" y="167" font-size="24" fill="#172d38" text-anchor="middle" font-weight="600">Can start</text>
+  <text x="320" y="211" font-size="23" fill="#172d38" text-anchor="middle" font-weight="600">Example limits — check your own board</text>
+</svg>

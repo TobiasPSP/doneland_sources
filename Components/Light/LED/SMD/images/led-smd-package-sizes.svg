@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="261" viewBox="0 0 640 261" role="img" aria-labelledby="title desc">
+  <title id="title">How large is the package?</title>
+  <desc id="desc">Three square outlines drawn to the same scale show the relative sizes of the 5050, 3535 and 2020 examples. The drawing does not specify a solder-pad layout.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="259" rx="15" fill="#f4f8f8" stroke="#c5d8dc"/>
+  <text x="24" y="40" font-size="29" fill="#172b35" text-anchor="start" font-weight="700">How large is the package?</text>
+  <rect x="72.0" y="67" width="110" height="110" rx="5" fill="#20333e"/>
+  <circle cx="127" cy="122.0" r="27.5" fill="#ffd86a"/>
+  <text x="127" y="213" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">5050</text>
+  <text x="127" y="241" font-size="23" fill="#45606c" text-anchor="middle" font-weight="600">5.0 mm</text>
+  <rect x="281.5" y="100" width="77" height="77" rx="5" fill="#20333e"/>
+  <circle cx="320" cy="138.5" r="19.25" fill="#ffd86a"/>
+  <text x="320" y="213" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">3535</text>
+  <text x="320" y="241" font-size="23" fill="#45606c" text-anchor="middle" font-weight="600">3.5 mm</text>
+  <rect x="491.0" y="133" width="44" height="44" rx="5" fill="#20333e"/>
+  <circle cx="513" cy="155.0" r="11.0" fill="#ffd86a"/>
+  <text x="513" y="213" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">2020</text>
+  <text x="513" y="241" font-size="23" fill="#45606c" text-anchor="middle" font-weight="600">2.0 mm</text>
+</svg>

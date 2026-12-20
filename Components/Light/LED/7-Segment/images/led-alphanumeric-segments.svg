@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="286" viewBox="0 0 640 286" role="img" aria-labelledby="title description">
+  <title id="title">Making letters with segments</title>
+  <desc id="description">A letter E fits both a seven-segment and a sixteen-segment display. Four diagonals on the sixteen-segment display form a letter X.</desc>
+  <style>
+    text { font-family: system-ui, 'Segoe UI', sans-serif; }
+    .title { fill: #302326; font-size: 28px; font-weight: 700; }
+    .label { fill: #674b50; font-size: 24px; font-weight: 600; }
+    .panel { fill: #291d20; }
+    .panel-label { fill: #fae8e5; font-size: 24px; font-weight: 600; }
+    .lit { color: #ff5146; }
+    .unlit { color: #4c3b42; }
+    .seven { fill: currentColor; }
+    .sixteen { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+  </style>
+  <rect x="1" y="1" width="638" height="284" rx="17" fill="#fcf7f5" stroke="#e6d3d0"/>
+  <text class="title" x="24" y="40">Making letters with segments</text>
+  <rect class="panel" x="24" y="60" width="194" height="176" rx="9"/>
+  <rect class="panel" x="230" y="60" width="386" height="176" rx="9"/>
+  <text class="panel-label" x="121" y="94" text-anchor="middle">7 segments</text>
+  <text class="panel-label" x="423" y="94" text-anchor="middle">16 segments</text>
+  <g transform="translate(94 109) scale(1.12)" data-letter="7-E">
+      <path data-segment="a" class="seven lit" d="M10 2h28l4 4-4 4H10L6 6Z"/>
+      <path data-segment="b" class="seven unlit" d="M43 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="c" class="seven unlit" d="M43 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="d" class="seven lit" d="M10 74h28l4 4-4 4H10l-4-4Z"/>
+      <path data-segment="e" class="seven lit" d="M5 44l4 4v23l-4 4-4-4V48Z"/>
+      <path data-segment="f" class="seven lit" d="M5 9l4 4v23l-4 4-4-4V13Z"/>
+      <path data-segment="g" class="seven lit" d="M10 38h28l4 4-4 4H10l-4-4Z"/>
+  </g>
+  <g transform="translate(305 109) scale(1.12)" data-letter="16-E">
+      <path data-segment="top-left" class="sixteen lit" d="M6 4H21"/>
+      <path data-segment="top-right" class="sixteen lit" d="M27 4H42"/>
+      <path data-segment="upper-left" class="sixteen lit" d="M3 9V37"/>
+      <path data-segment="upper-right" class="sixteen unlit" d="M45 9V37"/>
+      <path data-segment="lower-left" class="sixteen lit" d="M3 47V75"/>
+      <path data-segment="lower-right" class="sixteen unlit" d="M45 47V75"/>
+      <path data-segment="bottom-left" class="sixteen lit" d="M6 80H21"/>
+      <path data-segment="bottom-right" class="sixteen lit" d="M27 80H42"/>
+      <path data-segment="middle-left" class="sixteen lit" d="M7 42H19"/>
+      <path data-segment="middle-right" class="sixteen lit" d="M29 42H41"/>
+      <path data-segment="center-top" class="sixteen unlit" d="M24 9V33"/>
+      <path data-segment="center-bottom" class="sixteen unlit" d="M24 51V75"/>
+      <path data-segment="diagonal-ul" class="sixteen unlit" d="M8 11L20 36"/>
+      <path data-segment="diagonal-ur" class="sixteen unlit" d="M40 11L28 36"/>
+      <path data-segment="diagonal-ll" class="sixteen unlit" d="M8 73L20 48"/>
+      <path data-segment="diagonal-lr" class="sixteen unlit" d="M40 73L28 48"/>
+  </g>
+  <g transform="translate(484 109) scale(1.12)" data-letter="16-X">
+      <path data-segment="top-left" class="sixteen unlit" d="M6 4H21"/>
+      <path data-segment="top-right" class="sixteen unlit" d="M27 4H42"/>
+      <path data-segment="upper-left" class="sixteen unlit" d="M3 9V37"/>
+      <path data-segment="upper-right" class="sixteen unlit" d="M45 9V37"/>
+      <path data-segment="lower-left" class="sixteen unlit" d="M3 47V75"/>
+      <path data-segment="lower-right" class="sixteen unlit" d="M45 47V75"/>
+      <path data-segment="bottom-left" class="sixteen unlit" d="M6 80H21"/>
+      <path data-segment="bottom-right" class="sixteen unlit" d="M27 80H42"/>
+      <path data-segment="middle-left" class="sixteen unlit" d="M7 42H19"/>
+      <path data-segment="middle-right" class="sixteen unlit" d="M29 42H41"/>
+      <path data-segment="center-top" class="sixteen unlit" d="M24 9V33"/>
+      <path data-segment="center-bottom" class="sixteen unlit" d="M24 51V75"/>
+      <path data-segment="diagonal-ul" class="sixteen lit" d="M8 11L20 36"/>
+      <path data-segment="diagonal-ur" class="sixteen lit" d="M40 11L28 36"/>
+      <path data-segment="diagonal-ll" class="sixteen lit" d="M8 73L20 48"/>
+      <path data-segment="diagonal-lr" class="sixteen lit" d="M40 73L28 48"/>
+  </g>
+  <text class="label" x="121" y="267" text-anchor="middle">E fits the bars</text>
+  <text class="label" x="423" y="267" text-anchor="middle">Diagonal bars make X</text>
+</svg>

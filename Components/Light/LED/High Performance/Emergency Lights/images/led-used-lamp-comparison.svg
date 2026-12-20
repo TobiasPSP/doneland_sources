@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="222" viewBox="0 0 640 222" role="img" aria-labelledby="title desc">
+  <title id="title">Compare matching lamps</title>
+  <desc id="desc">Two shielded bench measurements use the same test current, diffuser, viewing angle and distance from lamp to meter.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="220" rx="15" fill="#f4f8f8" stroke="#c5d8dc"/>
+  <text x="24" y="40" font-size="29" fill="#172b35" text-anchor="start" font-weight="700">Compare matching lamps</text>
+  <text x="320" y="81" font-size="24" fill="#172b35" text-anchor="middle" font-weight="600">Same current, diffuser, angle and distance</text>
+  <rect x="73" y="113" width="69" height="48" rx="8" fill="#20333e"/>
+  <rect x="145" y="110" width="11" height="54" rx="8" fill="#17666c"/>
+  <path d="M156 117L237 127V148L156 157Z" fill="#ffd96a"/>
+  <rect x="237" y="125" width="22" height="24" rx="3" fill="#20333e"/>
+  <text x="113" y="197" font-size="24" fill="#172b35" text-anchor="middle" font-weight="600">Lamp A</text>
+  <text x="247" y="197" font-size="22" fill="#172b35" text-anchor="middle" font-weight="600">Meter</text>
+  <rect x="378" y="113" width="69" height="48" rx="8" fill="#20333e"/>
+  <rect x="450" y="110" width="11" height="54" rx="8" fill="#17666c"/>
+  <path d="M461 117L542 127V148L461 157Z" fill="#ffd96a"/>
+  <rect x="542" y="125" width="22" height="24" rx="3" fill="#20333e"/>
+  <text x="418" y="197" font-size="24" fill="#172b35" text-anchor="middle" font-weight="600">Lamp B</text>
+  <text x="552" y="197" font-size="22" fill="#172b35" text-anchor="middle" font-weight="600">Meter</text>
+</svg>

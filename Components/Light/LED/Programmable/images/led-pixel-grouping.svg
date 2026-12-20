@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="311" viewBox="0 0 640 311" role="img" aria-labelledby="title desc">
+  <title id="title">Count the pixels</title>
+  <desc id="desc">Two strips have six LEDs each. In the first strip each LED is a pixel. In the second, three LEDs share each pixel, so the strip has two pixels.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="309" rx="15" fill="#f4f8f8" stroke="#c5d8dc"/>
+  <text x="24" y="40" font-size="29" fill="#172b35" text-anchor="start" font-weight="700">Count the pixels</text>
+  <text x="24" y="83" font-size="25" fill="#172b35" text-anchor="start" font-weight="600">One LED per pixel</text>
+  <text x="24" y="184" font-size="25" fill="#172b35" text-anchor="start" font-weight="600">Three LEDs per pixel</text>
+  <rect x="25" y="101" width="88" height="52" rx="8" fill="#20333e"/>
+  <circle cx="69" cy="127" r="13" fill="#ff5146"/>
+  <rect x="123" y="101" width="88" height="52" rx="8" fill="#20333e"/>
+  <circle cx="167" cy="127" r="13" fill="#ffd953"/>
+  <rect x="221" y="101" width="88" height="52" rx="8" fill="#20333e"/>
+  <circle cx="265" cy="127" r="13" fill="#64ccff"/>
+  <rect x="319" y="101" width="88" height="52" rx="8" fill="#20333e"/>
+  <circle cx="363" cy="127" r="13" fill="#74e595"/>
+  <rect x="417" y="101" width="88" height="52" rx="8" fill="#20333e"/>
+  <circle cx="461" cy="127" r="13" fill="#f4a8f3"/>
+  <rect x="515" y="101" width="88" height="52" rx="8" fill="#20333e"/>
+  <circle cx="559" cy="127" r="13" fill="#f5f6ef"/>
+  <rect x="25" y="202" width="284" height="52" rx="8" fill="#20333e"/>
+  <circle cx="69" cy="228" r="13" fill="#ff5146"/>
+  <circle cx="167" cy="228" r="13" fill="#ff5146"/>
+  <circle cx="265" cy="228" r="13" fill="#ff5146"/>
+  <rect x="319" y="202" width="284" height="52" rx="8" fill="#20333e"/>
+  <circle cx="363" cy="228" r="13" fill="#64ccff"/>
+  <circle cx="461" cy="228" r="13" fill="#64ccff"/>
+  <circle cx="559" cy="228" r="13" fill="#64ccff"/>
+  <text x="24" y="290" font-size="25" fill="#45606c" text-anchor="start" font-weight="600">Top strip: 6 pixels</text>
+  <text x="616" y="290" font-size="25" fill="#45606c" text-anchor="end" font-weight="600">Bottom strip: 2 pixels</text>
+</svg>

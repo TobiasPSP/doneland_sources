@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270" role="img" aria-labelledby="title desc">
+  <title id="title">Mixing colored light</title>
+  <desc id="desc">Red alone looks red. Red and green can look yellow. Adjusting red, green and blue together can give a near-white light.</desc>
+  <style>text { font-family: system-ui, 'Segoe UI', sans-serif; }</style>
+  <rect x="1" y="1" width="638" height="268" rx="15" fill="#f4f8f8" stroke="#c5d8dc"/>
+  <text x="24" y="40" font-size="29" fill="#172b35" text-anchor="start" font-weight="700">Mixing colored light</text>
+  <rect x="24" y="59" width="192" height="154" rx="8" fill="#20333e"/>
+  <text x="120" y="89" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="600">Red on</text>
+  <circle cx="81" cy="117" r="10" fill="#ff5146"/>
+  <circle cx="120" cy="117" r="10" fill="#536066"/>
+  <circle cx="159" cy="117" r="10" fill="#536066"/>
+  <circle cx="120" cy="167" r="24" fill="#ff5146"/>
+  <text x="120" y="248" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">Red</text>
+  <rect x="224" y="59" width="192" height="154" rx="8" fill="#20333e"/>
+  <text x="320" y="89" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="600">Red + green</text>
+  <circle cx="281" cy="117" r="10" fill="#ff5146"/>
+  <circle cx="320" cy="117" r="10" fill="#68de88"/>
+  <circle cx="359" cy="117" r="10" fill="#536066"/>
+  <circle cx="320" cy="167" r="24" fill="#ffdb69"/>
+  <text x="320" y="248" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">Yellow</text>
+  <rect x="424" y="59" width="192" height="154" rx="8" fill="#20333e"/>
+  <text x="520" y="89" font-size="21" fill="#ffffff" text-anchor="middle" font-weight="600">Red + green + blue</text>
+  <circle cx="481" cy="117" r="10" fill="#ff5146"/>
+  <circle cx="520" cy="117" r="10" fill="#68de88"/>
+  <circle cx="559" cy="117" r="10" fill="#70bcff"/>
+  <circle cx="520" cy="167" r="24" fill="#fdfbf1"/>
+  <text x="520" y="248" font-size="25" fill="#172b35" text-anchor="middle" font-weight="600">Near white</text>
+</svg>

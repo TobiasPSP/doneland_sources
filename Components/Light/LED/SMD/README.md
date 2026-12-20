@@ -2,77 +2,65 @@
  
 # SMD LED
 
-> Designed To Be Directly Soldered To PCB And Optionally With Embedded LED Controller
+> Identify a surface-mount LED before choosing how to connect it
 
 
-**SMD LED** (*surface mounted device*) have no "legs": they come in a square or rectangular housing with *soldering pads*, ready to be mounted to *PBC* or other materials.
+An SMD LED is made to mount on the surface of a circuit board. If you want to try one on a breadboard, look for one already mounted on a small board with pins you can plug in.
 
-<img src="images/led_ws2812_star_white_overview_t.png" width="50%" height="50%" />
+<img src="images/led_ws2812_star_white_overview_t-427w.webp" width="50%" height="50%" />
 
-This design is commonly found in **LED strips** and *matrix displays*, but **SMD LED** are also available separately or mounted to individual *PCB*.
+On a strip or display, the flat contacts let the LEDs sit directly on the board.
 
-<img src="images/led_ws2812_5050_top_t.png" width="50%" height="50%" />
+<img src="images/led_ws2812_5050_top_t-3f388ffe6e-176w.webp" width="50%" height="50%" />
 
 
 ## Form Factors
 
-**SMD LED** are classified using a four-digit-code. The code is the *size* of the **LED**. 
+Numbers such as 5050 and 2020 usually give you the size of the package. Check the exact part’s drawing before you design the pads on your board.
 
-Here are the most common **SMD LED** types and their sizes:
+In these examples, **5050** is 5.0 × 5.0 mm, **3535** is 3.5 × 3.5 mm and **2020** is 2.0 × 2.0 mm. The drawings for the parts you buy show the exact sizes and where the contacts go.
 
-* **5050:** the most common type in **LED strips* measures *5.0x5.0mm*
-* **3535:** for narrower **LED strips*, the *3535* is used and measures just *3.5x3.5mm*. At this size it still has roughly the same capabilities like the *5050*
-* **2020:** if *size* is crucial, the *2020* needs only *2.0x2.0mm*. This miniaturization starts to impact performance, and *light emission* is typically less (around *half*) compared to *3535* and *5050*.
+<img src="images/led-smd-package-sizes.svg" width="100%" height="100%" />
 
-> [!NOTE]
-> There are *many more sizes and types*. The three mentioned are the most common types. *5050* **SMD LED** are most commonly found on *stripes* and *matrix displays*.   
-
-
-<img src="images/led_matrix_overview_t.png" width="50%" height="50%" />
+<img src="images/led_matrix_overview_t-d16d5a9465-427w.webp" width="50%" height="50%" />
 
 
 
 ## Simple LED
 
-Simple **SMD LED** do not contain any control logic. They are regular **LED**, just without "legs" and instead with contacts that can be directly soldered to a PCB.
+A basic SMD LED works like the familiar LED with legs. You may find one already mounted on a breakout board, or several mounted together to light a fixed shape in a display.
 
-Often, they can be found on *breakout boards* as simple *indicators*. They may as well be used in *static displays* where neither the *color* nor the *pattern* changes:
-
-<img src="images/led_special_stop_top_t.png" width="50%" height="50%" />
+<img src="images/led_special_stop_top_t-427w.webp" width="50%" height="50%" />
 
 They are also used in **LED** lamp bulbs and lights:
 
-<img src="images/led_stick_t.png" width="50%" height="50%" />
+<img src="images/led_stick_t-427w.webp" width="50%" height="50%" />
 
 
 
 
 ## LED Type
 
-The *form factor* (like *5050*) does not tell what *kind* of **LED** is inside, nor does it tell you whether an additional **LED** *controller* is embedded, or not.
+Two LEDs marked 5050 can be the same size and need different wiring. Use the exact part number to find out what’s inside, what each pad does, and whether it has a built-in controller.
 
-Most often, though, they contain *three* or *four distinct* **LED** substrates.
+The body can hold one LED or several. Some versions also have a driver chip inside the same body.
 
 ### Various Color Options
 
-These separated *substrates* act like individual **LED**. Vendors can create *very bright single colors* (by using the *same* color for all compartments), *selectable warm, natural, and/or cold white* (by using different *white* substrates), *RGB* (by using *red*, *green*, and *blue* substrates), and *RGBW* (by adding *white* to *red*, *green* and *blue*).
+The LEDs inside one package can share a color for more light or use different colors. You may find warm and cool white together, or red, green and blue with an extra white LED.
 
 > [!CAUTION]
-> Since **SMD LED** *types* (like *5050*) just define a *form factor*, this does not guarantee any specs or assures any performance. Quality, *color stability*, and *brightness* all depend on the specific vendor and the **LED** substrates that were used inside.   
-> Most vendors produce **SMD LED** with very similar specs, though. Should you be looking for exceptional above average performance, then ask the vendor for the *datasheet* so you can look up how well the built-in **LED**s perform.
+> A size name such as **5050** tells you the package size. Use the exact part number to check the solder-pad layout, the pin mark, what each contact does, the allowable soldering profile and any exposed pad for heat.
 
-<img src="images/led_ws2812_strip_black_angle_t.png" width="50%" height="50%" />
+<img src="images/led_ws2812_strip_black_angle_t-427w.webp" width="50%" height="50%" />
 
 ### Various Controller Options
 
-Aside from the particular **LED** *substrates*, these **LED** often also embed a **LED** controller, turning the **SMD LED** into a *programmable* **SMD LED**.
+Some packages integrate a driver, which makes the device [programmable](https://done.land/components/light/led/programmable/). Check the pinout before substituting a similar-looking package.
 
 > [!NOTE]
-> *Cheap* **RGB Stripes** use **RGB LED** without an individual controller. The entire *stripe* is controlled by one main controller instead, and the stripe can change its color, but only in its entity.   
-> More sophisticated (and expensive) stripes use **SMD LED** with an embedded controller (such as the *WS2812* or similar): each **LED** can now be individually controlled and is able to play *animations* or illuminate sophisticated *light scenes*.
+> Some RGB strips share one controller across the strip, so the whole strip changes color together. When each pixel has a driver of its own, your program can change one pixel at a time to make moving patterns.
 
+> Tags: SMD LED, 5050, 3535, 2020, LED Footprint, Addressable LED Packages
 
-
-> Tags: LED, SMD, 5050, 3535, 2020
-
-[Visit Page on Website](https://done.land/components/light/led/smd?892194032020245813) - created 2024-03-18 - last edited 2024-03-20
+[Visit Page on Website](https://done.land/components/light/led/smd?892194032020245813) - created 2024-03-18 - last edited 2026-12-19

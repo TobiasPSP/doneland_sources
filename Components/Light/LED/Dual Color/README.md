@@ -2,34 +2,32 @@
  
 # Dual Color LED
 
-> Simple Yet Effective Indicator LED To Indicate Different States Via Different Colors
+> Show two states with one LED package
 
+A dual-color LED can show two states from one panel opening. Red and green are common. Check the colors and the number of legs before choosing one for your panel.
 
-Dual color **LED** help save space: instead of using a separate *green* and a *red* **LED**, for example, a *single bi-color* **LED** can indicate both states by changing its color. They exist in any available **LED** color combination.
+<img src="images/led_dual_overview_t-5ce92ddadc-427w.webp" width="50%" height="50%" />
 
-## Two LED with different colors
+## Two Leads Or Three?
 
-What sets them apart is that internally, they use *two* separate **LED** with different colors. It's essentially a *2-in-1* package. 
+Count the legs and confirm the connections in the drawing for your LED. The two-leg type changes color when you reverse the voltage. The three-leg types let you control the two colors separately.
 
-<img src="images/led_dual_overview_t.png" width="50%" height="50%" />
+| Package | Internal Connections | How To Control The Colors |
+| --- | --- | --- |
+| Two-lead bipolar | Two LEDs in anti-parallel | Reverse the voltage across the two leads. Use a current limit in either direction. |
+| Three-lead common cathode | Both cathodes share one lead | Connect the common to the return and drive each anode through its own resistor. |
+| Three-lead common anode | Both anodes share one lead | Connect the common to the supply and sink each cathode's current through its own resistor. |
 
-> [!NOTE]
-> You could as well use a *RGB* **LED** to show different colors. For *indicator* purposes where just *two* states matter, *dual color* **LED** are simpler (and cheaper).
+<img src="images/led-bicolor-connections.svg" width="100%" height="100%" />
 
-## Identifying Anode and Cathode
+Leg length and position can give you a clue about each connection. A low-current diode test can help confirm it if the part’s markings are unclear.
 
-The *middle* pin serves either as *common anode* (**+**) or *common cathode* (**-**), depending on **LED** type. 
+If your circuit drives the two colors separately, give each color its own resistor. Use the voltage available to that color, the voltage the LED needs and the current you want to choose its resistor.
 
-The other two pins connect to the respective internal **LED**, one per color. 
+Turning on both colors can give you a third color if the light blends. With a two-leg LED, the circuit can switch between the two colors so quickly that they appear to blend.
 
-> [!TIP]
-> You control both colors individually and can power them *individually* or *at the same time*, essentially *mixing* colors: the **LED** therefore can display *three* different colors.
+See [single-GPIO bi-color signals](https://done.land/components/light/led/signalleds/bi-colorsignals/) for the trade-offs between the available drive circuits.
 
+> Tags: Bi-Color LED, Common Anode, Common Cathode, Anti-Parallel LEDs
 
-> [!WARNING]
-> The *forward voltage* depends on **LED** *color*. Since both internal **LED** display *different* colors, their specs are different, too. You need different *series resistors* for each of the two internal **LED**.
-
-
-> Tags: LED, Light, Anode, Cathode, Dual Color, Common Anode, Common Cathode
-
-[Visit Page on Website](https://done.land/components/light/led/dualcolor?558728031318243445) - created 2024-03-01 - last edited 2024-03-18
+[Visit Page on Website](https://done.land/components/light/led/dualcolor?558728031318243445) - created 2024-03-01 - last edited 2026-12-19

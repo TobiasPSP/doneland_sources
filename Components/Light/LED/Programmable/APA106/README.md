@@ -2,27 +2,28 @@
  
 # APA106
 
-> Dedicated Single-LED Controller for RGB LEDs
+> An RGB Indicator LED With Its Own Driver Inside
 
-The *APA106* is a controller very similar to the popular *WS2812B* controller ("NeoPixel"). However, it is almost exclusively found in *single* **LED**. The *APA106* is typically not used in **LED** *strips*.
+If you want to tell a single status light what color to show, try an APA106. It looks like an LED with legs and already has a driver chip inside. The manufacturer drawings show 5 mm and 8 mm versions.
 
-<img src="images/led_apa106_single_back_t.png" width="20%" height="20%" />
+<img src="images/led_apa106_single_back_t-171w.webp" width="20%" height="20%" />
 
-## When To Use
+## Check The Package Before Wiring
 
-When you are looking for *individual programmable **LED***, i.e. as smart *indicator **LED***, or to build a *big screen* **LED** panel, the *APA106* is a good choice, sharing the primary specs with the *WS2812B*.
+Use the F5 or F8 drawing to find which way the LED faces. On those drawings, pin 1 is `DIN`, pin 2 is `VDD`, pin 3 is `GND` and pin 4 is `DOUT`.
 
+Connect the microcontroller’s data wire to the first LED’s `DIN` pin. If you add another APA106, connect `DOUT` on the first LED to `DIN` on the next.
 
-## When To Not Use
+Choose a library setting for APA106 and test it on the LED you have.
 
-The *APA106* is almost exclusively available as *single **LED*** only. If you need other **LED** types (i.e. *SMD* **LED**), you won't find such with *APA106*. Use *WS2812B* instead.
+<details><summary>Why check the timing on this part?</summary><br/>
 
+The feature list and timing table in the bundled sheet suggest different bit rates. If you’re substituting this LED for another type, verify the signal on the actual part before relying on compatibility.
 
-## Data Sheet
+</details>
 
-[APA 106 Data Sheet](materials/apa106_datasheet.pdf).
+* [LEDCOLOR APA106 package and timing data](materials/apa106_datasheet.pdf)
 
+> Tags: APA106, Through-Hole Addressable LED, APA106 Pinout, RGB Status Pixel
 
-> Tags: APA106, WS2812, LED, RGB, NeoPixel, Controller, 5V
-
-[Visit Page on Website](https://done.land/components/light/led/programmable/apa106?796124032028242312) - created 2024-03-15 - last edited 2024-03-28
+[Visit Page on Website](https://done.land/components/light/led/programmable/apa106?796124032028242312) - created 2024-03-15 - last edited 2026-12-19

@@ -2,44 +2,29 @@
  
 # WS2811
 
-> Distinct Controller With 3 Channels, Can Be Connected To Anything
+> An External Three-Channel Driver For Addressable LEDs
 
-The *WS2811* was the first **LED** controller widely used in daisy-chained **RGB LED**. It introduced the concept of *one-wire* communications. 
+You may find several LEDs on a WS2811 strip that always change color together. They share one small driver chip, so they count as one pixel in the software.
 
-In contrast to all its successors, it is a separate *IC* and *not embedded* in **LED**. You are free to hook up any suitable **LED** you like.
-
-> [!NOTE]
-> *WS2811* uses **12V** supply voltage. Internally, it takes care that connected **LED** receive exactly the current they need.
-
-
-## When To Use
-
-*WS2811* is an *old concept* that probably is the *cheapest* way of creating **LED strips** or **displays** that run with **12V**.
-
-**12V** supply voltage is perfect for driving a large number of **LED** as *currents* are *low*, and there is much less *voltage drop* than with **5V** controllers.
-
-> [!NOTE]
-> Do not be mistaken: a **LED strip** using *WS2811* can still be *controlled* by a *GPIO* from an *Arduino* or *ESP8266*. It just needs external **12V** power to drive the **LED**.
-
-## When To Not Use
-
-
-The controller is *designed* to control *three* **LED** at a time: it has *three* programmable *channels*, and *each channel* can drive *three* **LED**:
-
-
-If you do not need to leverage its full potential, you can connect *just one* **RGB LED** to its three channels and build strips with truly individually addressable **LED**.
-
-The standby power consumption is very high compared to more modern controllers. If you want to conserve energy or build a battery driven project you may want to use a different controller.
+The WS2811 is the chip next to the LEDs on those strips. You tell it one color, and it adjusts the red, green and blue light for the whole group.
 
 
 
-## Datasheet
+## Check The Circuit Behind The Strip Rating
 
-[WS2811 datasheet](materials/ws2811_datasheet.pdf) 
+If you bought a finished strip, use the voltage marked for the strip as a whole. Some 5 V WS2811 strips control each LED separately, while some 12 V strips control them in groups.
 
+To find out what one pixel means on your strip, change one pixel in the software and see which lights respond together. The cut marks give you another clue.
 
+If you’re wiring the bare chip, follow the manufacturer’s drawing. The voltage that powers the chip and the voltage its LED outputs can handle are separate ratings.
 
+For a controller profile, check the exact chip revision. The bundled sheet describes 400 and 800 kbit/s modes and a low reset interval over 50 µs.
 
-> Tags: WS2811, LED, RGB, Controller, 12V
+The current Worldsemi product page describes a reset interval over 280 µs for the listed device. Verify which applies to your hardware.
 
-[Visit Page on Website](https://done.land/components/light/led/programmable/ws2811?443508031819245134) - created 2024-03-01 - last edited 2024-03-19
+* [Bundled Worldsemi WS2811 datasheet](materials/ws2811_datasheet.pdf)
+* [Worldsemi WS2811 product page](https://www.world-semi.com/web/index.php?classid=288&id=175&lanstr=en&topclassid=16)
+
+> Tags: WS2811, External RGB Driver, Grouped Pixels, WS2811 Timing
+
+[Visit Page on Website](https://done.land/components/light/led/programmable/ws2811?443508031819245134) - created 2024-03-01 - last edited 2026-12-19

@@ -3,68 +3,47 @@
 
 # Bipolar Bicolor LED
 
-> Using A Single Bipolar LED To Signal State Of GPIO
+> Use one two-leg LED to show two different output states
 
-*Bipolar LEDs* are really *two* LED in one housing, mounted in opposite direction: depending on the polarity you apply to its *two* legs, either one of the internal *LEDs* lightens up.
+A two-leg bi-color LED can show two different colors through one hole in a panel. It has two LEDs inside, connected in opposite directions, so swapping which leg goes to the higher voltage changes the color.
 
-The image below shows the *bi-polar LED* on the left side: it has *two* legs and is indistinguishable from a regular *LED*.
+The two-leg type is on the left in the photo. It can look just like a single-color LED.
 
-<img src="images/bipolar_bicolor_overview2_top_t.png" width="20%" height="20%" />
+<img src="images/bipolar_bicolor_overview2_top_t-171w.webp" width="20%" height="20%" />
 
-Alternatively, *bi-color LED* with *three legs* exist (on the right side in above image). These are *not bi-polar*. Instead, such *LED* have a *common anode* or *cathode* (middle pin), and each of the two internal *LED* exposes a separate pin.
+The three-leg LED on the right gives each color its own connection and shares the third leg. That arrangement lets your circuit turn both colors on together and blend them.
 
-* **Bi-Polar:** color is controlled by *polarity*. Only *one* of the two internal *LED* can be on at any given time.
-* **Three-Leg:** each internal *LED* can be powered individually, and both *LED* can be *on* at the same time, producing a mixed *third* color if desired.
+The circuits below use the two-leg type, also called a **bipolar LED**. One color lights at a time.
 
-In this article, I am looking at *bi-polar LED*.
+### Reversing Polarity From One Supply
 
-### Challenges
+To change color, swap which lead is high and which is low. You can do that with two outputs on the same board.
 
-Since *bi-polar LED* require reversed polarities, they are typically used in circuitry with *bipolar power supply* (*dual-supply*), or with *AC* (such as audio appliances).
-
-Most DIY circuits are *single supply* (with a power supply ranging from a positive voltage to *GND*, and no negative voltages, i.e. *battery* or *USB* operated). This can make using *bi-polar LEDs* more complex.
-
-#### Dual-Supply Circuits
-
-In *dual-supply* scenarios (i.e. audio devices with positive **and** negative voltages), *bipolar LEDs* just require a single *OpAmp* to reverse the voltage as needed, and probably the only even simpler approach would be using [two separate LEDs](https://done.land/components/light/led/signalleds/bi-colorsignals/twoseparateled).
-
-Here is the basic schematic:
-
-
-
-* **High:** the *OpAmp* outputs a *positive* voltage
-* **Low:** the *OpAmp* outputs close to *0V* (*GND*)
-
-
-    <img src="images/circuit_bipolar_signalled_opamp.png" width="60%" height="60%" />
-
-However, this approach will not work with a *single power supply* (one that goes from *GND* to a positive voltage). It would require a *positive* **and** a *negative* voltage, enabling the *OpAmp* to produce the negative voltage difference required to drive the other *LED* inside the *bipolar LED*.
-
+When both ends are at the same voltage, the LED is off. You don’t need a negative voltage rail to light both colors.
 
 ## Testing Bi-Polar LED With Single-Supply
 
-To better understand how *bi-polar LED* really work, let's test some *bi-polar LEDs*.
+You can see both colors on a low-voltage test bench by reversing the two connections.
 
 ### Manual Powering
 
-Here is the fundamental circuitry: the *bi-polar LED* is really a package of *two LED* in opposite direction. Like any other *LED*, they need a current-limiting resistor, i.e. *330R*.
+Start with one resistor in series with either leg so it limits current in both directions. I used 330 Ω as a conservative starting point for this 3.3 V test. Choose the value for the voltage you have and the ratings of the LED you’re testing.
 
-The actual resistor value depends on the type of *LED* and the voltage you want to supply, yet a *330R* resistor should at least produce a visible light emission both for *3.3V* and *5V* power supply. You can then measure the currents, and adjust the resistor value so that the *LED* has the brightness you want.
+<img src="images/bicolor_led_circuit1_manual-512w.webp" width="60%" height="60%" />
+
+[View full-size image](images/bicolor_led_circuit1_manual.png)
 
 
-<img src="images/bicolor_led_circuit1_manual.png" width="60%" height="60%" />
+You can assemble the LED and its resistor on a breadboard and swap the two power connections there.
 
+<img src="images/bipolar_led_manual_test_setup-removebg-preview-854w.webp" width="100%" height="100%" />
 
-Either use a breadboard, or simply connect the current limiting resistor to either leg of the *bi-polar LED*.
-
-<img src="images/bipolar_led_manual_test_setup-removebg-preview.png" width="100%" height="100%" />
-
-When you supply power to the circuit, one of the two *LED* lights up. Once you *reverse* the polarity of supplied power, the *other LED* lights up in a different color.
+One color lights when you power the circuit. Swap the two power connections and the other color lights.
 
 ### Fine Tuning
-When I tested the *bi-polar LED* with *3.3V* and the conservative *330R* resistor, the emitted light was a bit dim. The measured current was *4.8mA* for *red* and *3.8mA* for *green*. 
+At 3.3 V with the 330 Ω resistor, the light was a bit dim. I measured 4.8 mA for red and 3.8 mA for green.
 
-The vendor claimed a forward voltage of *1.8V* for *red* and *2.2V* for *green*, and a maximum current of *20mA* each. Calculating the current limiting resistor with these values yields this result:
+The vendor listed 1.8 V for red, 2.2 V for green and a maximum of 20 mA for either color. I used the red value in the calculator to see what resistance would give 20 mA at that voltage.
 
 ````
 PS> Get-LedResistor -ForwardVoltage 1.8 -Current 20 -OperatingVoltage 3.3
@@ -77,22 +56,23 @@ Led Voltage (V)         : 1.8
 Led Color               : yellow
 ````
 
-I thus exchanged the *330R* resistor with a *75R* resistor, which resulted in *13.2mA* for *green*, and *18.7mA* for *red*. The *LED* now was (marginally) brighter, however the added current wan't worth it, so I changed the resistor back to *330R*.
+I tried 75 Ω and measured 13.2 mA for green and 18.7 mA for red. The light was only a little brighter, so I went back to 330 Ω.
 
 > [!TIP]
-> Always start with a conservative resistor like *330R*, then measure the *current* and note the *LED brightness*. Next, lower the resistor value gradiually without ever exceeding *20mA*. You may notice that the visible brightness won't change that much because the human vision is not a linear system. You would require *a multitude of current* to effectively *double* the *visual* brightness. *Signal LEDs* do not need to illuminate your lab. They just need to be clearly *noticeable*.
+> Start with a higher resistance and measure the current in both directions. Check what both the LED and the pins driving it can safely handle.
+
+The LED in this test was rated for 20 mA by its vendor. Use the rating for your own part.
+
+If you can see the indicator clearly, leave it there. Doubling the current doesn’t necessarily make it look twice as bright.
 
 
 
 ## Using Two GPIOs
-*Manually* re-wiring cables on a breadboard to reverse polarity is simple, yet how can this be done programmatically and without changing the circuitry?
+If you have two output pins to spare, your program can change the color without swapping wires. One output goes high and the other goes low, then they swap roles.
 
-The objective in this article is to attach the signal LED to an arbitrary *GPIO* and have it signal its state, without requiring special programming or dedicated additional GPIOs. 
+<img src="images/bicolor_led_circuit2_gpio-512w.webp" width="60%" height="60%" />
 
-Before we use a single *GPIO* to drive the *bi-polar LED*, let's first invest *two GPIOs*. Using *two* GPIOs is by far the easiest way to operate *bi-polar LEDs*.
-
-
-<img src="images/bicolor_led_circuit2_gpio.png" width="60%" height="60%" />   
+[View full-size image](images/bicolor_led_circuit2_gpio.png)
 
 
 
@@ -107,13 +87,17 @@ Here is how it works:
 
 
 ### Proof Of Concept
-And here is a test setup using a *ESP32-C3* (any microcontroller will do):
+I tested this on an ESP32-C3 board. Use the pin labels and current limits for your own board.
 
-<img src="images/bipolar_led_test_two_gpio_t.png" width="100%" height="100%" />  
+<img src="images/bipolar_led_test_two_gpio_t-584w.webp" width="100%" height="100%" />
 
-Note how the *bi-polar LED* is connected directly to *one GPIO*, and uses the current limiting resistor to connect it to *the other GPIO*. The polarity of the *LED* does not matter (it just reverses the sequence of emitted colors).
+The LED and its resistor go in series between the two pins. The way you turn the LED determines which pin settings produce red and green.
 
-Here is the source code:
+Here is the original Arduino demonstration. The pin numbers are example board labels.
+
+Verify the available output pins and source/sink current limits for your board before using it. Which function shows red depends on the physical orientation of the LED.
+
+<details><summary>How did the Arduino test switch the two colors?</summary><br/>
 
 ````c++
 #include <Arduino.h>
@@ -170,7 +154,7 @@ void loop() {
   delay(1000);
   
   // let both colors light up in sequence ten times
-  for (int i = 0; i <= 10; i++) {
+  for (int i = 0; i < 10; i++) {
     Red();
     delay(200);
     Green();
@@ -183,34 +167,26 @@ void loop() {
 }
 ````
 
+</details>
+
 ## Using Just One GPIO
-The previous example illustrated that a *bi-polar LED* can be driven by *two GPIOs*. The *second* GPIO must always be *inverted* to the first. This effectively produces the *reversed voltage*.
 
-### Auto-Generating Second GPIO
+If you only have one pin to spare, a logic inverter can give you a second signal that does the opposite. Connect the LED and resistor between the original signal and the inverted one.
 
-In order to require *just one GPIO* (and ultimately simply use *any* GPIO that you may use for *any* kind of purpose), the *second* GPIO needs to be provided by someone else.
+Check that both outputs can handle the LED current in either direction at the voltages they actually reach. The circuit gives you two color states.
 
-For this, you can use an *operational amplifier* such as the [MCP6002](https://done.land/components/signalprocessing/operationalamplifier/mcp6002) and use it as an *inverter*.
+Add an enable control or use a different circuit if you also need an off state.
 
+<img src="images/led-bipolar-complementary-drive.svg" width="100%" height="100%" />
 
-> [!TIP]
-> The *MCP6002* supports *sourcing* and *sinking* currents of up to *20mA* so you can drive the signal LED directly off the *OpAmp*. Just make sure you purchase a *genuine MCP6002*. Market places such as *AliExpress* routinely sell *fake MCP6002* that do not work.
+<details><summary>Why was the earlier MCP6002 sketch replaced?</summary><br/>
 
-Here are the schematics:
+The untested sketch fed the input into the non-inverting terminal and used negative feedback for positive gain, so it did not reverse the signal.
 
-<img src="images/bicolor_led_opamp_mcp6002_inverter.png" width="100%" height="100%" />   
+The op-amp’s short-circuit current rating also doesn’t say how close its output can get to either end of the voltage range while driving the LED. The [MCP6002 datasheet and product documentation](https://www.microchip.com/en-us/product/mcp6002) describe those limits.
 
-The *MCP6002* is wired as an *inverter*, so when the *non-inverting input* (pin 3) receives a *low* signal, the *output* (pin 1) is *high* and can source up to *20mA*, lighting up the *bi-color LED* in one color.
+</details>
 
-When the *GPIO* turns *high*, the output switches to *low* and can now *sink* up to *20mA*, effectively reversing polarity, and lighting up the *bi-color LED* in the other color.
+> Tags: Bipolar Bi-Color LED, Anti-Parallel LEDs, Polarity Reversal, Complementary GPIO Drive
 
-
-> [!IMPORTANT]
-> I was unable to test this circuit yet because I, too, naively ordered *MCP6002* at some *AliExpress sellers*. These *OpAmps* obviously [turned out to be fake](https://done.land/components/signalprocessing/operationalamplifier/fakeopamps). I am now awaiting delivery of genuine components from [Mouser](https://www.mouser.com). If you have the option to test this circuit before I can, please leave a comment below. 
-
-
-
-
-> Tags: Bipolar, Bi-Polar, Bi-color, Signal LED
-
-[Visit Page on Website](https://done.land/components/light/led/signalleds/bi-colorsignals/bipolarbicolorled?209989081026242401) - created 2024-08-25 - last edited 2024-08-25
+[Visit Page on Website](https://done.land/components/light/led/signalleds/bi-colorsignals/bipolarbicolorled?209989081026242401) - created 2024-08-25 - last edited 2026-12-19

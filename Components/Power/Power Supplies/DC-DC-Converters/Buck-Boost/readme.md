@@ -12,7 +12,35 @@ A single Li-ion cell can sit on either side of a 3.3 V rail as it discharges:
 
 <img src="images/battery_voltage.png" width="100%" height="100%" />
 
-A wide-range 9–15 V source feeding a 12 V load has the same problem. If the full input range stays on one side of the target and leaves enough headroom, a dedicated converter is usually simpler. See the [selection table][parent-overview].
+Say you want 12 V for a project and the voltage you have can vary between 9 and 15 V. A *Buck-Boost* can raise it when it’s low and lower it when it’s high.
+
+If your input stays far enough above or below the voltage you want, a board that does only one of those jobs is usually simpler. The [selection table][parent-overview] can help you choose.
+
+## Choosing A *Buck-Boost* Converter
+
+Find the highest and lowest voltage the board will actually get. Check how much current the board can deliver at both ends and when the input is close to the output voltage. The [shared board checklist][parent-choosing-and-testing-a-breakout-board] shows how to verify this on the bench.
+
+When only one pair of switches is working, a four-switch board can come close to the efficiency of a dedicated *Buck* or *Boost*. What happens to efficiency and ripple as it changes modes depends on the controller.
+
+### Maximum Current
+
+Use the [power and current calculation][parent-voltage-current-and-power]. A 5 V, 2 A load needs 3.70 A average input current at 3.0 V and 90% efficiency, just as it would with a dedicated *Boost*.
+
+A 4 A **peak** switch limit can leave too little room for inductor ripple, component tolerances and battery sag.
+
+### Enable, Load Disconnect And Current Regulation
+
+Check the board's [enable input and protection features][parent-features-to-watch-out-for]. The path through MOSFET body diodes or auxiliary circuitry varies with topology and controller, so verify output disconnect and reverse-current behavior for the actual module.
+
+For an adjustable `CV/CC` board, use the [loaded current-setting procedure][parent-setting-the-current-limit].
+
+<img src="images/buck-boost-test-range.svg" width="100%" height="100%" />
+
+## Testing A Breakout Board
+
+Turn the input voltage down and then back up across the range you expect. Watch the output voltage and ripple, especially when the voltage you have is close to the voltage you want and the board changes how it switches.
+
+Repeat with the device you’ll actually power or a similar load. Check that it starts at the lowest input voltage, especially if the device has a large capacitor that must charge at startup.
 
 ## Comparing Topologies
 
@@ -31,7 +59,7 @@ Most of these circuits share a common input and output return. For separately re
 
 ## SEPIC Converter (One-Switch)
 
-A **SEPIC** (*Single-Ended Primary-Inductor Converter*) uses **two inductors** and an energy-transfer capacitor to create a positive output voltage:
+A **SEPIC** uses two coils and an energy-transfer capacitor to produce a positive output.
 
 <img src="images/sepic.png" width="100%" height="100%" />
 
@@ -54,7 +82,11 @@ This topology is very similar to a four-switch synchronous converter, but uses j
 The controller coordinates the two active switches, while the diodes conduct automatically whenever they are forward-biased.
 
 * *Buck* **Mode:** When the input voltage is sufficiently higher than the desired output voltage, the controller switches `S1` on and off while `S2` remains off. `D1` provides the freewheeling current path, and `D2` conducts the current delivered to the output while the inductor current is flowing.
-* *Buck-Boost* **Mode:** When the input voltage approaches or drops below the desired output voltage, controllers such as the `LM5118` activate both switches. With both switches on, the coil stores energy while the output capacitor supplies the load. With both switches off, the coil releases energy into the output through `D1` and `D2`. The controller adjusts the switching pattern to regulate the output voltage.
+* ***Buck-Boost* mode** — when the input gets close to or drops below the voltage you want, a controller such as the `LM5118` starts using both switches.
+
+  With both switches on, the coil stores energy and the output capacitor powers the load. With both off, the coil sends energy to the output through `D1` and `D2`.
+
+  The controller adjusts the switching to keep the output voltage steady.
 
 Compared to a SEPIC converter, this topology requires only one coil and no additional energy-transfer capacitor, but **requires two actively controlled power switches**.
 
@@ -68,9 +100,19 @@ These converters use four *MOSFETs*, with both switching stages sharing a single
 
 <img src="images/four_switch.png" width="100%" height="100%" />
 
-A controller coordinates the input and output switch pairs. The MOSFETs can reduce rectifier conduction losses. In the simplified circuit each switch typically blocks the voltage on its own side, while switches in a SEPIC can see approximately the sum of input and output voltages plus transients.
+A controller works the two pairs of switches, one pair on each side of the coil. The MOSFETs can save some of the heat you’d get with diodes.
+
+<details><summary>How much voltage must each switch block?</summary><br/>
+
+In the simplified four-switch bridge, each switch typically blocks the voltage on its own side. In a SEPIC, a switch can see roughly the two voltages added together, plus any brief spikes.
+
+</details>
 
 Many controllers keep one switch pair in a fixed state when the input is well away from the output, reducing switching losses. See [synchronous rectification][parent-asynchronous-and-synchronous-converters] for the general principle.
+
+<img src="images/four_switch_modes.png" width="100%" height="100%" />
+
+<details><summary>Which switches are active in each mode?</summary><br/>
 
 ### *Buck* Mode: Input Voltage Is Higher
 
@@ -96,11 +138,15 @@ In either mode, the active pair of switches is controlled so that both switches 
 
 When the two voltages are close, there is little voltage headroom for either a conventional *Buck* or *Boost* circuit. The controller may now operate both pairs of switches, or alternate between switching patterns, to maintain regulation.
 
-<img src="images/four_switch_modes.png" width="100%" height="100%" />
+If the battery spends much of its time close to the voltage you want, pay particular attention to this part of the range. Check whether the output stays steady as the input moves above and below the target.
 
-Exactly how a converter handles this transition depends on its controller. Better implementations aim to minimize unnecessary switching, voltage ripple and rapid toggling between operating modes. This matters because a battery-powered device may spend a substantial part of its operating time in this region.
+The changeover depends on the controller. A good one limits unnecessary switching, output ripple and repeated flipping between modes.
+
+</details>
 
 ## Other Converter Topologies
+
+<details><summary>How do the different buck-boost circuits work?</summary><br/>
 
 ### Charge Pumps
 
@@ -137,7 +183,9 @@ It is also possible to feed the output of one converter into the input of anothe
 
 <img src="images/cascade.png" width="100%" height="100%" />
 
-This can be convenient when you already have suitable modules, or when independently controlling the two stages solves a particular design problem. The disadvantage is that energy passes through two conversion stages, unless a suitable bypass arrangement is provided. If both converters are 95% efficient, the combined efficiency is just 90.25%.
+Two boards can be handy if you already have them or want to control the stages separately. Allow for the losses in both boards unless your circuit can bypass one stage when it isn’t needed.
+
+For example, two stages that are each 95% efficient are 90.25% efficient together.
 
 ### Inverting *Buck-Boost* Converter
 
@@ -168,7 +216,9 @@ Instead of a simple coil, it uses two or more windings on a common magnetic core
 
 The ratio of the windings helps determine the output voltage, making it possible to raise or lower the input voltage and even generate multiple output voltages.
 
-The main advantage of the Flyback topology is that it can provide **galvanic isolation**: the input and output circuits do not need to share a common ground. This is useful for isolated power supplies and for supplying circuits that must operate at independent ground potentials. Non-isolated implementations are also possible.
+The main advantage of the Flyback topology is that it can provide **galvanic isolation**: the input and output circuits do not need to share a common ground. This is useful for isolated power supplies and for supplying circuits that must operate at independent ground potentials.
+
+Non-isolated implementations are also possible.
 
 The trade-off is that a suitable flyback transformer and additional circuitry are required. Typical controller ICs include the [`UC3842`](https://www.ti.com/product/UC3842), [`LT8301`](https://www.analog.com/en/products/lt8301.html), and [`LT8302`](https://www.analog.com/en/products/lt8302.html).
 
@@ -180,7 +230,9 @@ A **Ćuk** converter also uses two coils and an energy-transfer capacitor, but p
 
 <img src="images/cuk.png" width="100%" height="100%" />
 
-Its input and output inductors can keep currents comparatively smooth in continuous conduction mode. This makes it interesting for noise-sensitive negative power rails. The additional components, capacitor current stress and inverting output make it less attractive as a general-purpose power supply for microcontrollers.
+Its input and output inductors can keep currents comparatively smooth in continuous conduction mode. This makes it interesting for noise-sensitive negative power rails.
+
+The additional components, capacitor current stress and inverting output make it less attractive as a general-purpose power supply for microcontrollers.
 
 ### Zeta Converter
 
@@ -188,25 +240,15 @@ A **Zeta** converter (also called an *inverse SEPIC*) rearranges similar compone
 
 <img src="images/zeta.png" width="100%" height="100%" />
 
-Unlike the SEPIC, the Zeta converter places an inductor in series with the output, helping smooth the current delivered to the load. This is useful for applications requiring low output ripple. Its input current, however, is pulsating, and its high-side switch requires suitable drive circuitry.
+Unlike the SEPIC, the Zeta converter places an inductor in series with the output, helping smooth the current delivered to the load. This is useful for applications requiring low output ripple.
 
-## Choosing A *Buck-Boost* Converter
+Its input current, however, is pulsating, and its high-side switch requires suitable drive circuitry.
 
-Start with the [shared board checklist][parent-choosing-and-testing-a-breakout-board]. Check output current and efficiency at both ends of the input range **and around the transition**. Four-switch designs can approach the efficiency of a dedicated *Buck* or *Boost* when only one pair is switching. Efficiency and ripple near crossover depend on the controller and its mode boundaries.
-
-### Maximum Current
-
-Use the [power and current calculation][parent-voltage-current-and-power]. A 5 V, 2 A load needs 3.70 A average input current at 3.0 V and 90% efficiency, just as it would with a dedicated *Boost*. A 4 A **peak** switch limit can leave too little room for inductor ripple, component tolerances and battery sag.
-
-### Enable, Load Disconnect And Current Regulation
-
-Check the board's [enable input and protection features][parent-features-to-watch-out-for]. The path through MOSFET body diodes or auxiliary circuitry varies with topology and controller, so verify output disconnect and reverse-current behavior for the actual module. For an adjustable `CV/CC` board, use the [loaded current-setting procedure][parent-setting-the-current-limit].
-
-## Testing A Breakout Board
-
-Sweep the input across the full expected range in both directions while monitoring output voltage and ripple. Include the transition region, where some controllers switch both legs or change patterns. Repeat at realistic loads and check startup into the intended load at minimum input, especially with a large load capacitance.
+</details>
 
 ## Popular *Buck-Boost* Regulators
+
+<details><summary>Which chips or boards are examples?</summary><br/>
 
 Here are some regulator chips used in compact converter designs or larger ready-to-use modules. The links lead to product pages and manufacturer datasheets.
 
@@ -234,7 +276,11 @@ Here are some regulator chips used in compact converter designs or larger ready-
 
 These are examples, not interchangeable chips. When purchasing a board, check that its actual design supports the desired voltage, current, low-power behavior and enable control.
 
+</details>
+
 ## Further Reading
+
+<details><summary>Where can I look up the circuit and ratings?</summary><br/>
 
 * [Texas Instruments: Calculating a Four-Switch Buck-Boost Power Stage](https://www.ti.com/lit/an/slva535b/slva535b.pdf)
 
@@ -244,6 +290,8 @@ These are examples, not interchangeable chips. When purchasing a board, check th
 * [Texas Instruments: Inverting *Buck-Boost* and Ćuk Topologies](https://www.ti.com/document-viewer/lit/html/SLVAFJ7)
 * [Analog Devices: Synchronous Inverse SEPIC (Zeta)](https://www.analog.com/en/resources/app-notes/an-1075.html)
 * [Texas Instruments: *Buck-Boost* Mode Transition and `EMI`](https://www.ti.com/document-viewer/lit/html/SSZT405/GUID-65E25033-654E-43CA-829F-394B65851694)
+
+</details>
 
 [parent-overview]: ../#overview
 [parent-galvanic-isolation]: ../#galvanic-isolation
@@ -255,4 +303,4 @@ These are examples, not interchangeable chips. When purchasing a board, check th
 
 > Tags: Buck-Boost, SEPIC, Two-Switch Buck-Boost, Four-Switch Buck-Boost, Mode Transition, Charge Pump, Inverting Buck-Boost, Flyback, Ćuk, Zeta
 
-[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck-boost?244843120916264048) - created 2026-12-15 - last edited 2026-12-20
+[Visit Page on Website](https://done.land/components/power/powersupplies/dc-dc-converters/buck-boost?244843120916264048) - created 2026-12-15 - last edited 2026-12-19
