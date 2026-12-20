@@ -10,9 +10,9 @@
 <rect x="40" y="140" width="430" height="94" rx="15" fill="#f8fafc" stroke="#91a3b6" stroke-width="1.7"/>
 <text x="255.0" y="194.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">Is your input voltage AC?</text>
 <rect x="603" y="140" width="357" height="94" rx="15" fill="#e9f2ff" stroke="#6595cc" stroke-width="1.7"/>
-<text x="619" y="169" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#172b40">Transformer</text>
-<text x="619" y="194" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">Step up or down; autotransformer</text>
-<text x="619" y="214" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">if isolation is not needed.</text>
+<text x="619" y="169" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#172b40">Start with an AC supply</text>
+<text x="619" y="194" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">AC output: use a suitable transformer.</text>
+<text x="619" y="214" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">DC output: use a rated AC-DC supply.</text>
 <path d="M470 187 H598" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <text x="536" y="176" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">Yes</text>
 <path d="M255 234 V260" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
@@ -28,8 +28,8 @@
 <path d="M255 359 V385" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <text x="268" y="380" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#475569">No</text>
 <rect x="40" y="390" width="430" height="94" rx="15" fill="#f8fafc" stroke="#91a3b6" stroke-width="1.7"/>
-<text x="255.0" y="431.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">Is the input below your</text>
-<text x="255.0" y="457.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">target voltage?</text>
+<text x="255.0" y="431.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">Is the full input range below</text>
+<text x="255.0" y="457.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="600" fill="#172b40">your target voltage?</text>
 <rect x="603" y="390" width="357" height="94" rx="15" fill="#e3f5ef" stroke="#59a28a" stroke-width="1.7"/>
 <text x="619" y="419" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#172b40">Boost converter</text>
 <text x="619" y="444" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#334155">For low-power auxiliary voltages,</text>
@@ -65,5 +65,5 @@
 <text x="776" y="734" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#334155">LDO for small drops.</text>
 <text x="776" y="754" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#334155">Stable output.</text>
 <path d="M40 797 H960" stroke="#cbd5e1" stroke-width="1.2"/>
-<text x="40" y="820" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#475569">Assumes AC-to-AC or positive DC output. Check voltage range, current and heat.</text>
+<text x="40" y="820" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#475569">For positive DC outputs. Check input headroom, current, and heat under load.</text>
 </svg>

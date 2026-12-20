@@ -40,7 +40,7 @@
 <circle cx="90" cy="350" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
 <circle cx="930" cy="178" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
 <circle cx="930" cy="350" r="5" fill="none" stroke="#263b50" stroke-width="2"/>
-<path d="M520 350 v12 m-18 0 h36 m-12 8 h24 m-6 8 h12" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M520 350 v12 m-11 0 h22 l-11 13 Z" stroke="#263b50" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="537" y="374" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#263b50">GND</text>
 <text x="90" y="148" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">VIN</text>
 <text x="930" y="148" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">VOUT</text>
 <text x="288" y="140" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#263b50">L1</text>
