@@ -398,7 +398,7 @@ Some regulators expose a `PS`, `MODE` or `PS/SYNC` pin, allowing you to select a
 
 When designing for long battery life, measure the board in all three relevant application states: active, sleeping, and disabled. A permanently lit power LED alone may consume far more current than a modern low-power converter IC.
 
-## Enable Pin (`EN`)
+## Enable Pin (EN)
 
 Many converter chips provide an `EN` (*Enable*) pin. This is particularly useful when a microcontroller needs to selectively turn a power-hungry device on and off, such as a display, sensor or LED strip.
 
@@ -438,7 +438,7 @@ If the powered device shares signal lines with another device, those signal line
 
 ***Output Disconnect* may be an important feature in battery-operated devices to ensure that no unexpected power paths drain the battery when the device is off.**
 
-## Constant Voltage (`CV`) / Constant Current (`CC`)
+## Constant Voltage (CV) / Constant Current (CC)
 
 Most small *Buck-Boost* boards are *constant voltage* regulators. Their internal current limit is a protection mechanism, not necessarily a stable, user-adjustable constant-current output.
 
